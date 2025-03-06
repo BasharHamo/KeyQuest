@@ -14,7 +14,7 @@
         <file>resources/MultiplayerDarkButton.png</file>
         <file>resources/SettingsButton.png</file>
         <file>resources/SettingsDarkButton.png</file>
-	<file>resources/ReturnButton.png</file>
-	<file>resources/ReturnDarkButton.png</file>
+	    <file>resources/ReturnButton.png</file>
+	    <file>resources/ReturnDarkButton.png</file>
     </qresource>
 </RCC>
