@@ -46,8 +46,8 @@ MainWindow::~MainWindow()
 // Function to scale all buttons and adjust them relatively to the screen
 void MainWindow::scaleAllButtons()
 {
-    int screenWidth = ui->centralwidget->width();
-    int screenHeight = ui->centralwidget->height();
+    int screenWidth = QGuiApplication::primaryScreen()->size().width();
+    int screenHeight = QGuiApplication::primaryScreen()->size().height();
 
     // scaling parameters of the UI when it was designed
     int designWidth = 1920;
