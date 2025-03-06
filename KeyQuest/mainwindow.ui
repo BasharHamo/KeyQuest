@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1920</width>
+    <height>1080</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1280</width>
+    <height>720</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>3840</width>
+    <height>2160</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>KeyQuest</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow{
+border-image: url(:/resources/KeyQuest.png) 0 0 0 0 stretch;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
+   </property>
+   <property name="minimumSize">
+    <size>
+     <width>1280</width>
+     <height>720</height>
+    </size>
+   </property>
+   <property name="maximumSize">
+    <size>
+     <width>3840</width>
+     <height>2160</height>
+    </size>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>1920</width>
+      <height>1080</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>1280</width>
+      <height>720</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>3840</width>
+      <height>2160</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <widget class="QWidget" name="mainPage">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>1280</width>
+       <height>720</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>3840</width>
+       <height>2160</height>
+      </size>
+     </property>
+     <widget class="QPushButton" name="quizzesButton">
+      <property name="geometry">
+       <rect>
+        <x>920</x>
+        <y>400</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/QuizzesButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/QuizzesDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/QuizzesDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonsButton">
+      <property name="geometry">
+       <rect>
+        <x>750</x>
+        <y>400</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonsButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonsDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonsDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="multiplayerButton">
+      <property name="geometry">
+       <rect>
+        <x>1100</x>
+        <y>400</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/MultiplayerButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/MultiplayerDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/MultiplayerDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="statisticsButton">
+      <property name="geometry">
+       <rect>
+        <x>750</x>
+        <y>560</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/StatisticsButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/StatisticsDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/StatisticsDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="settingsButton">
+      <property name="geometry">
+       <rect>
+        <x>920</x>
+        <y>560</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/SettingsButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/SettingsDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/SettingsDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="exitButton">
+      <property name="geometry">
+       <rect>
+        <x>1100</x>
+        <y>560</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ExitButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ExitDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ExitDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="quizzesPage">
+     <widget class="QPushButton" name="returnFromQuizzesButton">
+      <property name="geometry">
+       <rect>
+        <x>590</x>
+        <y>810</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="settingsPage">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>1280</width>
+       <height>720</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>3840</width>
+       <height>2160</height>
+      </size>
+     </property>
+     <widget class="QPushButton" name="returnFromSettingsButton">
+      <property name="geometry">
+       <rect>
+        <x>530</x>
+        <y>710</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="lessonsPage">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <widget class="QPushButton" name="returnFromLessonsButton">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>760</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="multiplayerPage">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <widget class="QPushButton" name="returnFromMultiplayerButton">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>780</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="statisticsPage">
+     <widget class="QPushButton" name="returnFromStatisticsButton">
+      <property name="geometry">
+       <rect>
+        <x>580</x>
+        <y>820</y>
+        <width>120</width>
+        <height>120</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>120</width>
+        <height>120</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
