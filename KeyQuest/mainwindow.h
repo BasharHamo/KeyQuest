@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QPushButton>
+#include "keyboard.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,9 +29,25 @@ private slots:
     void navigateToQuizzes();
     void navigateToMultiplayer();
     void navigateToFreeStyle();
+    void onCKeyClicked();
+    void onDKeyClicked();
+    void onEKeyClicked();
+    void onFKeyClicked();
+    void onGKeyClicked();
+    void onAKeyClicked();
+    void onBKeyClicked();
+    void onC2KeyClicked();
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override;
+    void keyReleaseEvent(QKeyEvent *event) override;
+
 
 private:
     Ui::MainWindow *ui;
+    Keyboard *keyboard;
+    // Map key presses to buttons
+    QMap<int, QPushButton*> keyToButton;
 };
 
 #endif // MAINWINDOW_H

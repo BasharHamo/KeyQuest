@@ -31,5 +31,6 @@
 	<file>resources/pianoOctave.png</file>
 	<file>resources/darkBackground.png</file>
 	<file>resources/whiteBackground.png</file>
+	<file alias="piano.sf2">resources/UprightPianoKW-20220221.sf2</file>
     </qresource>
 </RCC>

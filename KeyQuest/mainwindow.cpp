@@ -2,6 +2,8 @@
 #include "ui_mainwindow.h"
 #include <QScreen>
 #include "mathutils.h"
+#include <QKeyEvent>
+#include <QtCore/QTimer>
 
 
 MainWindow::MainWindow(QWidget *parent)
@@ -37,10 +39,37 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->returnFromStatisticsButton, &QPushButton::clicked, this, &MainWindow::navigateToMainPage);
     connect(ui->returnFromFreeStyleButton, &QPushButton::clicked, this, &MainWindow::navigateToLessons);
 
+    // Initialize the keyboard
+    keyboard = new Keyboard();
+
+    // Map QPushButtons to keyboard keys
+    keyToButton[Qt::Key_A] = ui->cKey;     // 'A' -> C4
+    keyToButton[Qt::Key_S] = ui->dKey;     // 'S' -> D4
+    keyToButton[Qt::Key_D] = ui->eKey;     // 'D' -> E4
+    keyToButton[Qt::Key_F] = ui->fKey;     // 'F' -> F4
+    keyToButton[Qt::Key_G] = ui->gKey;     // 'G' -> G4
+    keyToButton[Qt::Key_H] = ui->aKey;     // 'H' -> A4
+    keyToButton[Qt::Key_J] = ui->bKey;     // 'J' -> B4
+    keyToButton[Qt::Key_K] = ui->cKey2;   // 'K' -> C5
+
+
+    // Connect each key to its corresponding function
+    connect(ui->cKey, &QPushButton::clicked, this, &MainWindow::onCKeyClicked);
+    connect(ui->dKey, &QPushButton::clicked, this, &MainWindow::onDKeyClicked);
+    connect(ui->eKey, &QPushButton::clicked, this, &MainWindow::onEKeyClicked);
+    connect(ui->fKey, &QPushButton::clicked, this, &MainWindow::onFKeyClicked);
+    connect(ui->gKey, &QPushButton::clicked, this, &MainWindow::onGKeyClicked);
+    connect(ui->aKey, &QPushButton::clicked, this, &MainWindow::onAKeyClicked);
+    connect(ui->bKey, &QPushButton::clicked, this, &MainWindow::onBKeyClicked);
+    connect(ui->cKey2, &QPushButton::clicked, this, &MainWindow::onC2KeyClicked);
+
+
+
 }
 
 MainWindow::~MainWindow()
 {
+    delete keyboard;
     delete ui;
 }
 
@@ -117,3 +146,88 @@ void MainWindow::navigateToStatistics()
 {
     ui->stackedWidget->setCurrentWidget(ui->statisticsPage);
 }
+
+// Button click handlers
+void MainWindow::onCKeyClicked() {
+    qDebug() << "C Key Pressed!";
+    keyboard->playNote(60);  // C4
+}
+
+void MainWindow::onDKeyClicked() {
+    qDebug() << "D Key Pressed!";
+    keyboard->playNote(62);  // D4
+}
+
+void MainWindow::onEKeyClicked() {
+    qDebug() << "E Key Pressed!";
+    keyboard->playNote(64);  // E4
+}
+
+void MainWindow::onFKeyClicked() {
+    qDebug() << "F Key Pressed!";
+    keyboard->playNote(65);  // F4
+}
+
+void MainWindow::onGKeyClicked() {
+    qDebug() << "G Key Pressed!";
+    keyboard->playNote(67);  // G4
+}
+
+void MainWindow::onAKeyClicked() {
+    qDebug() << "A Key Pressed!";
+    keyboard->playNote(69);  // A4
+}
+
+void MainWindow::onBKeyClicked() {
+    qDebug() << "B Key Pressed!";
+    keyboard->playNote(71);  // B4
+}
+
+// Button click handlers
+void MainWindow::onC2KeyClicked() {
+    qDebug() << "C Key Pressed!";
+    keyboard->playNote(60);  // C4
+}
+
+void MainWindow::keyPressEvent(QKeyEvent *event) {
+    if (ui->stackedWidget->currentWidget() != ui->freeStylePiano) {
+        return;
+    }
+
+    if (event->isAutoRepeat()) return;  // Ignore repeated key events
+
+    if (keyToButton.contains(event->key())) {
+        QPushButton *button = keyToButton[event->key()];
+        if (button) {
+            qDebug() << "Keyboard Pressed: " << event->text();
+
+            // Set button as pressed
+            button->setDown(true);
+            button->repaint();
+
+            // Play the note
+            button->click();
+        }
+    }
+}
+
+void MainWindow::keyReleaseEvent(QKeyEvent *event) {
+    if (ui->stackedWidget->currentWidget() != ui->freeStylePiano) {
+        return;
+    }
+
+    if (event->isAutoRepeat()) return;  // Ignore repeated key events
+
+    if (keyToButton.contains(event->key())) {
+        QPushButton *button = keyToButton[event->key()];
+        if (button) {
+            qDebug() << "Keyboard Released: " << event->text();
+
+            // Release button when key is lifted
+            button->setDown(false);
+            button->repaint();
+        }
+    }
+}
+
+
