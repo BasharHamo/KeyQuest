@@ -32,7 +32,8 @@
    <string>KeyQuest</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QMainWindow{
+   <string notr="true">
+QMainWindow{
 border-image: url(:/resources/KeyQuest.png) 0 0 0 0 stretch;
 }</string>
   </property>
@@ -110,10 +111,10 @@ border-image: url(:/resources/KeyQuest.png) 0 0 0 0 stretch;
      <widget class="QPushButton" name="quizzesButton">
       <property name="geometry">
        <rect>
-        <x>920</x>
-        <y>400</y>
-        <width>120</width>
-        <height>120</height>
+        <x>880</x>
+        <y>370</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -161,10 +162,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonsButton">
       <property name="geometry">
        <rect>
-        <x>750</x>
-        <y>400</y>
-        <width>120</width>
-        <height>120</height>
+        <x>640</x>
+        <y>370</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -212,10 +213,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="multiplayerButton">
       <property name="geometry">
        <rect>
-        <x>1100</x>
-        <y>400</y>
-        <width>120</width>
-        <height>120</height>
+        <x>1130</x>
+        <y>370</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -263,10 +264,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="statisticsButton">
       <property name="geometry">
        <rect>
-        <x>750</x>
-        <y>560</y>
-        <width>120</width>
-        <height>120</height>
+        <x>640</x>
+        <y>580</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -314,10 +315,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="settingsButton">
       <property name="geometry">
        <rect>
-        <x>920</x>
-        <y>560</y>
-        <width>120</width>
-        <height>120</height>
+        <x>880</x>
+        <y>580</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -365,10 +366,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="exitButton">
       <property name="geometry">
        <rect>
-        <x>1100</x>
-        <y>560</y>
-        <width>120</width>
-        <height>120</height>
+        <x>1130</x>
+        <y>580</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -545,13 +546,18 @@ QPushButton:pressed {
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
+     <property name="styleSheet">
+      <string notr="true">QWidget{
+border-image: url(:/resources/lessonsBackground.png) 0 0 0 0 stretch;
+}</string>
+     </property>
      <widget class="QPushButton" name="returnFromLessonsButton">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>760</y>
-        <width>120</width>
-        <height>120</height>
+        <x>1210</x>
+        <y>410</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -596,6 +602,263 @@ QPushButton:pressed {
        <string/>
       </property>
      </widget>
+     <widget class="QLabel" name="selectLesson">
+      <property name="geometry">
+       <rect>
+        <x>720</x>
+        <y>-60</y>
+        <width>500</width>
+        <height>500</height>
+       </rect>
+      </property>
+      <property name="autoFillBackground">
+       <bool>false</bool>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    border-image: url(:/resources/selectLesson.png) 0 0 0 0 stretch;
+    border: none;
+    qproperty-autoFillBackground: false;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="freeStyleButton">
+      <property name="geometry">
+       <rect>
+        <x>890</x>
+        <y>410</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/freeStyleBook.png) 120 180 85 180 stretch stretch; /*top, left, bottom, right */
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonOneButton">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>590</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonTwoButton">
+      <property name="geometry">
+       <rect>
+        <x>890</x>
+        <y>590</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonThreeButton">
+      <property name="geometry">
+       <rect>
+        <x>1210</x>
+        <y>590</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonFourButton">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>780</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonFiveButton">
+      <property name="geometry">
+       <rect>
+        <x>890</x>
+        <y>780</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="lessonSixButton">
+      <property name="geometry">
+       <rect>
+        <x>1210</x>
+        <y>780</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
     </widget>
     <widget class="QWidget" name="multiplayerPage">
      <property name="sizePolicy">
@@ -607,10 +870,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="returnFromMultiplayerButton">
       <property name="geometry">
        <rect>
-        <x>570</x>
-        <y>780</y>
-        <width>120</width>
-        <height>120</height>
+        <x>1130</x>
+        <y>370</y>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -653,6 +916,91 @@ QPushButton:pressed {
       </property>
       <property name="text">
        <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="onlineMatchButton">
+      <property name="geometry">
+       <rect>
+        <x>640</x>
+        <y>370</y>
+        <width>180</width>
+        <height>180</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/OnlineButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/OnlineDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/OnlineDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="localMatchButton">
+      <property name="geometry">
+       <rect>
+        <x>880</x>
+        <y>370</y>
+        <width>180</width>
+        <height>180</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/LocalButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/LocalDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/LocalDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="selectGameModeLabel">
+      <property name="geometry">
+       <rect>
+        <x>720</x>
+        <y>-40</y>
+        <width>500</width>
+        <height>500</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap resource="resources.qrc">:/resources/selectGameMode.png</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
       </property>
      </widget>
     </widget>
@@ -709,9 +1057,213 @@ QPushButton:pressed {
       </property>
      </widget>
     </widget>
+    <widget class="QWidget" name="freeStylePiano">
+     <property name="styleSheet">
+      <string notr="true">QWidget{
+border-image: url(:/resources/lessonsBackground.png) 0 0 0 0 stretch;
+}</string>
+     </property>
+     <widget class="QLabel" name="pianoOctave">
+      <property name="geometry">
+       <rect>
+        <x>650</x>
+        <y>540</y>
+        <width>741</width>
+        <height>201</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel{
+	border-image: url(:/resources/pianoOctave.png) 0 0 0 0 stretch;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="cKey">
+      <property name="geometry">
+       <rect>
+        <x>660</x>
+        <y>671</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="dKey">
+      <property name="geometry">
+       <rect>
+        <x>750</x>
+        <y>670</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="eKey">
+      <property name="geometry">
+       <rect>
+        <x>840</x>
+        <y>670</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="fKey">
+      <property name="geometry">
+       <rect>
+        <x>939</x>
+        <y>670</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="gKey">
+      <property name="geometry">
+       <rect>
+        <x>1029</x>
+        <y>671</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="aKey">
+      <property name="geometry">
+       <rect>
+        <x>1120</x>
+        <y>670</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bKey">
+      <property name="geometry">
+       <rect>
+        <x>1209</x>
+        <y>670</y>
+        <width>81</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="cKey_2">
+      <property name="geometry">
+       <rect>
+        <x>1310</x>
+        <y>671</y>
+        <width>71</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+ 	border-image: url(:/resources/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="returnFromFreeStyleButton">
+      <property name="geometry">
+       <rect>
+        <x>1400</x>
+        <y>550</y>
+        <width>180</width>
+        <height>180</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </widget>
    </widget>
   </widget>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

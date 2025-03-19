@@ -26,6 +26,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->quizzesButton, &QPushButton::clicked, this, &MainWindow::navigateToQuizzes);
     connect(ui->multiplayerButton, &QPushButton::clicked, this, &MainWindow::navigateToMultiplayer);
     connect(ui->statisticsButton, &QPushButton::clicked, this, &MainWindow::navigateToStatistics);
+    connect(ui->freeStyleButton, &QPushButton::clicked, this, &MainWindow::navigateToFreeStyle);
 
 
     // Connect return button to navigate back to mainPage
@@ -34,6 +35,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->returnFromMultiplayerButton, &QPushButton::clicked, this, &MainWindow::navigateToMainPage);
     connect(ui->returnFromQuizzesButton, &QPushButton::clicked, this, &MainWindow::navigateToMainPage);
     connect(ui->returnFromStatisticsButton, &QPushButton::clicked, this, &MainWindow::navigateToMainPage);
+    connect(ui->returnFromFreeStyleButton, &QPushButton::clicked, this, &MainWindow::navigateToLessons);
 
 }
 
@@ -53,23 +55,37 @@ void MainWindow::scaleAllButtons()
     int designWidth = 1920;
     int designHeight = 1080;
 
+    QList<QLabel*> labels = {
+                              ui->selectGameModeLabel, ui->selectLesson, ui->pianoOctave
+    };
+
     // Scale buttons only once
     QList<QPushButton*> buttons = {
         ui->lessonsButton, ui->quizzesButton, ui->statisticsButton,
         ui->settingsButton, ui->exitButton, ui->multiplayerButton, ui->returnFromLessonsButton, ui->returnFromSettingsButton, ui->returnFromMultiplayerButton, ui->returnFromQuizzesButton,
-        ui->returnFromStatisticsButton,
+        ui->returnFromStatisticsButton, ui->onlineMatchButton, ui->localMatchButton, ui->freeStyleButton, ui->lessonOneButton, ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
+        ui->lessonFiveButton, ui->lessonSixButton, ui->cKey, ui->dKey, ui->eKey, ui->fKey, ui->gKey, ui->aKey, ui->bKey, ui->cKey, ui->returnFromFreeStyleButton
     };
 
     for (QPushButton* btn : buttons) {
         MathUtils::scaleWidget(btn, btn->geometry().x(), btn->geometry().y(), btn->geometry().width(), btn->geometry().height(),
                                screenWidth, screenHeight, designWidth, designHeight);
     }
-}
 
+    for (QLabel* lbl : labels){
+        MathUtils::scaleWidget(lbl, lbl->geometry().x(), lbl->geometry().y(), lbl->geometry().width(), lbl->geometry().height(),
+                               screenWidth, screenHeight, designWidth, designHeight);
+    }
+}
 
 void MainWindow::navigateToSettings()
 {
     ui->stackedWidget->setCurrentWidget(ui->settingsPage);
+}
+
+void MainWindow::navigateToFreeStyle()
+{
+    ui->stackedWidget->setCurrentWidget(ui->freeStylePiano);
 }
 
 void MainWindow::navigateToMainPage()

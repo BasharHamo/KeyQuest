@@ -9,16 +9,22 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    keyboard.cpp \
     main.cpp \
     mainwindow.cpp \
     mathutils.cpp
 
 HEADERS += \
+    keyboard.h \
     mainwindow.h \
     mathutils.h
 
 FORMS += \
     mainwindow.ui
+
+
+INCLUDEPATH += /opt/homebrew/include
+LIBS += -L/opt/homebrew/lib -lfluidsynth
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -27,3 +33,4 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     resources.qrc
+

@@ -27,6 +27,7 @@ private slots:
     void navigateToStatistics();
     void navigateToQuizzes();
     void navigateToMultiplayer();
+    void navigateToFreeStyle();
 
 private:
     Ui::MainWindow *ui;
