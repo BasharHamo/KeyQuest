@@ -50,10 +50,16 @@ MainWindow::MainWindow(QWidget *parent)
     keyToButton[Qt::Key_G] = ui->gKey;     // 'G' -> G4
     keyToButton[Qt::Key_H] = ui->aKey;     // 'H' -> A4
     keyToButton[Qt::Key_J] = ui->bKey;     // 'J' -> B4
-    keyToButton[Qt::Key_K] = ui->cKey2;   // 'K' -> C5
+    keyToButton[Qt::Key_K] = ui->cKey2;    // 'K' -> C5
 
+    // Sharp keys (Black Keys)
+    keyToButton[Qt::Key_W] = ui->cSharp;   // 'W' -> C#4
+    keyToButton[Qt::Key_E] = ui->dSharp;   // 'E' -> D#4
+    keyToButton[Qt::Key_T] = ui->fSharp;   // 'T' -> F#4
+    keyToButton[Qt::Key_Y] = ui->gSharp;   // 'Y' -> G#4
+    keyToButton[Qt::Key_U] = ui->aSharp;   // 'U' -> A#4
 
-    // Connect each key to its corresponding function
+    // Connect each key to its corresponding function (White Keys)
     connect(ui->cKey, &QPushButton::clicked, this, &MainWindow::onCKeyClicked);
     connect(ui->dKey, &QPushButton::clicked, this, &MainWindow::onDKeyClicked);
     connect(ui->eKey, &QPushButton::clicked, this, &MainWindow::onEKeyClicked);
@@ -63,6 +69,12 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->bKey, &QPushButton::clicked, this, &MainWindow::onBKeyClicked);
     connect(ui->cKey2, &QPushButton::clicked, this, &MainWindow::onC2KeyClicked);
 
+    // Connect each sharp key to its corresponding function (Black Keys)
+    connect(ui->cSharp, &QPushButton::clicked, this, &MainWindow::onCSharpKeyClicked);
+    connect(ui->dSharp, &QPushButton::clicked, this, &MainWindow::onDSharpKeyClicked);
+    connect(ui->fSharp, &QPushButton::clicked, this, &MainWindow::onFSharpKeyClicked);
+    connect(ui->gSharp, &QPushButton::clicked, this, &MainWindow::onGSharpKeyClicked);
+    connect(ui->aSharp, &QPushButton::clicked, this, &MainWindow::onASharpKeyClicked);
 
 
 }
@@ -93,7 +105,8 @@ void MainWindow::scaleAllButtons()
         ui->lessonsButton, ui->quizzesButton, ui->statisticsButton,
         ui->settingsButton, ui->exitButton, ui->multiplayerButton, ui->returnFromLessonsButton, ui->returnFromSettingsButton, ui->returnFromMultiplayerButton, ui->returnFromQuizzesButton,
         ui->returnFromStatisticsButton, ui->onlineMatchButton, ui->localMatchButton, ui->freeStyleButton, ui->lessonOneButton, ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
-        ui->lessonFiveButton, ui->lessonSixButton, ui->cKey, ui->dKey, ui->eKey, ui->fKey, ui->gKey, ui->aKey, ui->bKey, ui->cKey, ui->returnFromFreeStyleButton
+        ui->lessonFiveButton, ui->lessonSixButton, ui->cKey, ui->dKey, ui->eKey, ui->fKey, ui->gKey, ui->aKey, ui->bKey, ui->cKey, ui->returnFromFreeStyleButton, ui->cSharp, ui->dSharp, ui->fSharp,
+        ui->gSharp, ui->aSharp
     };
 
     for (QPushButton* btn : buttons) {
@@ -153,9 +166,19 @@ void MainWindow::onCKeyClicked() {
     keyboard->playNote(60);  // C4
 }
 
+void MainWindow::onCSharpKeyClicked() {
+    qDebug() << "C# Key Pressed!";
+    keyboard->playNote(61);  // C#4
+}
+
 void MainWindow::onDKeyClicked() {
     qDebug() << "D Key Pressed!";
     keyboard->playNote(62);  // D4
+}
+
+void MainWindow::onDSharpKeyClicked() {
+    qDebug() << "D# Key Pressed!";
+    keyboard->playNote(63);  // D#4
 }
 
 void MainWindow::onEKeyClicked() {
@@ -168,9 +191,19 @@ void MainWindow::onFKeyClicked() {
     keyboard->playNote(65);  // F4
 }
 
+void MainWindow::onFSharpKeyClicked() {
+    qDebug() << "F# Key Pressed!";
+    keyboard->playNote(66);  // F#4
+}
+
 void MainWindow::onGKeyClicked() {
     qDebug() << "G Key Pressed!";
     keyboard->playNote(67);  // G4
+}
+
+void MainWindow::onGSharpKeyClicked() {
+    qDebug() << "G# Key Pressed!";
+    keyboard->playNote(68);  // G#4
 }
 
 void MainWindow::onAKeyClicked() {
@@ -178,15 +211,21 @@ void MainWindow::onAKeyClicked() {
     keyboard->playNote(69);  // A4
 }
 
+void MainWindow::onASharpKeyClicked() {
+    qDebug() << "A# Key Pressed!";
+    keyboard->playNote(70);  // A#4
+}
+
 void MainWindow::onBKeyClicked() {
     qDebug() << "B Key Pressed!";
     keyboard->playNote(71);  // B4
 }
 
+
 // Button click handlers
 void MainWindow::onC2KeyClicked() {
     qDebug() << "C Key Pressed!";
-    keyboard->playNote(60);  // C4
+    keyboard->playNote(72);  // C4
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event) {
