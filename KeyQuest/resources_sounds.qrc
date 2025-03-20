@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/sounds">
+	    <file alias="piano.sf2">resources_sounds/UprightPianoKW-20220221.sf2</file>
+    </qresource>
+</RCC>

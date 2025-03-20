@@ -34,24 +34,42 @@ Keyboard::Keyboard() {
         return;
     }
 
-    // **Extract the SoundFont from Qt Resources**
+    // Extract the SoundFont from Qt Resources
     QString tempPath = QStandardPaths::writableLocation(QStandardPaths::TempLocation) + "/piano.sf2";
-    QFile soundFontFile(":/piano.sf2");
+    QFile soundFontFile(":/sounds/piano.sf2"); // Make sure this matches your .qrc prefix!
 
-    if (!QFile::exists(tempPath)) {
-        if (soundFontFile.copy(tempPath)) {
+    if (!QFile::exists(tempPath)) { // Check if file is already extracted
+        if (soundFontFile.exists()) { // Check if the file exists in resources
+            if (soundFontFile.open(QIODevice::ReadOnly)) {
+                QFile tempFile(tempPath);
+                if (tempFile.open(QIODevice::WriteOnly)) {
+                    if (tempFile.write(soundFontFile.readAll()) == -1) {
+                        qDebug() << "ERROR: Failed to write SoundFont to disk!";
+                        return;
+                    }
+                    tempFile.close();
+
 #ifdef Q_OS_WIN
-            QFile::setPermissions(tempPath, QFile::ReadUser | QFile::WriteUser);
+                    QFile::setPermissions(tempPath, QFile::ReadUser | QFile::WriteUser);
 #else
-            QFile::setPermissions(tempPath, QFile::ReadOwner | QFile::WriteOwner);
+                    QFile::setPermissions(tempPath, QFile::ReadOwner | QFile::WriteOwner);
 #endif
-            qDebug() << "Extracted SoundFont to: " << tempPath;
+                    qDebug() << "Extracted SoundFont to:" << tempPath;
+                } else {
+                    qDebug() << "ERROR: Failed to create temp file!";
+                    return;
+                }
+                soundFontFile.close();
+            } else {
+                qDebug() << "ERROR: Failed to open resource SoundFont file!";
+                return;
+            }
         } else {
-            qDebug() << "ERROR: Failed to extract SoundFont!";
+            qDebug() << "ERROR: SoundFont resource not found!";
             return;
         }
     } else {
-        qDebug() << "SoundFont already extracted at: " << tempPath;
+        qDebug() << "SoundFont already exists at:" << tempPath;
     }
 
     // **Load SoundFont in FluidSynth**

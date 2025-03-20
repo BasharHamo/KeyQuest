@@ -1,7 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>resources/KeyQuest.png</file>
-        <file>resources/octave.png</file>
         <file>resources/QuizzesButton.png</file>
         <file>resources/QuizzesDarkButton.png</file>
         <file>resources/StatisticsButton.png</file>
@@ -31,6 +30,5 @@
 	<file>resources/pianoOctave.png</file>
 	<file>resources/darkBackground.png</file>
 	<file>resources/whiteBackground.png</file>
-	<file alias="piano.sf2">resources/UprightPianoKW-20220221.sf2</file>
     </qresource>
 </RCC>
