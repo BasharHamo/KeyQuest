@@ -19,7 +19,7 @@ Keyboard::Keyboard() {
 #elif defined(Q_OS_WIN)
     fluid_settings_setstr(settings, "audio.driver", "dsound");
 #elif defined(Q_OS_LINUX)
-    fluid_settings_setstr(settings, "audio.driver", "alsa");
+    fluid_settings_setstr(settings, "audio.driver", "pulseaudio");
 #endif
 
     synth = new_fluid_synth(settings);
