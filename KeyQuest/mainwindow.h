@@ -29,6 +29,7 @@ private slots:
     void navigateToQuizzes();
     void navigateToMultiplayer();
     void navigateToFreeStyle();
+    // White Keys
     void onCKeyClicked();
     void onDKeyClicked();
     void onEKeyClicked();
@@ -37,6 +38,13 @@ private slots:
     void onAKeyClicked();
     void onBKeyClicked();
     void onC2KeyClicked();
+
+    // Sharp Keys (Black Keys)
+    void onCSharpKeyClicked();
+    void onDSharpKeyClicked();
+    void onFSharpKeyClicked();
+    void onGSharpKeyClicked();
+    void onASharpKeyClicked();
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

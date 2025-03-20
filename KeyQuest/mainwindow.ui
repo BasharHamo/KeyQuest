@@ -33,6 +33,7 @@
   </property>
   <property name="styleSheet">
    <string notr="true">
+
 QMainWindow{
 border-image: url(:/resources/KeyQuest.png) 0 0 0 0 stretch;
 }</string>
@@ -88,6 +89,9 @@ border-image: url(:/resources/KeyQuest.png) 0 0 0 0 stretch;
     </property>
     <property name="styleSheet">
      <string notr="true"/>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
     </property>
     <widget class="QWidget" name="mainPage">
      <property name="sizePolicy">
@@ -548,7 +552,7 @@ QPushButton:pressed {
      </property>
      <property name="styleSheet">
       <string notr="true">QWidget{
-border-image: url(:/resources/lessonsBackground.png) 0 0 0 0 stretch;
+border-image: url(:/lessons/lessonsImages/lessonsBackground.png) 0 0 0 0 stretch;
 }</string>
      </property>
      <widget class="QPushButton" name="returnFromLessonsButton">
@@ -616,7 +620,7 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QLabel {
-    border-image: url(:/resources/selectLesson.png) 0 0 0 0 stretch;
+    border-image: url(:/lessons/lessonsImages/selectLesson.png) 0 0 0 0 stretch;
     border: none;
     qproperty-autoFillBackground: false;
 }</string>
@@ -640,19 +644,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/freeStyleBook.png) 120 180 85 180 stretch stretch; /*top, left, bottom, right */
+    border-image: url(:/lessons/lessonsImages/freeStyleBook.png) 120 180 85 180 stretch stretch; /*top, left, bottom, right */
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -673,19 +677,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/BasicPianoNotesBook.png) 0 0 0 0 stretch stretch;
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/BasicPianoNotesBook.png) 0 0 0 0 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/BasicPianoNotesBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -706,19 +710,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -739,19 +743,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorTriadsBook.png) 0 0 0 0 stretch stretch;
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorTriadsBook.png) 0 0 0 0 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorTriadsBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -772,19 +776,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorScalesBook.png) 0 0 0 0 stretch stretch;
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorScalesBook.png)  0 0 0 0 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorScalesBook.png)  0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -805,19 +809,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/IdentifyingBook.png) 0 0 0 0 stretch stretch;
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/IdentifyingBook.png) 0 0 0 0 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/IdentifyingBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -838,19 +842,19 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/PlayingBook.png) 0 0 0 0 stretch stretch;
     border: none; /* Remove border */
     padding: 0px;
 }
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/PlayingBook.png) 0 0 0 0 stretch stretch;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/resources/LessonBook.png) 0 0 0 0 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/PlayingBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -997,7 +1001,7 @@ QPushButton:pressed {
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="resources.qrc">:/resources/selectGameMode.png</pixmap>
+       <pixmap resource="multiplayerImages.qrc">:/multiplayer/multiplayerImages/selectGameMode.png</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -1060,7 +1064,7 @@ QPushButton:pressed {
     <widget class="QWidget" name="freeStylePiano">
      <property name="styleSheet">
       <string notr="true">QWidget{
-border-image: url(:/resources/lessonsBackground.png) 0 0 0 0 stretch;
+border-image: url(:/lessons/lessonsImages/lessonsBackground.png) 0 0 0 0 stretch;
 }</string>
      </property>
      <widget class="QLabel" name="pianoOctave">
@@ -1074,7 +1078,7 @@ border-image: url(:/resources/lessonsBackground.png) 0 0 0 0 stretch;
       </property>
       <property name="styleSheet">
        <string notr="true">QLabel{
-	border-image: url(:/resources/pianoOctave.png) 0 0 0 0 stretch;
+	border-image: url(:/piano/pianoImages/pianoOctave.png) 0 0 0 0 stretch;
 }</string>
       </property>
       <property name="text">
@@ -1092,11 +1096,11 @@ border-image: url(:/resources/lessonsBackground.png) 0 0 0 0 stretch;
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1114,11 +1118,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1136,11 +1140,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1158,11 +1162,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1180,11 +1184,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1202,11 +1206,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1224,11 +1228,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1246,11 +1250,11 @@ QPushButton:pressed {
       </property>
       <property name="styleSheet">
        <string notr="true">QPushButton {
- 	border-image: url(:/resources/whiteBackground.png);
+ 	border-image: url(:/piano/pianoImages/whiteBackground.png);
 }
 
 QPushButton:pressed {
-    border-image: url(:/resources/darkBackground.png);
+    border-image: url(:/piano/pianoImages/darkBackground.png);
 }</string>
       </property>
       <property name="text">
@@ -1290,12 +1294,122 @@ QPushButton:pressed {
        <string/>
       </property>
      </widget>
+     <widget class="QPushButton" name="cSharp">
+      <property name="geometry">
+       <rect>
+        <x>720</x>
+        <y>540</y>
+        <width>31</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+	border-image: url(:/piano/pianoImages/darkBackground.png);
+}
+
+QPushButton:pressed {
+    border-image: url(:/piano/pianoImages/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="dSharp">
+      <property name="geometry">
+       <rect>
+        <x>829</x>
+        <y>540</y>
+        <width>31</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+	border-image: url(:/piano/pianoImages/darkBackground.png);
+}
+
+QPushButton:pressed {
+    border-image: url(:/piano/pianoImages/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="fSharp">
+      <property name="geometry">
+       <rect>
+        <x>990</x>
+        <y>540</y>
+        <width>31</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+	border-image: url(:/piano/pianoImages/darkBackground.png);
+}
+
+QPushButton:pressed {
+    border-image: url(:/piano/pianoImages/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="gSharp">
+      <property name="geometry">
+       <rect>
+        <x>1100</x>
+        <y>540</y>
+        <width>31</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+	border-image: url(:/piano/pianoImages/darkBackground.png);
+}
+
+QPushButton:pressed {
+    border-image: url(:/piano/pianoImages/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="aSharp">
+      <property name="geometry">
+       <rect>
+        <x>1200</x>
+        <y>540</y>
+        <width>31</width>
+        <height>111</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton{
+	border-image: url(:/piano/pianoImages/darkBackground.png);
+}
+
+QPushButton:pressed {
+    border-image: url(:/piano/pianoImages/whiteBackground.png);
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
     </widget>
    </widget>
   </widget>
  </widget>
  <resources>
-  <include location="resources.qrc"/>
+  <include location="multiplayerImages.qrc"/>
  </resources>
  <connections/>
 </ui>
