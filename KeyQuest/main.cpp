@@ -4,6 +4,10 @@
 
 int main(int argc, char *argv[])
 {
+    // Enable High DPI scaling
+    QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+    QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
+    
     QApplication a(argc, argv);
     MainWindow w;
     w.show();
