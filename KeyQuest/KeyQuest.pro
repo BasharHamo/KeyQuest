@@ -10,12 +10,14 @@ CONFIG += c++17
 
 SOURCES += \
     keyboard.cpp \
+    scoringsystem.cpp \
     main.cpp \
     mainwindow.cpp \
     mathutils.cpp
 
 HEADERS += \
     keyboard.h \
+    scoringsystem.h \
     mainwindow.h \
     mathutils.h
 

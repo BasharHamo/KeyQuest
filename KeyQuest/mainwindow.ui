@@ -1404,6 +1404,30 @@ QPushButton:pressed {
        <string/>
       </property>
      </widget>
+     <widget class="QLabel" name="accuracyLabel">
+      <property name="geometry">
+       <rect>
+        <x>650</x>
+        <y>390</y>
+        <width>741</width>
+        <height>81</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>60</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+	border-image: 0 0 0 0 stretch;
+	color: black;
+}</string>
+      </property>
+      <property name="text">
+       <string>ACCURACY: </string>
+      </property>
+     </widget>
     </widget>
    </widget>
   </widget>

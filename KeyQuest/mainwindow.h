@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <QPushButton>
 #include "keyboard.h"
+#include "scoringsystem.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -54,8 +55,12 @@ protected:
 private:
     Ui::MainWindow *ui;
     Keyboard *keyboard;
+    ScoringSystem *scoringSystem;
     // Map key presses to buttons
     QMap<int, QPushButton*> keyToButton;
+
+    // Used to update the accuracy label on the freestyle page.
+    void updateAccuracyLabel();
 };
 
 #endif // MAINWINDOW_H

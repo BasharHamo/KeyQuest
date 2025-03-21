@@ -41,6 +41,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Initialize the keyboard
     keyboard = new Keyboard();
+    // Initialize the scoring system.
+    scoringSystem = new ScoringSystem();
 
     // Map QPushButtons to keyboard keys
     keyToButton[Qt::Key_A] = ui->cKey;     // 'A' -> C4
@@ -82,6 +84,7 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete keyboard;
+    delete scoringSystem;
     delete ui;
 }
 
@@ -97,7 +100,7 @@ void MainWindow::scaleAllButtons()
     int designHeight = 1080;
 
     QList<QLabel*> labels = {
-                              ui->selectGameModeLabel, ui->selectLesson, ui->pianoOctave
+                              ui->selectGameModeLabel, ui->selectLesson, ui->pianoOctave, ui->accuracyLabel
     };
 
     // Scale buttons only once
@@ -127,6 +130,8 @@ void MainWindow::navigateToSettings()
 
 void MainWindow::navigateToFreeStyle()
 {
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
     ui->stackedWidget->setCurrentWidget(ui->freeStylePiano);
 }
 
@@ -142,6 +147,7 @@ void MainWindow::exitApplication()
 
 void MainWindow::navigateToLessons()
 {
+    scoringSystem->reset();
     ui->stackedWidget->setCurrentWidget(ui->lessonsPage);
 }
 
@@ -164,68 +170,131 @@ void MainWindow::navigateToStatistics()
 void MainWindow::onCKeyClicked() {
     qDebug() << "C Key Pressed!";
     keyboard->playNote(60);  // C4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(60, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onCSharpKeyClicked() {
     qDebug() << "C# Key Pressed!";
     keyboard->playNote(61);  // C#4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(61, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onDKeyClicked() {
     qDebug() << "D Key Pressed!";
     keyboard->playNote(62);  // D4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(62, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onDSharpKeyClicked() {
     qDebug() << "D# Key Pressed!";
     keyboard->playNote(63);  // D#4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(63, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onEKeyClicked() {
     qDebug() << "E Key Pressed!";
     keyboard->playNote(64);  // E4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(64, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onFKeyClicked() {
     qDebug() << "F Key Pressed!";
     keyboard->playNote(65);  // F4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(65, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onFSharpKeyClicked() {
     qDebug() << "F# Key Pressed!";
     keyboard->playNote(66);  // F#4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(66, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onGKeyClicked() {
     qDebug() << "G Key Pressed!";
     keyboard->playNote(67);  // G4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(67, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onGSharpKeyClicked() {
     qDebug() << "G# Key Pressed!";
     keyboard->playNote(68);  // G#4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(68, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onAKeyClicked() {
     qDebug() << "A Key Pressed!";
     keyboard->playNote(69);  // A4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(69, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onASharpKeyClicked() {
     qDebug() << "A# Key Pressed!";
     keyboard->playNote(70);  // A#4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(70, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::onBKeyClicked() {
     qDebug() << "B Key Pressed!";
     keyboard->playNote(71);  // B4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(71, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
-
-// Button click handlers
 void MainWindow::onC2KeyClicked() {
     qDebug() << "C Key Pressed!";
     keyboard->playNote(72);  // C4
+
+    // DEBUG
+    scoringSystem->checkExpectedInput(72, scoringSystem->getExpectedNote());
+    updateAccuracyLabel();
+    scoringSystem->generateNextExpectedNode(72, 60);
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event) {
@@ -269,4 +338,11 @@ void MainWindow::keyReleaseEvent(QKeyEvent *event) {
     }
 }
 
-
+// Updates the accuracy label on the freestyle page.
+void MainWindow::updateAccuracyLabel() {
+    std::string accuracyString = "ACCURACY: ";
+    accuracyString += std::to_string(scoringSystem->getAccuracy());
+    accuracyString += "%";
+    const QString labelText = QString::fromStdString(accuracyString);
+    ui->accuracyLabel->setText(labelText);
+}
