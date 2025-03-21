@@ -147,11 +147,4 @@ void MainWindow::exitApplication()
     QCoreApplication::quit();
 }
 
-// Updates the accuracy label on the freestyle page.
-void MainWindow::updateAccuracyLabel() {
-    std::string accuracyString = "ACCURACY: ";
-    accuracyString += std::to_string(scoringSystem->getAccuracy());
-    accuracyString += "%";
-    const QString labelText = QString::fromStdString(accuracyString);
-    ui->accuracyLabel->setText(labelText);
-}
+
