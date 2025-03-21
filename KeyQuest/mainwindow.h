@@ -2,13 +2,10 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QPushButton>
-#include "keyboard.h"
+#include "navigationmanager.h"
 
 QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
+namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
 class MainWindow : public QMainWindow
@@ -19,43 +16,17 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-private slots:
-    void navigateToSettings();  // Function to switch screens
-    void navigateToMainPage();
-    void scaleAllButtons();
+private Q_SLOTS:
+    void handlePageChange(QWidget* newPage);
     void exitApplication();
-    void navigateToLessons();
-    void navigateToStatistics();
-    void navigateToQuizzes();
-    void navigateToMultiplayer();
-    void navigateToFreeStyle();
-    // White Keys
-    void onCKeyClicked();
-    void onDKeyClicked();
-    void onEKeyClicked();
-    void onFKeyClicked();
-    void onGKeyClicked();
-    void onAKeyClicked();
-    void onBKeyClicked();
-    void onC2KeyClicked();
-
-    // Sharp Keys (Black Keys)
-    void onCSharpKeyClicked();
-    void onDSharpKeyClicked();
-    void onFSharpKeyClicked();
-    void onGSharpKeyClicked();
-    void onASharpKeyClicked();
-
-protected:
-    void keyPressEvent(QKeyEvent *event) override;
-    void keyReleaseEvent(QKeyEvent *event) override;
-
 
 private:
+    void setupNavigation();
+    void setupConnections();
+    void scaleAllButtons();
+
     Ui::MainWindow *ui;
-    Keyboard *keyboard;
-    // Map key presses to buttons
-    QMap<int, QPushButton*> keyToButton;
+    NavigationManager* navigationManager;
 };
 
 #endif // MAINWINDOW_H
