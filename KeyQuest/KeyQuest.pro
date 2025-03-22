@@ -19,6 +19,7 @@ SOURCES += \
     mathutils.cpp \
     navigationmanager.cpp \
     pianowidget.cpp \
+    scoringsystem.cpp
 
 HEADERS += \
     backgroundpage.h \
@@ -29,7 +30,8 @@ HEADERS += \
     mainwindow.h \
     mathutils.h \
     navigationmanager.h \
-    pianowidget.h
+    pianowidget.h \
+    scoringsystem.h
 
 FORMS += \
     mainwindow.ui 
