@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "navigationmanager.h"
+#include "multiplayergamewidget.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -27,6 +28,7 @@ private:
 
     Ui::MainWindow *ui;
     NavigationManager* navigationManager;
+    MultiplayerGameWidget* gameWidget;
 };
 
 #endif // MAINWINDOW_H
