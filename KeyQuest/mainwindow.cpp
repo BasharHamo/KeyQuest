@@ -70,6 +70,8 @@ void MainWindow::setupConnections()
     connect(ui->returnFromMultiplayerButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
     connect(ui->returnFromQuizzesButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
     connect(ui->returnFromStatisticsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
+    //Implemented this, navigation not working?
+    connect(ui->returnFromFreeStyleButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
 }
 
 void MainWindow::handlePageChange(QWidget* newPage)
@@ -117,7 +119,11 @@ void MainWindow::scaleAllButtons()
         ui->returnFromStatisticsButton, ui->onlineMatchButton, 
         ui->localMatchButton, ui->freeStyleButton, ui->lessonOneButton, 
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
-        ui->lessonFiveButton, ui->lessonSixButton
+        ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton
+    };
+
+    QList<QFrame*> frames = {
+        ui->pianoPlaceholder
     };
 
     // Scale the stacked widget to fill the window
@@ -139,6 +145,14 @@ void MainWindow::scaleAllButtons()
                              geo.width(), geo.height(),
                              screenSize.width(), screenSize.height(), 
                              designWidth, designHeight);
+    }
+
+    for (QFrame* frm : frames){
+        QRect geo = frm->geometry();
+        MathUtils::scaleWidget(frm, geo.x(), geo.y(),
+                               geo.width(), geo.height(),
+                               screenSize.width(), screenSize.height(),
+                               designWidth, designHeight);
     }
 }
 
