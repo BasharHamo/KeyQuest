@@ -17,6 +17,8 @@ SOURCES += \
     mainpage.cpp \
     mainwindow.cpp \
     mathutils.cpp \
+    multiplayergame.cpp \
+    multiplayergamewidget.cpp \
     navigationmanager.cpp \
     pianowidget.cpp \
 
@@ -28,6 +30,8 @@ HEADERS += \
     mainpage.h \
     mainwindow.h \
     mathutils.h \
+    multiplayergame.h \
+    multiplayergamewidget.h \
     navigationmanager.h \
     pianowidget.h
 

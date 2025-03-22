@@ -573,6 +573,22 @@ QPushButton:pressed {
        <string/>
       </property>
      </widget>
+     <widget class="QFrame" name="gamePlayPlaceHolder">
+      <property name="geometry">
+       <rect>
+        <x>799</x>
+        <y>250</y>
+        <width>361</width>
+        <height>151</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+     </widget>
     </widget>
     <widget class="LessonsPage" name="quizzesPage">
      <property name="sizePolicy">

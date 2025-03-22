@@ -11,6 +11,7 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , navigationManager(nullptr)
+    , gameWidget(nullptr)
 {
     ui->setupUi(this);
 
@@ -36,6 +37,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     setupNavigation();
     setupConnections();
+
+    // Create the game widget
+    gameWidget = new MultiplayerGameWidget(this);
 }
 
 MainWindow::~MainWindow()
@@ -43,9 +47,6 @@ MainWindow::~MainWindow()
     delete ui;
     delete navigationManager;
 }
-
-
-
 
 void MainWindow::setupNavigation()
 {
@@ -87,10 +88,36 @@ void MainWindow::handlePageChange(QWidget* newPage)
     // If we're entering the freestyle page, attach the piano
     if (newPage == ui->freeStylePage) {
         piano->attachToPlaceholder(ui->pianoPlaceholder);
-    } else if (newPage == ui->localGamePlayScreen){
+        // Disconnect piano from game widget if it was connected
+        disconnect(piano, nullptr, gameWidget, nullptr);
+        
+        // Delete the game widget when leaving the game screen
+        if (gameWidget) {
+            delete gameWidget;
+            gameWidget = nullptr;
+        }
+    } else if (newPage == ui->localGamePlayScreen) {
         piano->attachToPlaceholder(ui->pianoLocalPlaceholder);
+        
+        // Create a new game widget instance when entering the game screen
+        if (gameWidget) {
+            delete gameWidget;
+            gameWidget = nullptr;
+        }
+        gameWidget = new MultiplayerGameWidget(this);
+        gameWidget->setParent(ui->gamePlayPlaceHolder);
+        gameWidget->setGeometry(ui->gamePlayPlaceHolder->rect());
+        gameWidget->show();
+            
+        // Connect piano's keyPressed signal to game widget
+        connect(piano, &PianoWidget::keyPressed, gameWidget, &MultiplayerGameWidget::handleKeyPressed);
+    } else {
+        // If navigating to any other page, cleanup the game widget
+        if (gameWidget) {
+            delete gameWidget;
+            gameWidget = nullptr;
+        }
     }
-
 }
 
 void MainWindow::scaleAllButtons()
