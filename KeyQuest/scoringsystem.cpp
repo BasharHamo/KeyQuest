@@ -13,7 +13,7 @@ ScoringSystem::ScoringSystem() {}
 void ScoringSystem::evaluate(unsigned int inputNote, unsigned int expectedNote) {
     totalKeyPresses++;
     if (inputNote == expectedNote) correctKeyPresses++;
-    accuracy = (float)totalCorrectKeyPresses / totalKeyPresses;
+    accuracy = (float)correctKeyPresses / totalKeyPresses;
 }
 
 /*!
