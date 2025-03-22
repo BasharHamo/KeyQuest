@@ -13,12 +13,14 @@ public:
 
 public Q_SLOTS:
     void navigateToMainPage();
+    void navigateToQuizzes();
     void navigateToSettings();
     void navigateToLessons();
-    void navigateToQuizzes();
     void navigateToMultiplayer();
     void navigateToStatistics();
     void navigateToFreeStyle();
+    void navigateToLocalMultiplayer();
+    void navigateToGamePlay();
 
 Q_SIGNALS:
     void pageChanged(QWidget* newPage);
