@@ -5,6 +5,7 @@
 #include <QPushButton>
 #include <QVector>
 #include <QFrame>
+#include <QLabel>
 #include "keyboard.h"
 
 class PianoWidget : public QWidget {
@@ -26,9 +27,13 @@ private:
     // UI Elements
     QVector<QPushButton*> m_whiteKeys;
     QVector<QPushButton*> m_blackKeys;
+    QVector<QLabel*> m_whiteKeyLabels;      // Labels for white keys
+    QVector<QLabel*> m_blackKeyLabels;      // Labels for black keys
+    QPushButton* m_labelToggleButton;       // Button to toggle labels
     QFrame* m_currentPlaceholder;
     Keyboard* m_keyboard;
     QMap<int, QPushButton*> m_keyToButton;
+    bool m_showLabels;                      // Whether labels are currently shown
 
     // Setup methods
     void initializePiano();
@@ -36,11 +41,14 @@ private:
     void applyKeyStyles();
     void connectKeySignals();
     void setupKeyboardMapping();
+    void setupKeyLabels();                  // New method to setup key labels
+    void updateKeyLabelsVisibility();       // New method to update label visibility
 
 private Q_SLOTS:
     void onWhiteKeyPressed();
     void onBlackKeyPressed();
     void onKeyReleased();
+    void onToggleLabels();                 // New slot for toggle button
 
 Q_SIGNALS:
     void keyPressed(int noteIndex);

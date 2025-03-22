@@ -22,9 +22,29 @@ PianoWidget::PianoWidget(QWidget* parent)
     : QWidget(parent)
     , m_currentPlaceholder(nullptr)
     , m_keyboard(new Keyboard())
+    , m_labelToggleButton(new QPushButton(this))
+    , m_showLabels(false)
 {
     // Set focus policy to receive keyboard events
     setFocusPolicy(Qt::StrongFocus);
+    
+    // Setup toggle button
+    m_labelToggleButton->setText("Keys");
+    m_labelToggleButton->setCheckable(true);
+    m_labelToggleButton->setStyleSheet(
+        "QPushButton {"
+        "    background-color: #333;"
+        "    color: white;"
+        "    border: 1px solid #666;"
+        "    border-radius: 4px;"
+        "    padding: 4px 8px;"
+        "}"
+        "QPushButton:checked {"
+        "    background-color: #666;"
+        "    border: 1px solid #999;"
+        "}"
+    );
+    connect(m_labelToggleButton, &QPushButton::toggled, this, &PianoWidget::onToggleLabels);
     
     initializePiano();
     setupKeyboardMapping();
@@ -39,6 +59,12 @@ void PianoWidget::initializePiano() {
     for (int i = 0; i < numWhiteKeys; i++) {
         QPushButton* key = new QPushButton(this);
         m_whiteKeys.append(key);
+        
+        // Create label for this key
+        QLabel* label = new QLabel(this);
+        label->setAlignment(Qt::AlignCenter);
+        label->hide();
+        m_whiteKeyLabels.append(label);
     }
 
     // Create black keys (they go on top)
@@ -46,9 +72,16 @@ void PianoWidget::initializePiano() {
     for (int i = 0; i < numBlackKeys; i++) {
         QPushButton* key = new QPushButton(this);
         m_blackKeys.append(key);
+        
+        // Create label for this key
+        QLabel* label = new QLabel(this);
+        label->setAlignment(Qt::AlignCenter);
+        label->hide();
+        m_blackKeyLabels.append(label);
     }
 
     applyKeyStyles();
+    setupKeyLabels();
     connectKeySignals();
 }
 
@@ -116,6 +149,52 @@ void PianoWidget::applyKeyStyles() {
     }
 }
 
+void PianoWidget::setupKeyLabels() {
+    // White key labels (notes only)
+    const QString whiteKeyNotes[] = {"C", "D", "E", "F", "G", "A", "B", "C"};
+    
+    for (int i = 0; i < m_whiteKeyLabels.size(); i++) {
+        m_whiteKeyLabels[i]->setText(whiteKeyNotes[i]);
+        m_whiteKeyLabels[i]->setStyleSheet(
+            "QLabel {"
+            "    color: black;"
+            "    background: transparent;"
+            "    font-size: 14px;"  // Made font slightly larger since we have less text
+            "    font-weight: bold;"
+            "}"
+        );
+    }
+    
+    // Black key labels (notes only)
+    const QString blackKeyNotes[] = {"C#", "D#", "F#", "G#", "A#"};
+    
+    for (int i = 0; i < m_blackKeyLabels.size(); i++) {
+        m_blackKeyLabels[i]->setText(blackKeyNotes[i]);
+        m_blackKeyLabels[i]->setStyleSheet(
+            "QLabel {"
+            "    color: white;"
+            "    background: transparent;"
+            "    font-size: 12px;"
+            "    font-weight: bold;"
+            "}"
+        );
+    }
+}
+
+void PianoWidget::updateKeyLabelsVisibility() {
+    for (auto label : m_whiteKeyLabels) {
+        label->setVisible(m_showLabels);
+    }
+    for (auto label : m_blackKeyLabels) {
+        label->setVisible(m_showLabels);
+    }
+}
+
+void PianoWidget::onToggleLabels() {
+    m_showLabels = m_labelToggleButton->isChecked();
+    updateKeyLabelsVisibility();
+}
+
 void PianoWidget::connectKeySignals() {
     // Connect white keys
     for (auto key : m_whiteKeys) {
@@ -139,6 +218,15 @@ void PianoWidget::attachToPlaceholder(QFrame* placeholder) {
     this->setParent(placeholder);
     this->setGeometry(0, 0, placeholder->width(), placeholder->height());
     
+    // Position toggle button in top-right corner
+    const int buttonWidth = 60;
+    const int buttonHeight = 25;
+    const int buttonMargin = 10;
+    m_labelToggleButton->setFixedSize(buttonWidth, buttonHeight);
+    m_labelToggleButton->move(placeholder->width() - buttonWidth - buttonMargin, buttonMargin);
+    m_labelToggleButton->raise();
+    m_labelToggleButton->show();
+    
     // Calculate key dimensions based on placeholder size
     const int containerWidth = placeholder->width();
     const int containerHeight = placeholder->height();
@@ -153,15 +241,21 @@ void PianoWidget::attachToPlaceholder(QFrame* placeholder) {
     const int blackKeyWidth = whiteKeyWidth * 0.6; // 60% of white key width
     const int blackKeyHeight = whiteKeyHeight * 0.6; // 60% of white key height
     
-    // Position white keys
+    // Position white keys and their labels
     for (int i = 0; i < m_whiteKeys.size(); i++) {
         QPushButton* key = m_whiteKeys[i];
         key->setFixedSize(whiteKeyWidth, whiteKeyHeight);
         key->move(i * whiteKeyWidth, whiteKeyY);
         key->show();
+        
+        // Position label
+        QLabel* label = m_whiteKeyLabels[i];
+        label->setFixedSize(whiteKeyWidth, whiteKeyHeight / 3);
+        label->move(i * whiteKeyWidth, whiteKeyY + whiteKeyHeight * 0.6);
+        label->setVisible(m_showLabels);
     }
     
-    // Position black keys
+    // Position black keys and their labels
     const double blackKeyPositions[] = {
         whiteKeyWidth - (blackKeyWidth / 2.0),  // C#
         whiteKeyWidth * 2 - (blackKeyWidth / 2.0),  // D#
@@ -176,6 +270,13 @@ void PianoWidget::attachToPlaceholder(QFrame* placeholder) {
         key->move(blackKeyPositions[i], whiteKeyY);
         key->raise();
         key->show();
+        
+        // Position label
+        QLabel* label = m_blackKeyLabels[i];
+        label->setFixedSize(blackKeyWidth, blackKeyHeight / 2);
+        label->move(blackKeyPositions[i], whiteKeyY + blackKeyHeight * 0.1);
+        label->raise();
+        label->setVisible(m_showLabels);
     }
     
     this->show();
