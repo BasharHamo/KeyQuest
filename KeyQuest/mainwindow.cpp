@@ -159,7 +159,8 @@ void MainWindow::scaleAllButtons()
     int designHeight = 1080;
 
     QList<QLabel*> labels = {
-                              ui->selectGameModeLabel, ui->selectLesson, ui->selectGameMode1
+        ui->selectGameModeLabel, ui->selectLesson, ui->accuracyLabel,
+        ui->star1, ui->star2, ui->star3, ui->star4, ui->star5, ui->selectGameMode1
     };
 
     // Scale buttons only once
