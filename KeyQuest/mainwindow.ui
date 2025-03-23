@@ -450,16 +450,16 @@ QPushButton:pressed {
      <widget class="QPushButton" name="generalGamePlay">
       <property name="geometry">
        <rect>
-        <x>919</x>
-        <y>371</y>
-        <width>180</width>
-        <height>180</height>
+        <x>850</x>
+        <y>380</y>
+        <width>250</width>
+        <height>200</height>
        </rect>
       </property>
       <property name="styleSheet">
        <string notr="true">/* Default Button Image */
 QPushButton {
-    border-image: url(:/lessons/lessonsImages/freeStyleBook.png) 120 180 85 180 stretch stretch; /*top, left, bottom, right */
+    border-image: url(:/lessons/lessonsImages/BasicPianoNotesBook.png) 0 0 0 0 stretch stretch; /*top, left, bottom, right */
     border: none; /* Remove border */
     padding: 0px;
 	background: transparent;
@@ -467,13 +467,13 @@ QPushButton {
 
 /* Hover Effect: Show Darker Image */
 QPushButton:hover {
-    border-image: url(:/lessons/lessonsImages/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/BasicPianoNotesBook.png) 0 0 0 0 stretch stretch;
 	background: transparent;
 }
 
 /* Click Effect: Expand Image */
 QPushButton:pressed {
-    border-image: url(:/lessons/lessonsImages/freeStyleBookDark.png) 120 180 85 180 stretch stretch;
+    border-image: url(:/lessons/lessonsImages/BasicPianoNotesBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 	background: transparent;
@@ -510,6 +510,42 @@ QPushButton:hover {
 /* Click Effect: Expand Image */
 QPushButton:pressed {
     border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+	background: transparent;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="multiplayerMajorMinorChords">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>380</y>
+        <width>250</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+	background: transparent;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
+	background: transparent;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 	background: transparent;
@@ -576,10 +612,10 @@ QPushButton:pressed {
      <widget class="QFrame" name="gamePlayPlaceHolder">
       <property name="geometry">
        <rect>
-        <x>799</x>
+        <x>719</x>
         <y>250</y>
-        <width>361</width>
-        <height>151</height>
+        <width>551</width>
+        <height>221</height>
        </rect>
       </property>
       <property name="frameShape">

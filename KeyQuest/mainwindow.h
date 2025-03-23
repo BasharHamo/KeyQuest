@@ -20,11 +20,14 @@ public:
 private Q_SLOTS:
     void handlePageChange(QWidget* newPage);
     void exitApplication();
+    void startGeneralGamePlay();
+    void startMajorMinorGamePlay();
 
 private:
     void setupNavigation();
     void setupConnections();
     void scaleAllButtons();
+    void startGameWithTopicId(int topicId);
 
     Ui::MainWindow *ui;
     NavigationManager* navigationManager;

@@ -19,5 +19,6 @@
 	<file>resources/OnlineDarkButton.png</file>
 	<file>resources/LocalButton.png</file>
 	<file>resources/LocalDarkButton.png</file>
+    <file>resources/questionBank.json</file>
     </qresource>
 </RCC>
