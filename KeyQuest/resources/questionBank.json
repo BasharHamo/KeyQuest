@@ -1,0 +1,208 @@
+{
+    "topics": [
+        {
+            "topicID": 101,
+            "questions": [
+                {
+                    "questionID": 1,
+                    "Title": "Identify Middle C",
+                    "Description": "Press the key for Middle C",
+                    "ExpectedInput": "C"
+                },
+                {
+                    "questionID": 2,
+                    "Title": "Identify D",
+                    "Description": "Press the key for D",
+                    "ExpectedInput": "D"
+                },
+                {
+                    "questionID": 3,
+                    "Title": "Identify E",
+                    "Description": "Press the key for E",
+                    "ExpectedInput": "E"
+                },
+                {
+                    "questionID": 4,
+                    "Title": "Identify F",
+                    "Description": "Press the key for F",
+                    "ExpectedInput": "F"
+                },
+                {
+                    "questionID": 5,
+                    "Title": "Identify G",
+                    "Description": "Press the key for G",
+                    "ExpectedInput": "G"
+                },
+                {
+                    "questionID": 6,
+                    "Title": "Identify A",
+                    "Description": "Press the key for A",
+                    "ExpectedInput": "A"
+                },
+                {
+                    "questionID": 7,
+                    "Title": "Identify B",
+                    "Description": "Press the key for B",
+                    "ExpectedInput": "B"
+                },
+                {
+                    "questionID": 8,
+                    "Title": "Identify C (higher octave)",
+                    "Description": "Press the key for the next C",
+                    "ExpectedInput": "C"
+                }
+            ]
+        },
+        {
+            "topicID": 102,
+            "questions": [
+                {
+                    "questionID": 9,
+                    "Title": "Play a C Major Chord",
+                    "Description": "Play C-E-G together",
+                    "ExpectedInput": "C-E-G"
+                },
+                {
+                    "questionID": 10,
+                    "Title": "Play a D Minor Chord",
+                    "Description": "Play D-F-A together",
+                    "ExpectedInput": "D-F-A"
+                },
+                {
+                    "questionID": 11,
+                    "Title": "Play an E Minor Chord",
+                    "Description": "Play E-G-B together",
+                    "ExpectedInput": "E-G-B"
+                },
+                {
+                    "questionID": 12,
+                    "Title": "Play an F Major Chord",
+                    "Description": "Play F-A-C together",
+                    "ExpectedInput": "F-A-C"
+                },
+                {
+                    "questionID": 13,
+                    "Title": "Play a G Major Chord",
+                    "Description": "Play G-B-D together",
+                    "ExpectedInput": "G-B-D"
+                },
+                {
+                    "questionID": 14,
+                    "Title": "Play an A Minor Chord",
+                    "Description": "Play A-C-E together",
+                    "ExpectedInput": "A-C-E"
+                },
+                {
+                    "questionID": 15,
+                    "Title": "Play a B Diminished Chord",
+                    "Description": "Play B-D-F together",
+                    "ExpectedInput": "B-D-F"
+                }
+            ]
+        },
+        {
+            "topicID": 103,
+            "questions": [
+                {
+                    "questionID": 16,
+                    "Title": "Play a C Major Triad",
+                    "Description": "Play C-E-G",
+                    "ExpectedInput": "C-E-G"
+                },
+                {
+                    "questionID": 17,
+                    "Title": "Play a C Major Triad (1st Inversion)",
+                    "Description": "Play E-G-C",
+                    "ExpectedInput": "E-G-C"
+                },
+                {
+                    "questionID": 18,
+                    "Title": "Play a C Major Triad (2nd Inversion)",
+                    "Description": "Play G-C-E",
+                    "ExpectedInput": "G-C-E"
+                },
+                {
+                    "questionID": 19,
+                    "Title": "Play a D Minor Triad",
+                    "Description": "Play D-F-A",
+                    "ExpectedInput": "D-F-A"
+                },
+                {
+                    "questionID": 20,
+                    "Title": "Play a G Major Triad",
+                    "Description": "Play G-B-D",
+                    "ExpectedInput": "G-B-D"
+                }
+            ]
+        },
+        {
+            "topicID": 104,
+            "questions": [
+                {
+                    "questionID": 21,
+                    "Title": "Play a C Major Scale",
+                    "Description": "Play C-D-E-F-G-A-B-C in order",
+                    "ExpectedInput": "C-D-E-F-G-A-B-C"
+                },
+                {
+                    "questionID": 22,
+                    "Title": "Play a G Major Scale",
+                    "Description": "Play G-A-B-C-D-E-F#-G",
+                    "ExpectedInput": "G-A-B-C-D-E-F#-G"
+                },
+                {
+                    "questionID": 23,
+                    "Title": "Play an A Minor Scale",
+                    "Description": "Play A-B-C-D-E-F-G-A",
+                    "ExpectedInput": "A-B-C-D-E-F-G-A"
+                }
+            ]
+        },
+        {
+            "topicID": 105,
+            "questions": [
+                {
+                    "questionID": 24,
+                    "Title": "Identify a Major Third",
+                    "Description": "Press C and E together",
+                    "ExpectedInput": "C-E"
+                },
+                {
+                    "questionID": 25,
+                    "Title": "Identify a Perfect Fifth",
+                    "Description": "Press C and G together",
+                    "ExpectedInput": "C-G"
+                },
+                {
+                    "questionID": 26,
+                    "Title": "Identify an Octave",
+                    "Description": "Press C and the next C together",
+                    "ExpectedInput": "C-C"
+                }
+            ]
+        },
+        {
+            "topicID": 106,
+            "questions": [
+                {
+                    "questionID": 27,
+                    "Title": "Play a Simple Melody",
+                    "Description": "Play C-D-E-G-F in order",
+                    "ExpectedInput": "C-D-E-G-F"
+                },
+                {
+                    "questionID": 28,
+                    "Title": "Play a Simple Rhythm",
+                    "Description": "Play C-G-C-G with a steady beat",
+                    "ExpectedInput": "C-G-C-G"
+                },
+                {
+                    "questionID": 29,
+                    "Title": "Play a Chord Progression",
+                    "Description": "Play C-G-Am-F",
+                    "ExpectedInput": "C-G-Am-F"
+                }
+            ]
+        }
+    ]
+}

@@ -37,9 +37,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     setupNavigation();
     setupConnections();
-
-    // Create the game widget
-    gameWidget = new MultiplayerGameWidget(this);
 }
 
 MainWindow::~MainWindow()
@@ -65,7 +62,10 @@ void MainWindow::setupConnections()
     connect(ui->freeStyleButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToFreeStyle);
     connect(ui->exitButton, &QPushButton::clicked, this, &MainWindow::exitApplication);
     connect(ui->localMatchButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
-    connect(ui->generalGamePlay, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToGamePlay);
+    
+    // Connect game mode buttons with specific topic IDs
+    connect(ui->generalGamePlay, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
+    connect(ui->multiplayerMajorMinorChords, &QPushButton::clicked, this, &MainWindow::startMajorMinorGamePlay);
 
     // Connect return buttons
     connect(ui->returnFromSettingsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
@@ -76,6 +76,40 @@ void MainWindow::setupConnections()
     connect(ui->returnFromFreeStyleButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
     connect(ui->returnToLocalGamePlayScreen, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     connect(ui->returnFromLocalButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMultiplayer);
+}
+
+void MainWindow::startGameWithTopicId(int topicId)
+{
+    // Navigate to the game play screen
+    navigationManager->navigateToGamePlay();
+    
+    // The handlePageChange method will be called automatically due to the navigation,
+    // but we need to ensure the game widget is created with the correct topic ID
+    if (gameWidget) {
+        delete gameWidget;
+        gameWidget = nullptr;
+    }
+    
+    auto piano = PianoWidget::instance();
+    piano->attachToPlaceholder(ui->pianoLocalPlaceholder);
+    
+    gameWidget = new MultiplayerGameWidget(this, topicId);
+    gameWidget->setParent(ui->gamePlayPlaceHolder);
+    gameWidget->setGeometry(ui->gamePlayPlaceHolder->rect());
+    gameWidget->show();
+    
+    // Connect piano's keyPressed signal to game widget
+    connect(piano, &PianoWidget::keyPressed, gameWidget, &MultiplayerGameWidget::handleKeyPressed);
+}
+
+void MainWindow::startGeneralGamePlay()
+{
+    startGameWithTopicId(MultiplayerGameWidget::GENERAL_TOPIC_ID);
+}
+
+void MainWindow::startMajorMinorGamePlay()
+{
+    startGameWithTopicId(MultiplayerGameWidget::MAJOR_MINOR_CHORDS_TOPIC_ID);
 }
 
 void MainWindow::handlePageChange(QWidget* newPage)
@@ -96,23 +130,8 @@ void MainWindow::handlePageChange(QWidget* newPage)
             delete gameWidget;
             gameWidget = nullptr;
         }
-    } else if (newPage == ui->localGamePlayScreen) {
-        piano->attachToPlaceholder(ui->pianoLocalPlaceholder);
-        
-        // Create a new game widget instance when entering the game screen
-        if (gameWidget) {
-            delete gameWidget;
-            gameWidget = nullptr;
-        }
-        gameWidget = new MultiplayerGameWidget(this);
-        gameWidget->setParent(ui->gamePlayPlaceHolder);
-        gameWidget->setGeometry(ui->gamePlayPlaceHolder->rect());
-        gameWidget->show();
-            
-        // Connect piano's keyPressed signal to game widget
-        connect(piano, &PianoWidget::keyPressed, gameWidget, &MultiplayerGameWidget::handleKeyPressed);
-    } else {
-        // If navigating to any other page, cleanup the game widget
+    } else if (newPage != ui->localGamePlayScreen) {
+        // If navigating to any other page except game screen, cleanup the game widget
         if (gameWidget) {
             delete gameWidget;
             gameWidget = nullptr;
@@ -154,11 +173,12 @@ void MainWindow::scaleAllButtons()
         ui->localMatchButton, ui->freeStyleButton, ui->lessonOneButton, 
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
-        ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen
+        ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
+        ui->multiplayerMajorMinorChords
     };
 
     QList<QFrame*> frames = {
-        ui->pianoPlaceholder, ui->pianoLocalPlaceholder
+                              ui->pianoPlaceholder, ui->pianoLocalPlaceholder, ui->gamePlayPlaceHolder
     };
 
     // Scale the stacked widget to fill the window
