@@ -1,5 +1,7 @@
 #include "mainwindow.h"
 
+#include "testscoringsystem.h"
+
 #include <QApplication>
 
 int main(int argc, char *argv[])
@@ -11,5 +13,10 @@ int main(int argc, char *argv[])
     QApplication a(argc, argv);
     MainWindow w;
     w.show();
+
+    // Run tests
+    TestScoringSystem tss;
+    QTest::qExec(&tss, argc, argv);
+
     return a.exec();
 }

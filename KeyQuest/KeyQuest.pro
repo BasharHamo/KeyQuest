@@ -1,4 +1,4 @@
-QT       += core gui widgets
+QT       += core gui widgets testlib
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -21,7 +21,8 @@ SOURCES += \
     multiplayergamewidget.cpp \
     navigationmanager.cpp \
     pianowidget.cpp \
-    scoringsystem.cpp
+    scoringsystem.cpp \
+    testscoringsystem.cpp
 
 HEADERS += \
     backgroundpage.h \
@@ -35,7 +36,8 @@ HEADERS += \
     multiplayergamewidget.h \
     navigationmanager.h \
     pianowidget.h \
-    scoringsystem.h
+    scoringsystem.h \
+    testscoringsystem.h
 
 FORMS += \
     mainwindow.ui 
