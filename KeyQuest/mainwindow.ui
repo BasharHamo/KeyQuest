@@ -520,8 +520,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="generalGamePlay">
       <property name="geometry">
        <rect>
-        <x>850</x>
-        <y>380</y>
+        <x>550</x>
+        <y>370</y>
         <width>250</width>
         <height>200</height>
        </rect>
@@ -556,8 +556,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="returnFromLocalButton">
       <property name="geometry">
        <rect>
-        <x>1140</x>
-        <y>370</y>
+        <x>860</x>
+        <y>790</y>
         <width>180</width>
         <height>180</height>
        </rect>
@@ -592,8 +592,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="multiplayerMajorMinorChords">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>380</y>
+        <x>860</x>
+        <y>370</y>
         <width>250</width>
         <height>200</height>
        </rect>
@@ -628,8 +628,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="identifyingMajorThird">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>540</y>
+        <x>860</x>
+        <y>560</y>
         <width>250</width>
         <height>200</height>
        </rect>
@@ -664,8 +664,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="Scales">
       <property name="geometry">
        <rect>
-        <x>860</x>
-        <y>540</y>
+        <x>550</x>
+        <y>560</y>
         <width>250</width>
         <height>200</height>
        </rect>
@@ -700,8 +700,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="Triad">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>700</y>
+        <x>1200</x>
+        <y>370</y>
         <width>250</width>
         <height>200</height>
        </rect>
@@ -736,8 +736,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="Rhythm">
       <property name="geometry">
        <rect>
-        <x>860</x>
-        <y>700</y>
+        <x>1200</x>
+        <y>560</y>
         <width>250</width>
         <height>200</height>
        </rect>

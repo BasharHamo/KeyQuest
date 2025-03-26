@@ -1,5 +1,19 @@
+/**
+ * @file backgroundpage.cpp
+ * @brief Implementation of the BackgroundPage class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the background page functionality for the KeyQuest game,
+ *          handling the custom background image display and widget behavior.
+ */
+
 #include "backgroundpage.h"
 
+/**
+ * @brief Constructor for BackgroundPage
+ * @param parent Pointer to the parent widget
+ * @details Initializes the BackgroundPage widget and sets up focus policy
+ *          to receive mouse and keyboard events.
+ */
 BackgroundPage::BackgroundPage(QWidget *parent)
     : QWidget(parent)
 {
@@ -7,6 +21,13 @@ BackgroundPage::BackgroundPage(QWidget *parent)
     setFocusPolicy(Qt::StrongFocus);
 }
 
+/**
+ * @brief Handles the painting of the background page
+ * @param event The paint event that triggered this function
+ * @details This method draws the custom background image for the KeyQuest game.
+ *          It scales the background to fill the widget while maintaining aspect ratio
+ *          and centers the image within the widget.
+ */
 void BackgroundPage::paintEvent(QPaintEvent *event)
 {
     // Handle the base widget painting first (for stylesheet support)

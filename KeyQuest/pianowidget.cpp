@@ -1,3 +1,12 @@
+/**
+ * @file pianowidget.cpp
+ * @brief Implementation of the PianoWidget class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements a virtual piano widget that provides an interactive
+ *          piano interface with both visual and keyboard input support. It includes
+ *          features for key visualization, note labeling, and MIDI note emission.
+ */
+
 #include "pianowidget.h"
 #include "mathutils.h"
 #include <QVBoxLayout>
@@ -9,7 +18,12 @@
 // Initialize static instance pointer
 PianoWidget* PianoWidget::s_instance = nullptr;
 
-// Singleton instance getter
+/**
+ * @brief Gets the singleton instance of the PianoWidget
+ * @return Pointer to the PianoWidget instance
+ * @details Implements the singleton pattern to ensure only one piano widget exists
+ *          throughout the application.
+ */
 PianoWidget* PianoWidget::instance() {
     if (!s_instance) {
         s_instance = new PianoWidget();
@@ -17,7 +31,12 @@ PianoWidget* PianoWidget::instance() {
     return s_instance;
 }
 
-// Constructor
+/**
+ * @brief Constructor for PianoWidget
+ * @param parent Pointer to the parent widget
+ * @details Initializes the piano widget with keyboard support, label toggle button,
+ *          and sets up the initial piano layout.
+ */
 PianoWidget::PianoWidget(QWidget* parent)
     : QWidget(parent)
     , m_currentPlaceholder(nullptr)
@@ -50,6 +69,11 @@ PianoWidget::PianoWidget(QWidget* parent)
     setupKeyboardMapping();
 }
 
+/**
+ * @brief Initializes the piano interface
+ * @details Creates and positions the white and black keys, sets up their labels,
+ *          applies styling, and connects signal handlers.
+ */
 void PianoWidget::initializePiano() {
     // Set focus policy to receive keyboard events
     setFocusPolicy(Qt::StrongFocus);
@@ -85,6 +109,12 @@ void PianoWidget::initializePiano() {
     connectKeySignals();
 }
 
+/**
+ * @brief Sets up keyboard mapping for piano keys
+ * @details Maps computer keyboard keys to piano keys:
+ *          - White keys: A, S, D, F, G, H, J, K
+ *          - Black keys: W, E, T, Y, U
+ */
 void PianoWidget::setupKeyboardMapping() {
     // Map computer keyboard keys to piano keys
     const Qt::Key whiteKeyMapping[] = {
@@ -107,6 +137,10 @@ void PianoWidget::setupKeyboardMapping() {
     }
 }
 
+/**
+ * @brief Applies visual styles to piano keys
+ * @details Sets up the appearance of white and black keys with hover and pressed states.
+ */
 void PianoWidget::applyKeyStyles() {
     // White key style
     QString whiteKeyStyle = 
@@ -149,6 +183,10 @@ void PianoWidget::applyKeyStyles() {
     }
 }
 
+/**
+ * @brief Sets up labels for piano keys
+ * @details Configures note labels for both white and black keys with appropriate styling.
+ */
 void PianoWidget::setupKeyLabels() {
     // White key labels (notes only)
     const QString whiteKeyNotes[] = {"C", "D", "E", "F", "G", "A", "B", "C"};
@@ -181,6 +219,10 @@ void PianoWidget::setupKeyLabels() {
     }
 }
 
+/**
+ * @brief Updates the visibility of key labels
+ * @details Shows or hides all key labels based on the current visibility setting.
+ */
 void PianoWidget::updateKeyLabelsVisibility() {
     for (auto label : m_whiteKeyLabels) {
         label->setVisible(m_showLabels);
@@ -190,11 +232,19 @@ void PianoWidget::updateKeyLabelsVisibility() {
     }
 }
 
+/**
+ * @brief Handles the label toggle button state change
+ * @details Updates the visibility of key labels when the toggle button is clicked.
+ */
 void PianoWidget::onToggleLabels() {
     m_showLabels = m_labelToggleButton->isChecked();
     updateKeyLabelsVisibility();
 }
 
+/**
+ * @brief Connects signal handlers for piano keys
+ * @details Sets up click and release event handlers for both white and black keys.
+ */
 void PianoWidget::connectKeySignals() {
     // Connect white keys
     for (auto key : m_whiteKeys) {
@@ -209,6 +259,12 @@ void PianoWidget::connectKeySignals() {
     }
 }
 
+/**
+ * @brief Attaches the piano widget to a placeholder frame
+ * @param placeholder Pointer to the QFrame where the piano should be displayed
+ * @details Positions and sizes the piano widget and its components within the
+ *          specified placeholder frame.
+ */
 void PianoWidget::attachToPlaceholder(QFrame* placeholder) {
     if (!placeholder) return;
     
@@ -302,6 +358,10 @@ void PianoWidget::detach() {
     }
 }
 
+/**
+ * @brief Handles white key press events
+ * @details Processes white key clicks and emits corresponding MIDI note events.
+ */
 void PianoWidget::onWhiteKeyPressed() {
     QPushButton* key = qobject_cast<QPushButton*>(sender());
     if (key && m_keyboard) {
@@ -316,6 +376,10 @@ void PianoWidget::onWhiteKeyPressed() {
     }
 }
 
+/**
+ * @brief Handles black key press events
+ * @details Processes black key clicks and emits corresponding MIDI note events.
+ */
 void PianoWidget::onBlackKeyPressed() {
     QPushButton* key = qobject_cast<QPushButton*>(sender());
     if (key && m_keyboard) {
@@ -330,6 +394,10 @@ void PianoWidget::onBlackKeyPressed() {
     }
 }
 
+/**
+ * @brief Handles key release events
+ * @details Processes key releases and emits corresponding MIDI note-off events.
+ */
 void PianoWidget::onKeyReleased() {
     // Note: The Keyboard class handles note duration internally
     // We just emit the keyReleased signal for any other listeners
@@ -350,6 +418,12 @@ void PianoWidget::onKeyReleased() {
     }
 }
 
+/**
+ * @brief Handles keyboard key press events
+ * @param event The key event to process
+ * @details Maps computer keyboard input to piano key presses and emits
+ *          corresponding MIDI note events.
+ */
 void PianoWidget::keyPressEvent(QKeyEvent* event) {
     if (event->isAutoRepeat()) return;  // Ignore key repeat events
 
@@ -386,6 +460,12 @@ void PianoWidget::keyPressEvent(QKeyEvent* event) {
     QWidget::keyPressEvent(event);
 }
 
+/**
+ * @brief Handles keyboard key release events
+ * @param event The key event to process
+ * @details Maps computer keyboard input to piano key releases and emits
+ *          corresponding MIDI note-off events.
+ */
 void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
     if (event->isAutoRepeat()) return;  // Ignore key repeat events
 

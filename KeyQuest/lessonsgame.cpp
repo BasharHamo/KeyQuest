@@ -1,3 +1,11 @@
+/**
+ * @file lessonsgame.cpp
+ * @brief Implementation of the Lessonsgame class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the game logic for the lessons section of KeyQuest,
+ *          handling question loading, game progression, scoring, and player interactions.
+ */
+
 #include "lessonsgame.h"
 
 #include <QRandomGenerator>
@@ -7,7 +15,14 @@
 #include <QJsonArray>
 #include <QJsonValue>
 
-
+/**
+ * @brief Constructor for Lessonsgame
+ * @param parent Pointer to the parent QObject
+ * @param topicID The ID of the topic to load questions for
+ * @details Initializes the game with the specified topic, loads questions,
+ *          and prepares for the first round. Initializes game state variables
+ *          including score, question index, and accuracy tracking.
+ */
 Lessonsgame::Lessonsgame(QObject *parent, int topicID)
     : QObject(parent)
     , playerScore(0)
@@ -28,10 +43,19 @@ Lessonsgame::Lessonsgame(QObject *parent, int topicID)
     startNewRound();
 }
 
+/**
+ * @brief Destructor for Lessonsgame
+ */
 Lessonsgame::~Lessonsgame()
 {
 }
 
+/**
+ * @brief Loads questions from the question bank for a specific topic
+ * @param topicID The ID of the topic to load questions for
+ * @details Reads questions from a JSON file, processes them to add octave information
+ *          to notes, and stores them in the questions list.
+ */
 void Lessonsgame::loadQuestions(int topicID)
 {
     QFile file(":/resources/questionBank.json");
@@ -95,6 +119,10 @@ void Lessonsgame::loadQuestions(int topicID)
     }
 }
 
+/**
+ * @brief Randomizes the order of questions
+ * @details Uses the Fisher-Yates shuffle algorithm to randomize the questions array.
+ */
 void Lessonsgame::shuffleQuestions()
 {
     {
@@ -108,6 +136,11 @@ void Lessonsgame::shuffleQuestions()
     }
 }
 
+/**
+ * @brief Starts a new round of the game
+ * @details Updates the current question, pattern, and description, and emits
+ *          signals to update the UI. Ends the game if no more questions are available.
+ */
 void Lessonsgame::startNewRound()
 {
     if (questions.isEmpty()) {
@@ -129,6 +162,10 @@ void Lessonsgame::startNewRound()
     emit updateUI(playerScore, currentQuestion.title, currentDescription, accuracy);
 }
 
+/**
+ * @brief Advances to the next question
+ * @details Increments the question index and either starts a new round or ends the game.
+ */
 void Lessonsgame::moveToNextQuestion()
 {
     currentQuestionIndex++;
@@ -140,6 +177,12 @@ void Lessonsgame::moveToNextQuestion()
     }
 }
 
+/**
+ * @brief Compares two chords for equality
+ * @param chord1 First chord to compare
+ * @param chord2 Second chord to compare
+ * @return true if the chords contain the same notes (order independent), false otherwise
+ */
 bool Lessonsgame::areChordsSame(const QString& chord1, const QString& chord2) {
     QStringList notes1 = chord1.split("-");
     QStringList notes2 = chord2.split("-");
@@ -156,6 +199,11 @@ bool Lessonsgame::areChordsSame(const QString& chord1, const QString& chord2) {
     return true;
 }
 
+/**
+ * @brief Processes a player's attempt to answer the current question
+ * @param attempt The player's input attempt
+ * @details Evaluates the attempt, updates the score and accuracy, and moves to the next question.
+ */
 void Lessonsgame::playerAttempt(const QString& attempt)
 {
     if (currentQuestionIndex >= questions.size()) {
@@ -186,11 +234,34 @@ void Lessonsgame::playerAttempt(const QString& attempt)
     moveToNextQuestion();
 }
 
+/**
+ * @brief Gets the current player's score
+ * @return The player's current score
+ */
 int Lessonsgame::getPlayerScore() const {return playerScore; }
+
+/**
+ * @brief Gets the current pattern to be played
+ * @return The current pattern as a string
+ */
 QString Lessonsgame::getCurrentPattern() const { return currentPattern; }
+
+/**
+ * @brief Gets the current question's description
+ * @return The current question's description
+ */
 QString Lessonsgame::getCurrentDescription() const { return currentDescription; }
+
+/**
+ * @brief Checks if the game has ended
+ * @return true if the game has ended, false otherwise
+ */
 bool Lessonsgame::isGameOver() const { return gameEnded; }
 
+/**
+ * @brief Calculates the player's accuracy percentage
+ * @return The accuracy percentage as a double
+ */
 double Lessonsgame::getAccuracy() const
 {
     if (totalAttempts == 0) return 0.0;

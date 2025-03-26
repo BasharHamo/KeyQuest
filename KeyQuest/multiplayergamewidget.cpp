@@ -1,3 +1,11 @@
+/**
+ * @file multiplayergamewidget.cpp
+ * @brief Implementation of the MultiplayerGameWidget class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the user interface for the multiplayer game mode,
+ *          handling game display, player input, and interaction with the multiplayer game logic.
+ */
+
 #include "multiplayergamewidget.h"
 #include "mathutils.h"
 #include <QFont>
@@ -9,6 +17,14 @@
 #include <QScreen>
 #include <QApplication>
 
+/**
+ * @brief Constructor for MultiplayerGameWidget
+ * @param parent Pointer to the parent widget
+ * @param topicId The ID of the topic to load
+ * @details Initializes the multiplayer game widget with UI elements, game logic,
+ *          and timer for handling chord input. Sets up connections between game
+ *          signals and UI updates.
+ */
 MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     : QWidget(parent)
     , game(nullptr)
@@ -34,10 +50,18 @@ MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     game->startNewRound();
 }
 
+/**
+ * @brief Destructor for MultiplayerGameWidget
+ */
 MultiplayerGameWidget::~MultiplayerGameWidget()
 {
 }
 
+/**
+ * @brief Sets up the user interface elements
+ * @details Configures all UI elements including labels, fonts, layouts, and styling.
+ *          Implements responsive design with scaling based on screen resolution.
+ */
 void MultiplayerGameWidget::setupUI()
 {
     // Get screen dimensions
@@ -149,12 +173,21 @@ void MultiplayerGameWidget::setupUI()
     setLayout(mainLayout);
 }
 
-
+/**
+ * @brief Starts a new game round
+ * @details Triggers the start of a new round in the game logic.
+ */
 void MultiplayerGameWidget::startGame()
 {
     game->startNewRound();
 }
 
+/**
+ * @brief Converts a MIDI note index to its corresponding note name
+ * @param noteIndex The MIDI note number (60-72)
+ * @return The note name as a string (e.g., "C4", "D#4")
+ * @details Maps MIDI note numbers to their corresponding note names in the fourth octave.
+ */
 QString MultiplayerGameWidget::noteIndexToName(int noteIndex)
 {
     // MIDI note numbers to note names mapping
@@ -178,6 +211,11 @@ QString MultiplayerGameWidget::noteIndexToName(int noteIndex)
     }
 }
 
+/**
+ * @brief Handles keyboard input for note playing
+ * @param noteIndex The MIDI note number pressed
+ * @details Processes keyboard input and converts it to note names for game logic.
+ */
 void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
 {
     QString noteName = noteIndexToName(noteIndex);
@@ -186,6 +224,12 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
     }
 }
 
+/**
+ * @brief Processes note input from the keyboard
+ * @param noteName The name of the note played
+ * @details Handles both single note and chord inputs based on the current topic.
+ *          For chords, collects notes until a complete chord is formed or timeout occurs.
+ */
 void MultiplayerGameWidget::processNoteInput(const QString& noteName)
 {
     if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || currentTopicId == TRIAD_TOPIC_ID || currentTopicId == MAJOR_SCALE_ID || currentTopicId == PERFECT_ID || currentTopicId == MELODY_ID ) {
@@ -210,6 +254,11 @@ void MultiplayerGameWidget::processNoteInput(const QString& noteName)
     }
 }
 
+/**
+ * @brief Submits a collected chord to the game logic
+ * @details Processes collected notes into a chord and submits it to the game.
+ *          Clears the chord buffer after submission.
+ */
 void MultiplayerGameWidget::submitChord()
 {
     if (currentChordNotes.isEmpty()) {
@@ -225,6 +274,15 @@ void MultiplayerGameWidget::submitChord()
     currentChordNotes.clear();
 }
 
+/**
+ * @brief Updates the game UI with current game state
+ * @param currentPlayer The current player's turn number
+ * @param player1Score Player 1's current score
+ * @param player2Score Player 2's current score
+ * @param title The current question title
+ * @param description The current question description
+ * @details Updates all UI elements to reflect the current game state.
+ */
 void MultiplayerGameWidget::updateGameUI(int currentPlayer, int player1Score, int player2Score, QString title, QString description)
 {
     // Safety check - if game is deleted or over, don't update UI
@@ -262,6 +320,12 @@ void MultiplayerGameWidget::updateGameUI(int currentPlayer, int player1Score, in
         .arg(currentPlayer == 2 ? "#FFD700" : "transparent"));
 }
 
+/**
+ * @brief Handles the end of the game
+ * @param player1Score Player 1's final score
+ * @param player2Score Player 2's final score
+ * @details Determines the winner, displays the result, and emits the game finished signal.
+ */
 void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
 {
     // Clean up the game object and disconnect signals

@@ -1,3 +1,11 @@
+/**
+ * @file keyboard.cpp
+ * @brief Implementation of the Keyboard class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the keyboard functionality for the KeyQuest game,
+ *          handling MIDI sound synthesis using FluidSynth and managing audio playback.
+ */
+
 #include "keyboard.h"
 #include <thread>
 #include <unistd.h>
@@ -5,7 +13,13 @@
 #include <QtCore/QFile>
 #include <QStandardPaths>
 
-
+/**
+ * @brief Constructor for Keyboard
+ * @details Initializes the FluidSynth synthesizer and audio driver based on the operating system.
+ *          Sets up the appropriate audio driver (CoreAudio for macOS, DirectSound for Windows,
+ *          PulseAudio for Linux) and loads the piano SoundFont from resources.
+ *          The SoundFont is extracted to a temporary location for FluidSynth to use.
+ */
 Keyboard::Keyboard() {
     settings = new_fluid_settings();
     if (!settings) {
@@ -81,14 +95,24 @@ Keyboard::Keyboard() {
     }
 }
 
-
+/**
+ * @brief Destructor for Keyboard
+ * @details Cleans up FluidSynth resources by deleting the audio driver,
+ *          synthesizer, and settings in the correct order.
+ */
 Keyboard::~Keyboard() {
     delete_fluid_audio_driver(adriver);
     delete_fluid_synth(synth);
     delete_fluid_settings(settings);
 }
 
-
+/**
+ * @brief Plays a musical note using FluidSynth
+ * @param note The MIDI note number to play (0-127)
+ * @details Plays the specified note for 500ms using FluidSynth.
+ *          The note is played asynchronously to prevent UI blocking.
+ *          Uses mutex locking to ensure thread safety when accessing the synthesizer.
+ */
 void Keyboard::playNote(int note) {
     if (!synth) return;
 

@@ -1,3 +1,11 @@
+/**
+ * @file multiplayergame.cpp
+ * @brief Implementation of the MultiplayerGame class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the multiplayer game functionality for KeyQuest,
+ *          handling game logic, scoring, and turn-based gameplay between two players.
+ */
+
 #include "multiplayergame.h"
 #include <QRandomGenerator>
 #include <QtCore/QFile>
@@ -7,6 +15,14 @@
 #include <QJsonValue>
 #include <algorithm>
 
+/**
+ * @brief Constructor for MultiplayerGame
+ * @param parent Pointer to the parent QObject
+ * @param topicID The ID of the topic to load questions for
+ * @details Initializes the multiplayer game with the specified topic, loads questions,
+ *          and prepares for the first round. Initializes game state variables including
+ *          player scores and turn tracking.
+ */
 MultiplayerGame::MultiplayerGame(QObject *parent, int topicID)
     : QObject(parent)
     , currentPlayer(1)
@@ -26,10 +42,19 @@ MultiplayerGame::MultiplayerGame(QObject *parent, int topicID)
     startNewRound();
 }
 
+/**
+ * @brief Destructor for MultiplayerGame
+ */
 MultiplayerGame::~MultiplayerGame()
 {
 }
 
+/**
+ * @brief Loads questions from the question bank for a specific topic
+ * @param topicID The ID of the topic to load questions for
+ * @details Reads questions from a JSON file, processes them to add octave information
+ *          to notes, and stores them in the questions list.
+ */
 void MultiplayerGame::loadQuestions(int topicID)
 {
     QFile file(":/resources/questionBank.json");
@@ -93,6 +118,10 @@ void MultiplayerGame::loadQuestions(int topicID)
     }
 }
 
+/**
+ * @brief Randomizes the order of questions
+ * @details Uses the Fisher-Yates shuffle algorithm to randomize the questions array.
+ */
 void MultiplayerGame::shuffleQuestions()
 {
     auto rng = QRandomGenerator::global();
@@ -104,6 +133,11 @@ void MultiplayerGame::shuffleQuestions()
     }
 }
 
+/**
+ * @brief Starts a new round of the game
+ * @details Updates the current question, pattern, and description, and emits
+ *          signals to update the UI. Ends the game if no more questions are available.
+ */
 void MultiplayerGame::startNewRound()
 {
     if (questions.isEmpty()) {
@@ -125,6 +159,12 @@ void MultiplayerGame::startNewRound()
     emit updateUI(currentPlayer, player1Score, player2Score, currentQuestion.title, currentDescription);
 }
 
+/**
+ * @brief Compares two chords for equality
+ * @param chord1 First chord to compare
+ * @param chord2 Second chord to compare
+ * @return true if the chords contain the same notes (order independent), false otherwise
+ */
 bool MultiplayerGame::areChordsSame(const QString& chord1, const QString& chord2) {
     QStringList notes1 = chord1.split("-");
     QStringList notes2 = chord2.split("-");
@@ -141,6 +181,12 @@ bool MultiplayerGame::areChordsSame(const QString& chord1, const QString& chord2
     return true;
 }
 
+/**
+ * @brief Processes a player's attempt to answer the current question
+ * @param attempt The player's input attempt
+ * @details Evaluates the attempt, updates the score for the current player,
+ *          switches turns, and emits appropriate signals for UI updates.
+ */
 void MultiplayerGame::playerAttempt(const QString& attempt)
 {
     if (currentQuestionIndex >= questions.size()) {
@@ -186,14 +232,42 @@ void MultiplayerGame::playerAttempt(const QString& attempt)
                       questions[currentQuestionIndex].title,
                       questions[currentQuestionIndex].description);
     }
-
 }
 
+/**
+ * @brief Gets the current player's turn number
+ * @return The current player number (1 or 2)
+ */
 int MultiplayerGame::getCurrentPlayer() const { return currentPlayer; }
+
+/**
+ * @brief Gets player 1's current score
+ * @return Player 1's score
+ */
 int MultiplayerGame::getPlayer1Score() const { return player1Score; }
+
+/**
+ * @brief Gets player 2's current score
+ * @return Player 2's score
+ */
 int MultiplayerGame::getPlayer2Score() const { return player2Score; }
+
+/**
+ * @brief Gets the current pattern to be played
+ * @return The current pattern as a string
+ */
 QString MultiplayerGame::getCurrentPattern() const { return currentPattern; }
+
+/**
+ * @brief Gets the current question's description
+ * @return The current question's description
+ */
 QString MultiplayerGame::getCurrentDescription() const { return currentDescription; }
+
+/**
+ * @brief Checks if the game has ended
+ * @return true if the game has ended, false otherwise
+ */
 bool MultiplayerGame::isGameOver() const { return gameEnded; }
 
 

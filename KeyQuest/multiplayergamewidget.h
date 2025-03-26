@@ -1,3 +1,13 @@
+/**
+ * @file multiplayergamewidget.h
+ * @author Alan Cruz
+ * @brief Header file for the multiplayer game interface widget
+ * @version 1.0
+ * @date 2024-03-21
+ * 
+ * @copyright Copyright (c) 2024
+ */
+
 #ifndef MULTIPLAYERGAMEWIDGET_H
 #define MULTIPLAYERGAMEWIDGET_H
 
@@ -8,6 +18,13 @@
 #include "multiplayergame.h"
 #include <QtCore/QTimer>
 
+/**
+ * @brief Widget class for the multiplayer game interface
+ * 
+ * Provides the user interface for the multiplayer game mode, including
+ * display of game information, handling of user input, and chord processing
+ * for two players competing in the game
+ */
 class MultiplayerGameWidget : public QWidget
 {
     Q_OBJECT
@@ -20,22 +37,72 @@ public:
     static const int PERFECT_ID = 105;
     static const int MELODY_ID = 106;
 
+    /**
+     * @brief Constructs a new MultiplayerGameWidget
+     * @param parent The parent widget
+     * @param topicId The ID of the game topic to display
+     */
     explicit MultiplayerGameWidget(QWidget *parent = nullptr, int topicId = GENERAL_TOPIC_ID);
     ~MultiplayerGameWidget();
 
 public slots:
+    /**
+     * @brief Handles key press events from the piano
+     * @param noteIndex The index of the pressed note
+     */
     void handleKeyPressed(int noteIndex);
+
+    /**
+     * @brief Updates the game interface with current game state
+     * @param currentPlayer The current player number
+     * @param player1Score Player 1's score
+     * @param player2Score Player 2's score
+     * @param title The current question title
+     * @param description The current question description
+     */
     void updateGameUI(int currentPlayer, int player1Score, int player2Score, QString title, QString description);
+
+    /**
+     * @brief Handles the game over state
+     * @param player1Score Player 1's final score
+     * @param player2Score Player 2's final score
+     */
     void handleGameOver(int player1Score, int player2Score);
 
 signals:
+    /**
+     * @brief Signal emitted when the game is finished
+     * @param topicId The ID of the completed topic
+     */
     void gameFinished(int topicId);
 
 private:
+    /**
+     * @brief Sets up the user interface elements
+     */
     void setupUI();
+
+    /**
+     * @brief Initializes and starts the game
+     */
     void startGame();
+
+    /**
+     * @brief Converts a note index to its name
+     * @param noteIndex The index of the note
+     * @return QString The name of the note
+     */
     QString noteIndexToName(int noteIndex);
+
+    /**
+     * @brief Processes a single note input
+     * @param noteName The name of the input note
+     */
     void processNoteInput(const QString& noteName);
+
+    /**
+     * @brief Submits the current chord for evaluation
+     */
     void submitChord();
 
     MultiplayerGame *game;

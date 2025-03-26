@@ -1,3 +1,11 @@
+/**
+ * @file mainwindow.cpp
+ * @brief Implementation of the MainWindow class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the main window functionality for the KeyQuest game,
+ *          handling window management, navigation, and game mode initialization.
+ */
+
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QScreen>
@@ -7,6 +15,12 @@
 #include "pianowidget.h"
 #include <QPainter>
 
+/**
+ * @brief Constructor for MainWindow
+ * @param parent Pointer to the parent widget
+ * @details Initializes the main window, sets up the UI, handles screen resolution,
+ *          and initializes navigation and connections.
+ */
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -40,18 +54,30 @@ MainWindow::MainWindow(QWidget *parent)
     setupConnections();
 }
 
+/**
+ * @brief Destructor for MainWindow
+ * @details Cleans up UI and navigation manager resources.
+ */
 MainWindow::~MainWindow()
 {
     delete ui;
     delete navigationManager;
 }
 
+/**
+ * @brief Sets up the navigation system
+ * @details Initializes the navigation manager and connects its signals.
+ */
 void MainWindow::setupNavigation()
 {
     navigationManager = new NavigationManager(ui->stackedWidget, this);
     connect(navigationManager, &NavigationManager::pageChanged, this, &MainWindow::handlePageChange);
 }
 
+/**
+ * @brief Sets up all signal and slot connections
+ * @details Connects all UI buttons to their respective navigation and game mode functions.
+ */
 void MainWindow::setupConnections()
 {
     // Connect navigation buttons
@@ -94,6 +120,12 @@ void MainWindow::setupConnections()
 
 }
 
+/**
+ * @brief Starts a game with a specific topic ID
+ * @param topicId The ID of the topic to load
+ * @details Initializes either a lessons widget or game widget based on the current page,
+ *          sets up the piano widget, and connects necessary signals.
+ */
 void MainWindow::startGameWithTopicId(int topicId)
 {
     auto piano = PianoWidget::instance();
@@ -154,32 +186,56 @@ void MainWindow::startGameWithTopicId(int topicId)
     }
 }
 
+/**
+ * @brief Starts the general game mode
+ * @details Initializes the game with topic ID 101.
+ */
 void MainWindow::startGeneralGamePlay()
 {
     startGameWithTopicId(101);
 }
 
+/**
+ * @brief Starts the major/minor chords game mode
+ * @details Initializes the game with topic ID 102.
+ */
 void MainWindow::startMajorMinorGamePlay()
 {
     startGameWithTopicId(102);
 }
 
+/**
+ * @brief Starts the major third game mode
+ * @details Initializes the game with topic ID 105.
+ */
 void MainWindow::startMajorThirdGamePlay()
 {
     startGameWithTopicId(105);
 }
 
+/**
+ * @brief Starts the scales game mode
+ * @details Initializes the game with topic ID 104.
+ */
 void MainWindow::startScale()
 {
     startGameWithTopicId(104);
 }
 
 
+/**
+ * @brief Starts the triad game mode
+ * @details Initializes the game with topic ID 103.
+ */
 void MainWindow::startTriad()
 {
     startGameWithTopicId(103);
 }
 
+/**
+ * @brief Starts the rhythm game mode
+ * @details Initializes the game with topic ID 106.
+ */
 void MainWindow::startRhythm()
 {
     startGameWithTopicId(106);
@@ -192,6 +248,12 @@ void MainWindow::startRhythm()
 
 
 
+/**
+ * @brief Handles page change events
+ * @param newPage Pointer to the new page widget
+ * @details Manages piano widget attachment/detachment and cleanup of game widgets
+ *          when navigating between different pages.
+ */
 void MainWindow::handlePageChange(QWidget* newPage)
 {
     auto piano = PianoWidget::instance();
@@ -249,6 +311,13 @@ void MainWindow::handlePageChange(QWidget* newPage)
     }
 }
 
+/**
+ * @brief Scales all UI elements based on screen resolution
+ * @details Adjusts the size and position of all buttons, labels, and frames
+ *          to maintain proper proportions across different screen resolutions.
+ *          Handles scaling for both 4K and standard resolutions, ensuring
+ *          the UI remains consistent with the original design (1920x1080).
+ */
 void MainWindow::scaleAllButtons()
 {
     // Get the primary screen
@@ -322,6 +391,10 @@ void MainWindow::scaleAllButtons()
     }
 }
 
+/**
+ * @brief Exits the application
+ * @details Terminates the application by calling QCoreApplication::quit()
+ */
 void MainWindow::exitApplication()
 {
     QCoreApplication::quit();

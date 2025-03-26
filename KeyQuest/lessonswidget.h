@@ -1,3 +1,13 @@
+/**
+ * @file lessonswidget.h
+ * @author Alan Cruz
+ * @brief Header file for the lessons game interface widget
+ * @version 1.0
+ * @date 2024-03-21
+ * 
+ * @copyright Copyright (c) 2024
+ */
+
 #ifndef LESSONSWIDGET_H
 #define LESSONSWIDGET_H
 
@@ -8,6 +18,12 @@
 #include "lessonsgame.h"
 #include <QtCore/QTimer>
 
+/**
+ * @brief Widget class for the lessons game interface
+ * 
+ * Provides the user interface for the lessons game mode, including
+ * display of game information, handling of user input, and chord processing
+ */
 class LessonsWidget : public QWidget
 {
     Q_OBJECT
@@ -20,22 +36,71 @@ public:
     static const int PERFECT_ID = 105;
     static const int MELODY_ID = 106;
 
+    /**
+     * @brief Constructs a new LessonsWidget
+     * @param parent The parent widget
+     * @param topicId The ID of the lesson topic to display
+     */
     explicit LessonsWidget(QWidget *parent = nullptr, int topicId = GENERAL_TOPIC_ID);
     ~LessonsWidget();
 
 public slots:
+    /**
+     * @brief Handles key press events from the piano
+     * @param noteIndex The index of the pressed note
+     */
     void handleKeyPressed(int noteIndex);
+
+    /**
+     * @brief Updates the game interface with current game state
+     * @param playerScore The current player score
+     * @param title The current question title
+     * @param description The current question description
+     * @param accuracy The current accuracy percentage
+     */
     void updateGameUI(int playerScore, QString title, QString description, double accuracy);
+
+    /**
+     * @brief Handles the game over state
+     * @param playerScore The final player score
+     * @param accuracy The final accuracy percentage
+     */
     void handleGameOver(int playerScore, double accuracy);
 
 signals:
+    /**
+     * @brief Signal emitted when the game is finished
+     * @param topicId The ID of the completed topic
+     */
     void gameFinished(int topicId);
 
 private:
+    /**
+     * @brief Sets up the user interface elements
+     */
     void setupUI();
+
+    /**
+     * @brief Initializes and starts the game
+     */
     void startGame();
+
+    /**
+     * @brief Converts a note index to its name
+     * @param noteIndex The index of the note
+     * @return QString The name of the note
+     */
     QString noteIndexToName(int noteIndex);
+
+    /**
+     * @brief Processes a single note input
+     * @param noteName The name of the input note
+     */
     void processNoteInput(const QString& noteName);
+
+    /**
+     * @brief Submits the current chord for evaluation
+     */
     void submitChord();
 
     Lessonsgame *game;
