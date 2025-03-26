@@ -71,6 +71,10 @@ void LessonsWidget::setupUI()
     playerFont.setPointSize(baseFontSize * 1.8);
     playerFont.setBold(true);
 
+    QFont accuracyFont = systemFont;
+    accuracyFont.setPointSize(baseFontSize * 1.8);
+    accuracyFont.setBold(true);
+
     QFont scoreFont = systemFont;
     scoreFont.setPointSize(baseFontSize * 1.6);
 
@@ -101,6 +105,8 @@ void LessonsWidget::setupUI()
     playerScoreLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
     MathUtils::scaleWidget(playerScoreLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
                            screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+
+
 
     // Set up main layout with reduced spacing
     mainLayout->setSpacing((10 * screenHeight) / DESIGN_HEIGHT);

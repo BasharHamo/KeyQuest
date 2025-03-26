@@ -33,16 +33,18 @@ public:
     QString getCurrentPattern() const;
     QString getCurrentDescription() const;
     bool isGameOver() const;
+    double getAccuracy() const;
 
 signals:
-    void updateUI(int playerScore, QString currentpattern, QString description);
-    void gameOver(int playerScore);
+    void updateUI(int playerScore, QString currentpattern, QString description, int correctAnswers, int totalAttempts);
+    void gameOver(int playerScore, double accuracy);
 
 private:
     void switchTurn();
     void loadQuestions(int topicID);
     void shuffleQuestions();
     bool areChordsSame(const QString& chord1, const QString& chord2);
+    void moveToNextQuestion();
 
     int playerScore;
     QString currentPattern;
@@ -51,7 +53,11 @@ private:
     QVector<QuestionLesson> questions;
     int currentQuestionIndex;
     bool gameEnded;
-
+    
+    // Accuracy tracking
+    int correctAnswers;
+    int totalAttempts;
+    double accuracy;
 };
 
 #endif // LESSONSGAME_H

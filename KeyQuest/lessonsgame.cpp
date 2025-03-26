@@ -14,6 +14,9 @@ Lessonsgame::Lessonsgame(QObject *parent, int topicID)
     , playerScore(0)
     , currentQuestionIndex(0)
     , gameEnded(false)
+    , correctAnswers(0)
+    , totalAttempts(0)
+    , accuracy(0)
 {
     qDebug() << "Creating new game with topic ID:" << topicID;
     loadQuestions(topicID);
@@ -126,14 +129,14 @@ void Lessonsgame::startNewRound()
     if (questions.isEmpty()) {
         qDebug() << "No questions available, ending game";
         gameEnded = true;
-        emit gameOver(playerScore);
+        emit gameOver(playerScore, getAccuracy());
         return;
     }
 
     if (currentQuestionIndex >= questions.size()) {
         qDebug() << "Reached end of questions, ending game";
         gameEnded = true;
-        emit gameOver(playerScore);
+        emit gameOver(playerScore, getAccuracy());
         return;
     }
 
@@ -144,7 +147,18 @@ void Lessonsgame::startNewRound()
     qDebug() << "New round - Question:" << currentQuestion.title
              << "Pattern:" << currentPattern;
 
-    emit updateUI(playerScore, currentQuestion.title, currentDescription);
+    emit updateUI(playerScore, currentQuestion.title, currentDescription, correctAnswers, totalAttempts);
+}
+
+void Lessonsgame::moveToNextQuestion()
+{
+    currentQuestionIndex++;
+    if (currentQuestionIndex >= questions.size()) {
+        gameEnded = true;
+        emit gameOver(playerScore, getAccuracy());
+    } else {
+        startNewRound();
+    }
 }
 
 bool Lessonsgame::areChordsSame(const QString& chord1, const QString& chord2) {
@@ -169,6 +183,7 @@ void Lessonsgame::playerAttempt(const QString& attempt)
         return;
     }
 
+    totalAttempts++;
     QuestionLesson currentQuestion = questions[currentQuestionIndex];
     bool isCorrect;
 
@@ -182,29 +197,23 @@ void Lessonsgame::playerAttempt(const QString& attempt)
 
     if (isCorrect) {
         playerScore += 10;
-
-        // Move to next question
-        currentQuestionIndex++;
-
-
-        if (currentQuestionIndex >= questions.size()) {
-            emit gameOver(playerScore);
-        } else {
-            emit updateUI(playerScore,
-                          questions[currentQuestionIndex].title,
-                          questions[currentQuestionIndex].description);
-        }
-    } else {
-        emit updateUI(playerScore,
-                      questions[currentQuestionIndex].title,
-                      questions[currentQuestionIndex].description);
+        correctAnswers++;
     }
+
+    // Move to next question regardless of correctness
+    moveToNextQuestion();
 }
 
 int Lessonsgame::getPlayerScore() const {return playerScore; }
 QString Lessonsgame::getCurrentPattern() const { return currentPattern; }
 QString Lessonsgame::getCurrentDescription() const { return currentDescription; }
 bool Lessonsgame::isGameOver() const { return gameEnded; }
+
+double Lessonsgame::getAccuracy() const
+{
+    if (totalAttempts == 0) return 0.0;
+    return (static_cast<double>(correctAnswers) / totalAttempts) * 100.0;
+}
 
 
 
