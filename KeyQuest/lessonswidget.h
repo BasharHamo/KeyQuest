@@ -15,14 +15,18 @@ public:
     // Topic IDs
     static const int GENERAL_TOPIC_ID = 101;
     static const int MAJOR_MINOR_CHORDS_TOPIC_ID = 102;
+    static const int TRIAD_TOPIC_ID = 103;
+    static const int MAJOR_SCALE_ID = 104;
+    static const int PERFECT_ID = 105;
+    static const int MELODY_ID = 106;
 
     explicit LessonsWidget(QWidget *parent = nullptr, int topicId = GENERAL_TOPIC_ID);
     ~LessonsWidget();
 
 public slots:
     void handleKeyPressed(int noteIndex);
-    void updateGameUI(int playerScore, QString title, QString description);
-    void handleGameOver(int playerScore);
+    void updateGameUI(int playerScore, QString title, QString description, double accuracy);
+    void handleGameOver(int playerScore, double accuracy);
 
 signals:
     void gameFinished(int topicId);
@@ -38,6 +42,7 @@ private:
     QLabel *titleLabel;
     QLabel *descriptionLabel;
     QLabel *playerScoreLabel;
+    QLabel *accuracyLabel;
     QVBoxLayout *mainLayout;
     int currentTopicId;
 

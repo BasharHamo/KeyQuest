@@ -171,7 +171,7 @@ void MultiplayerGame::playerAttempt(const QString& attempt)
 
     Question currentQuestion = questions[currentQuestionIndex];
     bool isCorrect;
-    
+
     if (attempt.contains("-")) {
         // For chords, use order-independent comparison
         isCorrect = areChordsSame(attempt, currentQuestion.expectedInput);
@@ -187,27 +187,28 @@ void MultiplayerGame::playerAttempt(const QString& attempt)
         } else {
             player2Score += 10;
         }
-        
+
         // Move to next question
         currentQuestionIndex++;
-        
+
         // Switch players
         currentPlayer = (currentPlayer == 1) ? 2 : 1;
-        
+
         if (currentQuestionIndex >= questions.size()) {
             emit gameOver(player1Score, player2Score);
         } else {
             emit updateUI(currentPlayer, player1Score, player2Score,
-                         questions[currentQuestionIndex].title,
-                         questions[currentQuestionIndex].description);
+                          questions[currentQuestionIndex].title,
+                          questions[currentQuestionIndex].description);
         }
     } else {
         // Switch players on wrong answer
         currentPlayer = (currentPlayer == 1) ? 2 : 1;
         emit updateUI(currentPlayer, player1Score, player2Score,
-                     questions[currentQuestionIndex].title,
-                     questions[currentQuestionIndex].description);
+                      questions[currentQuestionIndex].title,
+                      questions[currentQuestionIndex].description);
     }
+
 }
 
 int MultiplayerGame::getCurrentPlayer() const { return currentPlayer; }

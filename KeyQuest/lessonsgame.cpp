@@ -147,7 +147,7 @@ void Lessonsgame::startNewRound()
     qDebug() << "New round - Question:" << currentQuestion.title
              << "Pattern:" << currentPattern;
 
-    emit updateUI(playerScore, currentQuestion.title, currentDescription, correctAnswers, totalAttempts);
+    emit updateUI(playerScore, currentQuestion.title, currentDescription, accuracy);
 }
 
 void Lessonsgame::moveToNextQuestion()
@@ -198,7 +198,10 @@ void Lessonsgame::playerAttempt(const QString& attempt)
     if (isCorrect) {
         playerScore += 10;
         correctAnswers++;
+        accuracy =getAccuracy();
     }
+
+    accuracy = getAccuracy();
 
     // Move to next question regardless of correctness
     moveToNextQuestion();

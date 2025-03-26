@@ -22,6 +22,10 @@ public:
     // Topic IDs
     static const int GENERAL_TOPIC_ID = 101;
     static const int MAJOR_MINOR_CHORDS_TOPIC_ID = 102;
+    static const int TRIAD_TOPIC_ID = 103;
+    static const int MAJOR_SCALE_ID = 104;
+    static const int PERFECT_ID = 105;
+    static const int MELODY_ID = 106;
 
     explicit MultiplayerGame(QObject *parent = nullptr, int topicID = GENERAL_TOPIC_ID);
     ~MultiplayerGame();

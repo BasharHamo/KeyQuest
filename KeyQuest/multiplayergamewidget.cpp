@@ -188,7 +188,7 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
 
 void MultiplayerGameWidget::processNoteInput(const QString& noteName)
 {
-    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID) {
+    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || currentTopicId == TRIAD_TOPIC_ID || currentTopicId == MAJOR_SCALE_ID || currentTopicId == PERFECT_ID || currentTopicId == MELODY_ID ) {
         // For chords, collect notes and wait for more
         QString baseNote = noteName;
         baseNote.chop(1);  // Remove the octave number

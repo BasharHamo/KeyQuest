@@ -6,6 +6,7 @@
 #include <QtCore/QTimer>
 #include "pianowidget.h"
 #include <QPainter>
+#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -108,6 +109,7 @@ void MainWindow::setupConnections()
 void MainWindow::startGameWithTopicId(int topicId)
 {
     auto piano = PianoWidget::instance();
+    qDebug() << "Starting game with topic ID:" << topicId;
 
     if (ui->stackedWidget->currentWidget()->objectName() == "lessonsPage")
     {
@@ -135,12 +137,13 @@ void MainWindow::startGameWithTopicId(int topicId)
             piano->attachToPlaceholder(ui->lessonsPagePianoHolder);
             connect(piano, &PianoWidget::keyPressed, lessonsWidget, &LessonsWidget::handleKeyPressed);
         }
+
     } 
     else 
     {
         // First navigate to the game play screen
         navigationManager->navigateToGamePlay();
-        
+
         // Clean up old widget if it exists
         if (gameWidget) {
             if (piano) {
@@ -149,13 +152,13 @@ void MainWindow::startGameWithTopicId(int topicId)
             gameWidget->deleteLater();
             gameWidget = nullptr;
         }
-        
+
         // Create and setup new widget
         gameWidget = new MultiplayerGameWidget(this, topicId);
         gameWidget->setParent(ui->gamePlayPlaceHolder);
         gameWidget->setGeometry(ui->gamePlayPlaceHolder->rect());
         gameWidget->show();
-        
+
         // Setup piano after widget is ready
         if (piano && ui->pianoLocalPlaceholder) {
             piano->attachToPlaceholder(ui->pianoLocalPlaceholder);

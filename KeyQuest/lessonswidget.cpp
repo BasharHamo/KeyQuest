@@ -15,6 +15,7 @@ LessonsWidget::LessonsWidget(QWidget *parent, int topicId)
     , titleLabel(new QLabel(this))
     , descriptionLabel(new QLabel(this))
     , playerScoreLabel(new QLabel(this))
+    , accuracyLabel(new QLabel(this))
     , mainLayout(new QVBoxLayout(this))
     , currentTopicId(topicId)
     , chordTimer(new QTimer(this))
@@ -108,6 +109,13 @@ void LessonsWidget::setupUI()
 
 
 
+    // Configure accuracy label
+    accuracyLabel->setFont(accuracyFont);
+    accuracyLabel->setAlignment(Qt::AlignCenter);
+    accuracyLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
+    MathUtils::scaleWidget(accuracyLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
+                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+
     // Set up main layout with reduced spacing
     mainLayout->setSpacing((10 * screenHeight) / DESIGN_HEIGHT);
     mainLayout->setContentsMargins(
@@ -121,6 +129,7 @@ void LessonsWidget::setupUI()
     mainLayout->addWidget(titleLabel);
     mainLayout->addWidget(descriptionLabel);
     mainLayout->addWidget(playerScoreLabel);
+    mainLayout->addWidget(accuracyLabel);
 
     mainLayout->addStretch(1);
 
@@ -166,7 +175,8 @@ void LessonsWidget::handleKeyPressed(int noteIndex)
 
 void LessonsWidget::processNoteInput(const QString& noteName)
 {
-    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID) {
+    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || currentTopicId == TRIAD_TOPIC_ID || currentTopicId == MAJOR_SCALE_ID || currentTopicId == PERFECT_ID || currentTopicId == MELODY_ID )
+     {
         // For chords, collect notes and wait for more
         QString baseNote = noteName;
         baseNote.chop(1);  // Remove the octave number
@@ -207,7 +217,7 @@ void LessonsWidget::submitChord()
     currentChordNotes.clear();
 }
 
-void LessonsWidget::updateGameUI(int playerScore, QString title, QString description)
+void LessonsWidget::updateGameUI(int playerScore, QString title, QString description, double playerAccuracy)
 {
     // Safety check - if game is deleted or over, don't update UI
     if (!game) {
@@ -230,37 +240,43 @@ void LessonsWidget::updateGameUI(int playerScore, QString title, QString descrip
                                              "padding: 8px; "
                                              "}" ));
 
+    accuracyLabel->setText(QString("Accuracy: %1 %").arg(QString::number(playerAccuracy, 'f', 0)));
+
 }
 
-void LessonsWidget::handleGameOver(int playerScore)
+void LessonsWidget::handleGameOver(int playerScore, double accuracy)
 {
+    // Stop and disconnect the chord timer
+    if (chordTimer) {
+        chordTimer->stop();
+        disconnect(chordTimer, nullptr, this, nullptr);
+    }
+
+    // Clear any pending chord notes
+    currentChordNotes.clear();
+
     // Clean up the game object and disconnect signals
     if (game) {
         game->disconnect();
-        delete game;
+        game->deleteLater();
         game = nullptr;
     }
 
     // Update UI elements one last time to show final state
-    titleLabel->setText("GAME OVER");
+    titleLabel->setText("LESSON COMPLETE");
     descriptionLabel->setText("Final Results");
-    playerScoreLabel->setText(QString("PLAYER 1: %1 POINTS").arg(playerScore));
-
-    // Reset score label styles to neutral
-    const QString finalScoreStyle = "QLabel { color: white; padding: 5px; margin: 2px; border-radius: 8px; background-color: rgba(0, 0, 0, 100); }";
-    playerScoreLabel->setStyleSheet(finalScoreStyle);
-
-
-    // Prepare the winner text
-    QString winnerText;
+    playerScoreLabel->setText(QString("SCORE: %1 POINTS").arg(playerScore));
+    accuracyLabel->setText(QString("ACCURACY: %1%").arg(QString::number(accuracy, 'f', 1)));
 
     // Create and show a simple message box
     QMessageBox gameOverBox;
-    gameOverBox.setWindowTitle("Game Over");
-    gameOverBox.setText(winnerText);
+    gameOverBox.setWindowTitle("Lesson Complete");
+    gameOverBox.setText(QString("Lesson Complete!\nFinal Score: %1\nAccuracy: %2%")
+                       .arg(playerScore)
+                       .arg(QString::number(accuracy, 'f', 1)));
     gameOverBox.setStandardButtons(QMessageBox::Ok);
     gameOverBox.setDefaultButton(QMessageBox::Ok);
-
+    
     // Use a simpler style
     gameOverBox.setStyleSheet(
         "QMessageBox {"
@@ -279,7 +295,7 @@ void LessonsWidget::handleGameOver(int playerScore)
         "    padding: 8px 16px;"
         "    border-radius: 4px;"
         "}"
-        );
+    );
 
     // Show the message box
     gameOverBox.exec();
