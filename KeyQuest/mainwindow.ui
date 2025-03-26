@@ -62,8 +62,8 @@
    <widget class="QStackedWidget" name="stackedWidget">
     <property name="geometry">
      <rect>
-      <x>0</x>
-      <y>0</y>
+      <x>120</x>
+      <y>20</y>
       <width>1920</width>
       <height>1080</height>
      </rect>
@@ -90,7 +90,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>2</number>
     </property>
     <widget class="MainPage" name="mainPage">
      <property name="sizePolicy">
@@ -580,6 +580,42 @@ QPushButton:hover {
 /* Click Effect: Expand Image */
 QPushButton:pressed {
     border-image: url(:/lessons/lessonsImages/MajorAndMinorChordsBook.png) 0 0 0 0 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+	background: transparent;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pushButton">
+      <property name="geometry">
+       <rect>
+        <x>590</x>
+        <y>560</y>
+        <width>111</width>
+        <height>91</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/lessons/lessonsImages/IdentifyingBook.png) 0 0 0 0 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+	background: transparent;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/lessons/lessonsImages/IdentifyingBook.png)  0 0 0 0 stretch stretch;
+	background: transparent;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/lessons/lessonsImages/IdentifyingBook.png)  0 0 0 0 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 	background: transparent;
