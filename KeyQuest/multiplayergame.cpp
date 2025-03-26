@@ -147,39 +147,67 @@ void MultiplayerGame::startNewRound()
     emit updateUI(currentPlayer, player1Score, player2Score, currentQuestion.title, currentDescription);
 }
 
-void MultiplayerGame::playerAttempt(QString playedPattern)
-{
-    if (gameEnded) return;
-
-    bool correct = (playedPattern == currentPattern);
+bool MultiplayerGame::areChordsSame(const QString& chord1, const QString& chord2) {
+    QStringList notes1 = chord1.split("-");
+    QStringList notes2 = chord2.split("-");
     
-    if (correct) {
-        // Award points and move to next question only if correct
-        if (currentPlayer == 1) {
-            player1Score += 10;
-            qDebug() << "Correct, Player 1";
-        } else {
-            player2Score += 10;
-            qDebug() << "Correct, Player 2";
-        }
-        
-        // Only switch turns and move to next question if answer was correct
-        switchTurn();
-        currentQuestionIndex++;
-        startNewRound();
-    } else {
-        qDebug() << "Wrong, Player" << currentPlayer;
-        // For wrong answers, just switch turns but stay on same question
-        switchTurn();
-        // Re-emit UI update to show it's the other player's turn
-        const Question &currentQuestion = questions[currentQuestionIndex];
-        emit updateUI(currentPlayer, player1Score, player2Score, currentQuestion.title, currentDescription);
+    // If lengths are different, chords can't be the same
+    if (notes1.size() != notes2.size()) return false;
+    
+    // Check if all notes from chord1 exist in chord2
+    for (const QString& note : notes1) {
+        if (!notes2.contains(note)) return false;
     }
+    
+    // If we got here, all notes match (order independent)
+    return true;
 }
 
-void MultiplayerGame::switchTurn()
+void MultiplayerGame::playerAttempt(const QString& attempt)
 {
-    currentPlayer = (currentPlayer == 1) ? 2 : 1;
+    if (currentQuestionIndex >= questions.size()) {
+        return;
+    }
+
+    Question currentQuestion = questions[currentQuestionIndex];
+    bool isCorrect;
+    
+    if (attempt.contains("-")) {
+        // For chords, use order-independent comparison
+        isCorrect = areChordsSame(attempt, currentQuestion.expectedInput);
+    } else {
+        // For single notes, use direct comparison
+        isCorrect = (attempt == currentQuestion.expectedInput);
+    }
+
+    if (isCorrect) {
+        // Update score for current player
+        if (currentPlayer == 1) {
+            player1Score += 10;
+        } else {
+            player2Score += 10;
+        }
+        
+        // Move to next question
+        currentQuestionIndex++;
+        
+        // Switch players
+        currentPlayer = (currentPlayer == 1) ? 2 : 1;
+        
+        if (currentQuestionIndex >= questions.size()) {
+            emit gameOver(player1Score, player2Score);
+        } else {
+            emit updateUI(currentPlayer, player1Score, player2Score,
+                         questions[currentQuestionIndex].title,
+                         questions[currentQuestionIndex].description);
+        }
+    } else {
+        // Switch players on wrong answer
+        currentPlayer = (currentPlayer == 1) ? 2 : 1;
+        emit updateUI(currentPlayer, player1Score, player2Score,
+                     questions[currentQuestionIndex].title,
+                     questions[currentQuestionIndex].description);
+    }
 }
 
 int MultiplayerGame::getCurrentPlayer() const { return currentPlayer; }

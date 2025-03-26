@@ -1,0 +1,283 @@
+#include "lessonswidget.h"
+#include "mathutils.h"
+#include <QFont>
+#include <QFontDatabase>
+#include <QMessageBox>
+#include <QTimer>
+#include <QDebug>
+#include <QSizePolicy>
+#include <QScreen>
+#include <QApplication>
+
+LessonsWidget::LessonsWidget(QWidget *parent, int topicId)
+    : QWidget(parent)
+    , game(nullptr)
+    , titleLabel(new QLabel(this))
+    , descriptionLabel(new QLabel(this))
+    , playerScoreLabel(new QLabel(this))
+    , mainLayout(new QVBoxLayout(this))
+    , currentTopicId(topicId)
+    , chordTimer(new QTimer(this))
+{
+    setupUI();
+
+    // Set up chord timer
+    chordTimer->setSingleShot(true);
+    connect(chordTimer, &QTimer::timeout, this, &LessonsWidget::submitChord);
+
+    game = new Lessonsgame(this, topicId);
+    connect(game, &Lessonsgame::updateUI, this, &LessonsWidget::updateGameUI);
+    connect(game, &Lessonsgame::gameOver, this, &LessonsWidget::handleGameOver);
+    game->startNewRound();
+}
+
+LessonsWidget::~LessonsWidget()
+{
+}
+
+void LessonsWidget::setupUI()
+{
+    // Get screen dimensions
+    QScreen *screen = QApplication::primaryScreen();
+    int screenWidth = screen->geometry().width();
+    int screenHeight = screen->geometry().height();
+
+    // Design resolution (assuming 1920x1080 as base)
+    const int DESIGN_WIDTH = 1920;
+    const int DESIGN_HEIGHT = 1080;
+
+    // Set background color for the widget
+    setStyleSheet("QWidget { background-color: rgba(0, 0, 0, 180); }");
+
+    // Scale the main widget itself
+    MathUtils::scaleWidget(this, 0, 0, DESIGN_WIDTH/2, DESIGN_HEIGHT/2,
+                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+
+    // Use system font instead of hardcoded Arial
+    QFont systemFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
+
+    // Calculate base font size relative to screen height
+    int baseFontSize = (9 * screenHeight) / DESIGN_HEIGHT;
+
+    // Set up fonts with relative sizes
+    QFont titleFont = systemFont;
+    titleFont.setPointSize(baseFontSize * 2.5);
+    titleFont.setBold(true);
+
+    QFont descriptionFont = systemFont;
+    descriptionFont.setPointSize(baseFontSize * 2);
+
+    QFont playerFont = systemFont;
+    playerFont.setPointSize(baseFontSize * 1.8);
+    playerFont.setBold(true);
+
+    QFont scoreFont = systemFont;
+    scoreFont.setPointSize(baseFontSize * 1.6);
+
+    QFont winnerFont = systemFont;
+    winnerFont.setPointSize(baseFontSize * 2.2);
+    winnerFont.setBold(true);
+
+    // Configure title label
+    titleLabel->setFont(titleFont);
+    titleLabel->setAlignment(Qt::AlignCenter);
+    titleLabel->setWordWrap(true);
+    titleLabel->setStyleSheet("QLabel { color: #FFD700; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
+    MathUtils::scaleWidget(titleLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/20, 600, 120,
+                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+
+    // Configure description label
+    descriptionLabel->setFont(descriptionFont);
+    descriptionLabel->setAlignment(Qt::AlignCenter);
+    descriptionLabel->setWordWrap(true);
+    descriptionLabel->setStyleSheet("QLabel { color: white; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
+    MathUtils::scaleWidget(descriptionLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/6, 600, 120,
+                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+
+
+    // Configure player 1 score label
+    playerScoreLabel->setFont(scoreFont);
+    playerScoreLabel->setAlignment(Qt::AlignCenter);
+    playerScoreLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
+    MathUtils::scaleWidget(playerScoreLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
+                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+
+    // Set up main layout with reduced spacing
+    mainLayout->setSpacing((10 * screenHeight) / DESIGN_HEIGHT);
+    mainLayout->setContentsMargins(
+        (20 * screenWidth) / DESIGN_WIDTH,
+        (15 * screenHeight) / DESIGN_HEIGHT,
+        (20 * screenWidth) / DESIGN_WIDTH,
+        (15 * screenHeight) / DESIGN_HEIGHT
+        );
+
+    // Add widgets to main layout
+    mainLayout->addWidget(titleLabel);
+    mainLayout->addWidget(descriptionLabel);
+    mainLayout->addWidget(playerScoreLabel);
+
+    mainLayout->addStretch(1);
+
+    setLayout(mainLayout);
+}
+
+
+void LessonsWidget::startGame()
+{
+    game->startNewRound();
+}
+
+QString LessonsWidget::noteIndexToName(int noteIndex)
+{
+    // MIDI note numbers to note names mapping
+    // White keys: 60, 62, 64, 65, 67, 69, 71, 72 (C4 to C5)
+    // Black keys: 61, 63, 66, 68, 70 (C#4 to A#4)
+    switch (noteIndex) {
+    case 60: return "C4";
+    case 61: return "C#4";
+    case 62: return "D4";
+    case 63: return "D#4";
+    case 64: return "E4";
+    case 65: return "F4";
+    case 66: return "F#4";
+    case 67: return "G4";
+    case 68: return "G#4";
+    case 69: return "A4";
+    case 70: return "A#4";
+    case 71: return "B4";
+    case 72: return "C5";
+    default: return QString();
+    }
+}
+
+void LessonsWidget::handleKeyPressed(int noteIndex)
+{
+    QString noteName = noteIndexToName(noteIndex);
+    if (!noteName.isEmpty()) {
+        processNoteInput(noteName);
+    }
+}
+
+void LessonsWidget::processNoteInput(const QString& noteName)
+{
+    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID) {
+        // For chords, collect notes and wait for more
+        QString baseNote = noteName;
+        baseNote.chop(1);  // Remove the octave number
+
+        if (!currentChordNotes.contains(baseNote)) {
+            currentChordNotes.append(baseNote + "4");  // Add back octave 4 consistently
+
+            // Restart the timer with a longer window (1 second)
+            chordTimer->start(1000);  // Increased from 500ms to 1000ms
+
+            qDebug() << "Added note to chord:" << baseNote
+                     << "Current chord:" << currentChordNotes.join("-");
+
+            // If we have 3 notes (a complete chord), submit immediately
+            if (currentChordNotes.size() == 3) {
+                submitChord();
+            }
+        }
+    } else {
+        // For single notes, submit immediately
+        game->playerAttempt(noteName);
+    }
+}
+
+void LessonsWidget::submitChord()
+{
+    if (currentChordNotes.isEmpty()) {
+        return;
+    }
+
+    // Sort the notes (they all have octave 4 now)
+    currentChordNotes.sort();
+    QString attempt = currentChordNotes.join("-");
+    qDebug() << "Submitting chord attempt:" << attempt;
+
+    // Submit the attempt and clear the buffer
+    game->playerAttempt(attempt);
+    currentChordNotes.clear();
+}
+
+void LessonsWidget::updateGameUI(int playerScore, QString title, QString description)
+{
+    // Safety check - if game is deleted or over, don't update UI
+    if (!game) {
+        return;
+    }
+
+    titleLabel->setText(title.toUpper());
+    descriptionLabel->setText(description);
+
+    // Update scores with more prominent formatting
+    playerScoreLabel->setText(QString("PLAYER 1: %1 POINTS").arg(playerScore));
+
+
+    // Update the score label colors based on current player
+    playerScoreLabel->setStyleSheet(QString("QLabel { "
+                                             "color: white; "
+                                             "background-color: rgba(%1, 40, 40, 180); "
+                                             "border: 2px solid %2; "
+                                             "border-radius: 15px; "
+                                             "padding: 8px; "
+                                             "}" ));
+
+}
+
+void LessonsWidget::handleGameOver(int playerScore)
+{
+    // Clean up the game object and disconnect signals
+    if (game) {
+        game->disconnect();
+        delete game;
+        game = nullptr;
+    }
+
+    // Update UI elements one last time to show final state
+    titleLabel->setText("GAME OVER");
+    descriptionLabel->setText("Final Results");
+    playerScoreLabel->setText(QString("PLAYER 1: %1 POINTS").arg(playerScore));
+
+    // Reset score label styles to neutral
+    const QString finalScoreStyle = "QLabel { color: white; padding: 5px; margin: 2px; border-radius: 8px; background-color: rgba(0, 0, 0, 100); }";
+    playerScoreLabel->setStyleSheet(finalScoreStyle);
+
+
+    // Prepare the winner text
+    QString winnerText;
+
+    // Create and show a simple message box
+    QMessageBox gameOverBox;
+    gameOverBox.setWindowTitle("Game Over");
+    gameOverBox.setText(winnerText);
+    gameOverBox.setStandardButtons(QMessageBox::Ok);
+    gameOverBox.setDefaultButton(QMessageBox::Ok);
+
+    // Use a simpler style
+    gameOverBox.setStyleSheet(
+        "QMessageBox {"
+        "    background-color: #2D2D2D;"
+        "}"
+        "QMessageBox QLabel {"
+        "    color: white;"
+        "    font-size: 14pt;"
+        "    min-width: 200px;"
+        "    padding: 10px;"
+        "}"
+        "QPushButton {"
+        "    background-color: #4a4a4a;"
+        "    color: white;"
+        "    border: none;"
+        "    padding: 8px 16px;"
+        "    border-radius: 4px;"
+        "}"
+        );
+
+    // Show the message box
+    gameOverBox.exec();
+
+    // Emit signal with the current topic ID
+    emit gameFinished(currentTopicId);
+}

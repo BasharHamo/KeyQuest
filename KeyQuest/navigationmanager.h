@@ -21,6 +21,7 @@ public Q_SLOTS:
     void navigateToFreeStyle();
     void navigateToLocalMultiplayer();
     void navigateToGamePlay();
+    void navigateToLessonsPageScreen();
 
 Q_SIGNALS:
     void pageChanged(QWidget* newPage);

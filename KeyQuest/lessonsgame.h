@@ -1,0 +1,57 @@
+#ifndef LESSONSGAME_H
+#define LESSONSGAME_H
+
+#include <QtCore/QString>
+#include <QtCore/QObject>
+#include <QJsonDocument>
+#include <QtCore/QJsonObject>
+#include <QtCore/QJsonArray>
+#include <QVector>
+
+struct QuestionLesson {
+    int questionID;
+    QString title;
+    QString description;
+    QString expectedInput;
+};
+
+
+class Lessonsgame: public QObject
+{
+    Q_OBJECT
+public:
+    static const int GENERAL_TOPIC_ID = 101;
+    static const int MAJOR_MINOR_CHORDS_TOPIC_ID = 102;
+
+    explicit Lessonsgame(QObject *parent = nullptr, int topicID = GENERAL_TOPIC_ID);
+    ~Lessonsgame();
+
+    void startNewRound();
+    void playerAttempt(const QString& playedPattern);
+
+    int getPlayerScore() const;
+    QString getCurrentPattern() const;
+    QString getCurrentDescription() const;
+    bool isGameOver() const;
+
+signals:
+    void updateUI(int playerScore, QString currentpattern, QString description);
+    void gameOver(int playerScore);
+
+private:
+    void switchTurn();
+    void loadQuestions(int topicID);
+    void shuffleQuestions();
+    bool areChordsSame(const QString& chord1, const QString& chord2);
+
+    int playerScore;
+    QString currentPattern;
+    QString currentDescription;
+
+    QVector<QuestionLesson> questions;
+    int currentQuestionIndex;
+    bool gameEnded;
+
+};
+
+#endif // LESSONSGAME_H

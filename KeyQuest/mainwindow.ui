@@ -427,6 +427,40 @@ QPushButton:pressed {
       </property>
      </widget>
     </widget>
+    <widget class="LessonsPage" name="lessonsPageScreen">
+     <widget class="QFrame" name="lessonsPlayPlaceHolder">
+      <property name="geometry">
+       <rect>
+        <x>719</x>
+        <y>250</y>
+        <width>551</width>
+        <height>221</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+     </widget>
+     <widget class="QFrame" name="lessonsPagePianoHolder">
+      <property name="geometry">
+       <rect>
+        <x>740</x>
+        <y>559</y>
+        <width>521</width>
+        <height>191</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+     </widget>
+    </widget>
     <widget class="LessonsPage" name="LocalMultiplayerPage">
      <widget class="QLabel" name="selectGameMode1">
       <property name="geometry">

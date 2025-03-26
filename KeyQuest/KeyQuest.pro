@@ -18,7 +18,9 @@ SOURCES += \
     backgroundpage.cpp \
     keyboard.cpp \
     lessonsbackgroundpage.cpp \
+    lessonsgame.cpp \
     lessonspage.cpp \
+    lessonswidget.cpp \
     main.cpp \
     mainpage.cpp \
     mainwindow.cpp \
@@ -26,24 +28,22 @@ SOURCES += \
     multiplayergame.cpp \
     multiplayergamewidget.cpp \
     navigationmanager.cpp \
-    pianowidget.cpp \
-    scoringsystem.cpp \
-    testscoringsystem.cpp
+    pianowidget.cpp
 
 HEADERS += \
     backgroundpage.h \
     keyboard.h \
     lessonsbackgroundpage.h \
+    lessonsgame.h \
     lessonspage.h \
+    lessonswidget.h \
     mainpage.h \
     mainwindow.h \
     mathutils.h \
     multiplayergame.h \
     multiplayergamewidget.h \
     navigationmanager.h \
-    pianowidget.h \
-    scoringsystem.h \
-    testscoringsystem.h
+    pianowidget.h
 
 FORMS += \
     mainwindow.ui 

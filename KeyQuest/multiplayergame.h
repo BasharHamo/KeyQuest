@@ -27,7 +27,7 @@ public:
     ~MultiplayerGame();
 
     void startNewRound();
-    void playerAttempt(QString playedPattern);
+    void playerAttempt(const QString& playedPattern);
 
     int getCurrentPlayer() const;
     int getPlayer1Score() const;
@@ -44,6 +44,7 @@ private:
     void switchTurn();
     void loadQuestions(int topicID);
     void shuffleQuestions();
+    bool areChordsSame(const QString& chord1, const QString& chord2);
 
     int currentPlayer;
     int player1Score;

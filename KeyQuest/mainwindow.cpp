@@ -12,6 +12,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
     , navigationManager(nullptr)
     , gameWidget(nullptr)
+    , lessonsWidget(nullptr)
 {
     ui->setupUi(this);
 
@@ -66,6 +67,7 @@ void MainWindow::setupConnections()
     // Connect game mode buttons with specific topic IDs
     connect(ui->generalGamePlay, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
     connect(ui->multiplayerMajorMinorChords, &QPushButton::clicked, this, &MainWindow::startMajorMinorGamePlay);
+    connect(ui->lessonOneButton, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
 
     // Connect return buttons
     connect(ui->returnFromSettingsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
@@ -80,36 +82,71 @@ void MainWindow::setupConnections()
 
 void MainWindow::startGameWithTopicId(int topicId)
 {
-    // Navigate to the game play screen
-    navigationManager->navigateToGamePlay();
-    
-    // The handlePageChange method will be called automatically due to the navigation,
-    // but we need to ensure the game widget is created with the correct topic ID
-    if (gameWidget) {
-        delete gameWidget;
-        gameWidget = nullptr;
-    }
-    
     auto piano = PianoWidget::instance();
-    piano->attachToPlaceholder(ui->pianoLocalPlaceholder);
-    
-    gameWidget = new MultiplayerGameWidget(this, topicId);
-    gameWidget->setParent(ui->gamePlayPlaceHolder);
-    gameWidget->setGeometry(ui->gamePlayPlaceHolder->rect());
-    gameWidget->show();
-    
-    // Connect piano's keyPressed signal to game widget
-    connect(piano, &PianoWidget::keyPressed, gameWidget, &MultiplayerGameWidget::handleKeyPressed);
+
+    if (ui->stackedWidget->currentWidget()->objectName() == "lessonsPage")
+    {
+        // First navigate to the lessons page screen
+        navigationManager->navigateToLessonsPageScreen();
+
+
+        // Clean up old widget if it exists
+        if (lessonsWidget) {
+            if (piano) {
+                disconnect(piano, nullptr, lessonsWidget, nullptr);
+            }
+            lessonsWidget->deleteLater();
+            lessonsWidget = nullptr;
+        }
+
+        // Create and setup new widget
+        lessonsWidget = new LessonsWidget(this, topicId);
+        lessonsWidget->setParent(ui->lessonsPlayPlaceHolder);
+        lessonsWidget->setGeometry(ui->lessonsPlayPlaceHolder->rect());
+        lessonsWidget->show();
+
+        // Setup piano after widget is ready
+        if (piano && ui->lessonsPagePianoHolder) {
+            piano->attachToPlaceholder(ui->lessonsPagePianoHolder);
+            connect(piano, &PianoWidget::keyPressed, lessonsWidget, &LessonsWidget::handleKeyPressed);
+        }
+    } 
+    else 
+    {
+        // First navigate to the game play screen
+        navigationManager->navigateToGamePlay();
+        
+        // Clean up old widget if it exists
+        if (gameWidget) {
+            if (piano) {
+                disconnect(piano, nullptr, gameWidget, nullptr);
+            }
+            gameWidget->deleteLater();
+            gameWidget = nullptr;
+        }
+        
+        // Create and setup new widget
+        gameWidget = new MultiplayerGameWidget(this, topicId);
+        gameWidget->setParent(ui->gamePlayPlaceHolder);
+        gameWidget->setGeometry(ui->gamePlayPlaceHolder->rect());
+        gameWidget->show();
+        
+        // Setup piano after widget is ready
+        if (piano && ui->pianoLocalPlaceholder) {
+            piano->attachToPlaceholder(ui->pianoLocalPlaceholder);
+            connect(piano, &PianoWidget::keyPressed, gameWidget, &MultiplayerGameWidget::handleKeyPressed);
+        }
+    }
 }
 
 void MainWindow::startGeneralGamePlay()
 {
-    startGameWithTopicId(MultiplayerGameWidget::GENERAL_TOPIC_ID);
+    startGameWithTopicId(101);
 }
 
 void MainWindow::startMajorMinorGamePlay()
 {
-    startGameWithTopicId(MultiplayerGameWidget::MAJOR_MINOR_CHORDS_TOPIC_ID);
+    startGameWithTopicId(102);
 }
 
 void MainWindow::handlePageChange(QWidget* newPage)
@@ -117,24 +154,54 @@ void MainWindow::handlePageChange(QWidget* newPage)
     auto piano = PianoWidget::instance();
     
     // First detach piano from its current location
-    piano->detach();
+    if (piano) {
+        piano->detach();
+    }
     
-    // If we're entering the freestyle page, attach the piano
+    // Handle different page transitions
     if (newPage == ui->freeStylePage) {
-        piano->attachToPlaceholder(ui->pianoPlaceholder);
-        // Disconnect piano from game widget if it was connected
-        disconnect(piano, nullptr, gameWidget, nullptr);
+        if (piano && ui->pianoPlaceholder) {
+            piano->attachToPlaceholder(ui->pianoPlaceholder);
+        }
         
-        // Delete the game widget when leaving the game screen
+        // Cleanup game widget if it exists
         if (gameWidget) {
-            delete gameWidget;
+            if (piano) {
+                disconnect(piano, nullptr, gameWidget, nullptr);
+            }
+            gameWidget->deleteLater();
             gameWidget = nullptr;
         }
-    } else if (newPage != ui->localGamePlayScreen) {
-        // If navigating to any other page except game screen, cleanup the game widget
+    } 
+    else if (newPage == ui->lessonsPageScreen) {
+        // For lessons page, we don't cleanup widgets as they are managed by the lessons page
+        // Just ensure piano is detached
+        if (piano) {
+            piano->detach();
+        }
+    }
+    else if (newPage == ui->localGamePlayScreen) {
+        // For local game screen, we don't cleanup widgets as they are managed by the game screen
+        // Just ensure piano is detached
+        if (piano) {
+            piano->detach();
+        }
+    }
+    else {
+        // For all other pages, cleanup both widgets
         if (gameWidget) {
-            delete gameWidget;
+            if (piano) {
+                disconnect(piano, nullptr, gameWidget, nullptr);
+            }
+            gameWidget->deleteLater();
             gameWidget = nullptr;
+        }
+        if (lessonsWidget) {
+            if (piano) {
+                disconnect(piano, nullptr, lessonsWidget, nullptr);
+            }
+            lessonsWidget->deleteLater();
+            lessonsWidget = nullptr;
         }
     }
 }

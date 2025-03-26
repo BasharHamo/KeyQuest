@@ -194,7 +194,7 @@ void MultiplayerGameWidget::processNoteInput(const QString& noteName)
         baseNote.chop(1);  // Remove the octave number
         
         if (!currentChordNotes.contains(baseNote)) {
-            currentChordNotes.append(baseNote);
+            currentChordNotes.append(baseNote + "4");  // Add back octave 4 consistently
             
             // Restart the timer with a longer window (1 second)
             chordTimer->start(1000);  // Increased from 500ms to 1000ms
@@ -219,7 +219,7 @@ void MultiplayerGameWidget::submitChord()
         return;
     }
     
-    // Sort the notes to ensure consistent order
+    // Sort the notes (they all have octave 4 now)
     currentChordNotes.sort();
     QString attempt = currentChordNotes.join("-");
     qDebug() << "Submitting chord attempt:" << attempt;
