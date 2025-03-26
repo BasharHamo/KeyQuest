@@ -69,6 +69,8 @@ void MainWindow::setupConnections()
     connect(ui->multiplayerMajorMinorChords, &QPushButton::clicked, this, &MainWindow::startMajorMinorGamePlay);
     connect(ui->lessonOneButton, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
 
+
+
     // Connect return buttons
     connect(ui->returnFromSettingsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
     connect(ui->returnFromLessonsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
@@ -148,6 +150,8 @@ void MainWindow::startMajorMinorGamePlay()
 {
     startGameWithTopicId(102);
 }
+
+
 
 void MainWindow::handlePageChange(QWidget* newPage)
 {
@@ -245,7 +249,8 @@ void MainWindow::scaleAllButtons()
     };
 
     QList<QFrame*> frames = {
-                              ui->pianoPlaceholder, ui->pianoLocalPlaceholder, ui->gamePlayPlaceHolder
+                              ui->pianoPlaceholder, ui->pianoLocalPlaceholder, ui->gamePlayPlaceHolder, ui->lessonsPlayPlaceHolder,
+        ui->lessonsPagePianoHolder
     };
 
     // Scale the stacked widget to fill the window
