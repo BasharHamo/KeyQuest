@@ -64,10 +64,31 @@ void MainWindow::setupConnections()
     connect(ui->exitButton, &QPushButton::clicked, this, &MainWindow::exitApplication);
     connect(ui->localMatchButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     
+
+
     // Connect game mode buttons with specific topic IDs
     connect(ui->generalGamePlay, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
     connect(ui->multiplayerMajorMinorChords, &QPushButton::clicked, this, &MainWindow::startMajorMinorGamePlay);
     connect(ui->lessonOneButton, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
+    connect(ui->Scales, &QPushButton::clicked, this, &MainWindow::startScale);
+    connect(ui->identifyingMajorThird, &QPushButton::clicked, this, &MainWindow::startMajorThirdGamePlay);
+    connect(ui->Triad, &QPushButton::clicked, this, &MainWindow::startTriad);
+    connect(ui->Rhythm, &QPushButton::clicked, this, &MainWindow::startRhythm);
+    connect(ui->lessonTwoButton, &QPushButton::clicked, this, &MainWindow::startMajorMinorGamePlay);
+    connect(ui->lessonThreeButton, &QPushButton::clicked, this, &MainWindow::startTriad);
+    connect(ui->lessonFourButton, &QPushButton::clicked, this, &MainWindow::startScale);
+    connect(ui->lessonFiveButton, &QPushButton::clicked, this, &MainWindow::startMajorThirdGamePlay);
+    connect(ui->lessonSixButton, &QPushButton::clicked, this, &MainWindow::startRhythm);
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -80,6 +101,8 @@ void MainWindow::setupConnections()
     connect(ui->returnFromFreeStyleButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
     connect(ui->returnToLocalGamePlayScreen, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     connect(ui->returnFromLocalButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMultiplayer);
+    connect(ui->ReturnToLessons, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
+
 }
 
 void MainWindow::startGameWithTopicId(int topicId)
@@ -150,6 +173,32 @@ void MainWindow::startMajorMinorGamePlay()
 {
     startGameWithTopicId(102);
 }
+
+void MainWindow::startMajorThirdGamePlay()
+{
+    startGameWithTopicId(105);
+}
+
+void MainWindow::startScale()
+{
+    startGameWithTopicId(104);
+}
+
+
+void MainWindow::startTriad()
+{
+    startGameWithTopicId(103);
+}
+
+void MainWindow::startRhythm()
+{
+    startGameWithTopicId(106);
+}
+
+
+
+
+
 
 
 
@@ -245,7 +294,7 @@ void MainWindow::scaleAllButtons()
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
         ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
-        ui->multiplayerMajorMinorChords
+        ui->multiplayerMajorMinorChords, ui->lessonOneButton, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm,
     };
 
     QList<QFrame*> frames = {

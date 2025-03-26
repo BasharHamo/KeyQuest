@@ -23,6 +23,12 @@ private Q_SLOTS:
     void exitApplication();
     void startGeneralGamePlay();
     void startMajorMinorGamePlay();
+    void startMajorThirdGamePlay();
+    void startScale();
+    void startTriad();
+    void startRhythm();
+
+
 
 private:
     void setupNavigation();
