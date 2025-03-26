@@ -1,6 +1,5 @@
 #include "lessonsgame.h"
 
-#include <QDebug>
 #include <QRandomGenerator>
 #include <QtCore/QFile>
 #include <QJsonDocument>
@@ -18,16 +17,13 @@ Lessonsgame::Lessonsgame(QObject *parent, int topicID)
     , totalAttempts(0)
     , accuracy(0)
 {
-    qDebug() << "Creating new game with topic ID:" << topicID;
     loadQuestions(topicID);
 
     if (questions.isEmpty()) {
-        qDebug() << "No questions loaded, game cannot start";
         gameEnded = true;
         return;
     }
 
-    qDebug() << "Loaded" << questions.size() << "questions";
     shuffleQuestions();
     startNewRound();
 }
@@ -40,37 +36,31 @@ void Lessonsgame::loadQuestions(int topicID)
 {
     QFile file(":/resources/questionBank.json");
     if (!file.open(QIODevice::ReadOnly)) {
-        qDebug() << "Could not open question bank file";
         return;
     }
 
     QByteArray data = file.readAll();
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject()) {
-        qDebug() << "Invalid JSON format in question bank";
         return;
     }
 
     QJsonObject root = doc.object();
     if (!root.contains("topics")) {
-        qDebug() << "No topics found in question bank";
         return;
     }
 
     QJsonArray topics = root["topics"].toArray();
-    qDebug() << "Found" << topics.size() << "topics in question bank";
 
     // Find questions for the specified topic ID
     bool topicFound = false;
     for (const QJsonValue &topicVal : topics) {
         QJsonObject topic = topicVal.toObject();
         int currentTopicId = topic["topicID"].toInt();
-        qDebug() << "Checking topic ID:" << currentTopicId;
 
         if (currentTopicId == topicID) {
             topicFound = true;
             QJsonArray questionArray = topic["questions"].toArray();
-            qDebug() << "Found matching topic with" << questionArray.size() << "questions";
 
             for (const QJsonValue &questionVal : questionArray) {
                 QJsonObject q = questionVal.toObject();
@@ -94,8 +84,6 @@ void Lessonsgame::loadQuestions(int topicID)
                     question.expectedInput = input + "4";
                 }
 
-                qDebug() << "Loaded question:" << question.title
-                         << "Expected input:" << question.expectedInput;
                 questions.append(question);
             }
             break;
@@ -103,10 +91,8 @@ void Lessonsgame::loadQuestions(int topicID)
     }
 
     if (!topicFound) {
-        qDebug() << "Topic ID" << topicID << "not found in question bank";
+        return;
     }
-
-    qDebug() << "Total questions loaded:" << questions.size();
 }
 
 void Lessonsgame::shuffleQuestions()
@@ -124,17 +110,13 @@ void Lessonsgame::shuffleQuestions()
 
 void Lessonsgame::startNewRound()
 {
-    qDebug() << "Starting new round, current index:" << currentQuestionIndex << "total questions:" << questions.size();
-
     if (questions.isEmpty()) {
-        qDebug() << "No questions available, ending game";
         gameEnded = true;
         emit gameOver(playerScore, getAccuracy());
         return;
     }
 
     if (currentQuestionIndex >= questions.size()) {
-        qDebug() << "Reached end of questions, ending game";
         gameEnded = true;
         emit gameOver(playerScore, getAccuracy());
         return;
@@ -143,9 +125,6 @@ void Lessonsgame::startNewRound()
     const QuestionLesson &currentQuestion = questions[currentQuestionIndex];
     currentPattern = currentQuestion.expectedInput;
     currentDescription = currentQuestion.description;
-
-    qDebug() << "New round - Question:" << currentQuestion.title
-             << "Pattern:" << currentPattern;
 
     emit updateUI(playerScore, currentQuestion.title, currentDescription, accuracy);
 }

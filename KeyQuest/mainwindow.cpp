@@ -6,7 +6,6 @@
 #include <QtCore/QTimer>
 #include "pianowidget.h"
 #include <QPainter>
-#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -82,17 +81,6 @@ void MainWindow::setupConnections()
     connect(ui->lessonSixButton, &QPushButton::clicked, this, &MainWindow::startRhythm);
 
 
-
-
-
-
-
-
-
-
-
-
-
     // Connect return buttons
     connect(ui->returnFromSettingsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
     connect(ui->returnFromLessonsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
@@ -109,7 +97,6 @@ void MainWindow::setupConnections()
 void MainWindow::startGameWithTopicId(int topicId)
 {
     auto piano = PianoWidget::instance();
-    qDebug() << "Starting game with topic ID:" << topicId;
 
     if (ui->stackedWidget->currentWidget()->objectName() == "lessonsPage")
     {

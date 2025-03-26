@@ -5,14 +5,6 @@ NavigationManager::NavigationManager(QStackedWidget* stackedWidget, QObject* par
     : QObject(parent)
     , m_stackedWidget(stackedWidget)
 {
-    // Debug: Print all page names and their indices
-    if (m_stackedWidget) {
-        qDebug() << "Stacked Widget Pages:";
-        for (int i = 0; i < m_stackedWidget->count(); ++i) {
-            QWidget* page = m_stackedWidget->widget(i);
-            qDebug() << "Index" << i << ":" << page->objectName();
-        }
-    }
 }
 
 void NavigationManager::navigateToMainPage()

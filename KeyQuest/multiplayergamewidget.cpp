@@ -199,9 +199,6 @@ void MultiplayerGameWidget::processNoteInput(const QString& noteName)
             // Restart the timer with a longer window (1 second)
             chordTimer->start(1000);  // Increased from 500ms to 1000ms
             
-            qDebug() << "Added note to chord:" << baseNote 
-                     << "Current chord:" << currentChordNotes.join("-");
-            
             // If we have 3 notes (a complete chord), submit immediately
             if (currentChordNotes.size() == 3) {
                 submitChord();
@@ -222,7 +219,6 @@ void MultiplayerGameWidget::submitChord()
     // Sort the notes (they all have octave 4 now)
     currentChordNotes.sort();
     QString attempt = currentChordNotes.join("-");
-    qDebug() << "Submitting chord attempt:" << attempt;
     
     // Submit the attempt and clear the buffer
     game->playerAttempt(attempt);
