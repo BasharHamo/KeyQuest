@@ -187,10 +187,10 @@ bool MultiplayerGame::areChordsSame(const QString& chord1, const QString& chord2
  * @details Evaluates the attempt, updates the score for the current player,
  *          switches turns, and emits appropriate signals for UI updates.
  */
-void MultiplayerGame::playerAttempt(const QString& attempt)
+bool MultiplayerGame::playerAttempt(const QString& attempt)
 {
     if (currentQuestionIndex >= questions.size()) {
-        return;
+        return false;
     }
 
     Question currentQuestion = questions[currentQuestionIndex];
@@ -232,6 +232,8 @@ void MultiplayerGame::playerAttempt(const QString& attempt)
                       questions[currentQuestionIndex].title,
                       questions[currentQuestionIndex].description);
     }
+
+    return isCorrect;
 }
 
 /**

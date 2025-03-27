@@ -62,8 +62,9 @@ public:
     /**
      * @brief Processes a player's attempt at answering
      * @param playedPattern The player's input attempt
+     * @return bool True if the attempt was correct, false otherwise
      */
-    void playerAttempt(const QString& playedPattern);
+    bool playerAttempt(const QString& playedPattern);
 
     /**
      * @brief Gets the current active player number

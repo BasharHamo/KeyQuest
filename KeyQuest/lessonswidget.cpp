@@ -16,6 +16,7 @@
 #include <QSizePolicy>
 #include <QScreen>
 #include <QApplication>
+#include <QDebug>
 
 /**
  * @brief Constructor for LessonsWidget
@@ -29,6 +30,7 @@ LessonsWidget::LessonsWidget(QWidget *parent, int topicId)
     , game(nullptr)
     , currentTopicId(topicId)
     , chordTimer(new QTimer(this))
+    , isProcessingSubmission(false)
 {
     // Find the labels from the UI
     titleLabel = parent->findChild<QLabel*>("titleLabel");
@@ -109,6 +111,23 @@ void LessonsWidget::setupUI()
         accuracyLabel->setFont(accuracyFont);
         accuracyLabel->setAlignment(Qt::AlignCenter);
     }
+
+    // Ensure piano is properly attached
+    auto piano = PianoWidget::instance();
+    if (piano) {
+        // Find the piano placeholder in the parent widget
+        QFrame* pianoPlaceholder = parentWidget()->findChild<QFrame*>("pianoLocalPlaceholder");
+        if (pianoPlaceholder) {
+            qDebug() << "Found piano placeholder, attaching piano widget";
+            piano->attachToPlaceholder(pianoPlaceholder);
+            connect(piano, &PianoWidget::keyPressed, this, &LessonsWidget::handleKeyPressed);
+            connect(piano, &PianoWidget::keyReleased, this, &LessonsWidget::handleKeyReleased);
+        } else {
+            qDebug() << "Error: Could not find piano placeholder!";
+        }
+    } else {
+        qDebug() << "Error: Piano instance is null in setupUI!";
+    }
 }
 
 /**
@@ -156,9 +175,28 @@ QString LessonsWidget::noteIndexToName(int noteIndex)
  */
 void LessonsWidget::handleKeyPressed(int noteIndex)
 {
+    // If we're currently processing a submission, ignore new key presses
+    if (isProcessingSubmission) {
+        return;
+    }
+
+    // Add to currently pressed keys set
+    currentlyPressedKeys.insert(noteIndex);
+    
     QString noteName = noteIndexToName(noteIndex);
     if (!noteName.isEmpty()) {
         processNoteInput(noteName);
+    }
+}
+
+void LessonsWidget::handleKeyReleased(int noteIndex)
+{
+    // Remove from currently pressed keys set
+    currentlyPressedKeys.remove(noteIndex);
+    
+    // If all keys are released, we can accept new submissions
+    if (currentlyPressedKeys.isEmpty()) {
+        isProcessingSubmission = false;
     }
 }
 
@@ -170,25 +208,32 @@ void LessonsWidget::handleKeyPressed(int noteIndex)
  */
 void LessonsWidget::processNoteInput(const QString& noteName)
 {
-    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || currentTopicId == TRIAD_TOPIC_ID || currentTopicId == MAJOR_SCALE_ID || currentTopicId == PERFECT_ID || currentTopicId == MELODY_ID )
-     {
+    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || 
+        currentTopicId == TRIAD_TOPIC_ID || 
+        currentTopicId == MAJOR_SCALE_ID || 
+        currentTopicId == PERFECT_ID || 
+        currentTopicId == MELODY_ID) {
+        
         // For chords, collect notes and wait for more
         QString baseNote = noteName;
         baseNote.chop(1);  // Remove the octave number
-
-        if (!currentChordNotes.contains(baseNote)) {
+        
+        // Only add the note if it's not already in the chord
+        if (!currentChordNotes.contains(baseNote + "4")) {
             currentChordNotes.append(baseNote + "4");  // Add back octave 4 consistently
-
+            
             // Restart the timer with a longer window (1 second)
-            chordTimer->start(1000);  // Increased from 500ms to 1000ms
-
+            chordTimer->start(1000);
+            
             // If we have 3 notes (a complete chord), submit immediately
             if (currentChordNotes.size() == 3) {
+                isProcessingSubmission = true;  // Prevent new submissions until keys are released
                 submitChord();
             }
         }
     } else {
         // For single notes, submit immediately
+        isProcessingSubmission = true;  // Prevent new submissions until key is released
         game->playerAttempt(noteName);
     }
 }
@@ -228,22 +273,19 @@ void LessonsWidget::updateGameUI(int playerScore, QString title, QString descrip
         return;
     }
 
+    // Clear any existing chord notes when updating UI (new pattern)
+    currentChordNotes.clear();
+
     titleLabel->setText(title.toUpper());
     descriptionLabel->setText(description);
 
     // Update scores with more prominent formatting
     playerScoreLabel->setText(QString("%1 POINTS").arg(playerScore));
+    playerScoreLabel->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
 
-    // Update the score label colors based on current player
-    playerScoreLabel->setStyleSheet(QString("QLabel { "
-                                             "color: white; "
-                                             "background-color: rgba(%1, 40, 40, 180); "
-                                             "border: 2px solid %2; "
-                                             "border-radius: 15px; "
-                                             "padding: 8px; "
-                                             "}" ));
-
-    accuracyLabel->setText(QString("Accuracy: %1 %").arg(QString::number(playerAccuracy, 'f', 0)));
+    // Update accuracy with percentage
+    accuracyLabel->setText(QString("Accuracy: %1%").arg(QString::number(playerAccuracy, 'f', 0)));
+    accuracyLabel->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
 }
 
 /**

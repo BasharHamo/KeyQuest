@@ -33,6 +33,7 @@ MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     , mainLayout(new QVBoxLayout(this))
     , currentTopicId(topicId)
     , chordTimer(new QTimer(this))
+    , isProcessingSubmission(false)
 {
     // Find the labels from the UI
     titleLabelLocal = parent->findChild<QLabel*>("titleLabelLocal");
@@ -40,6 +41,14 @@ MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     currentPlayerLabelLocal = parent->findChild<QLabel*>("currentPlayerLabelLocal");
     player1ScoreLabelLocal = parent->findChild<QLabel*>("player1ScoreLabelLocal");
     player2ScoreLabelLocal = parent->findChild<QLabel*>("player2ScoreLabelLocal");
+
+    // Debug output for piano initialization
+    auto piano = PianoWidget::instance();
+    if (!piano) {
+        qDebug() << "Warning: Piano instance is null during initialization!";
+    } else {
+        qDebug() << "Piano instance created successfully";
+    }
 
     setupUI();
     
@@ -76,10 +85,8 @@ void MultiplayerGameWidget::setupUI()
     const int DESIGN_WIDTH = 1920;
     const int DESIGN_HEIGHT = 1080;
 
-    
     // Use system font instead of hardcoded Arial
     QFont systemFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
-    
     
     // Set up fonts with relative sizes
     QFont titleFont = systemFont;
@@ -124,7 +131,24 @@ void MultiplayerGameWidget::setupUI()
         player2ScoreLabelLocal->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
     }
     
+    // Ensure piano is properly attached
+    auto piano = PianoWidget::instance();
+    if (piano) {
+        // Find the piano placeholder in the parent widget
+        QFrame* pianoPlaceholder = parentWidget()->findChild<QFrame*>("pianoLocalPlaceholder");
+        if (pianoPlaceholder) {
+            qDebug() << "Found piano placeholder, attaching piano widget";
+            piano->attachToPlaceholder(pianoPlaceholder);
+            connect(piano, &PianoWidget::keyPressed, this, &MultiplayerGameWidget::handleKeyPressed);
+            connect(piano, &PianoWidget::keyReleased, this, &MultiplayerGameWidget::handleKeyReleased);
+        } else {
+            qDebug() << "Error: Could not find piano placeholder!";
+        }
+    } else {
+        qDebug() << "Error: Piano instance is null in setupUI!";
+    }
 }
+
 /**
  * @brief Starts a new game round
  * @details Triggers the start of a new round in the game logic.
@@ -170,9 +194,28 @@ QString MultiplayerGameWidget::noteIndexToName(int noteIndex)
  */
 void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
 {
+    // If we're currently processing a submission, ignore new key presses
+    if (isProcessingSubmission) {
+        return;
+    }
+
+    // Add to currently pressed keys set
+    currentlyPressedKeys.insert(noteIndex);
+    
     QString noteName = noteIndexToName(noteIndex);
     if (!noteName.isEmpty()) {
         processNoteInput(noteName);
+    }
+}
+
+void MultiplayerGameWidget::handleKeyReleased(int noteIndex)
+{
+    // Remove from currently pressed keys set
+    currentlyPressedKeys.remove(noteIndex);
+    
+    // If all keys are released, we can accept new submissions
+    if (currentlyPressedKeys.isEmpty()) {
+        isProcessingSubmission = false;
     }
 }
 
@@ -184,24 +227,32 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
  */
 void MultiplayerGameWidget::processNoteInput(const QString& noteName)
 {
-    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || currentTopicId == TRIAD_TOPIC_ID || currentTopicId == MAJOR_SCALE_ID || currentTopicId == PERFECT_ID || currentTopicId == MELODY_ID ) {
+    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || 
+        currentTopicId == TRIAD_TOPIC_ID || 
+        currentTopicId == MAJOR_SCALE_ID || 
+        currentTopicId == PERFECT_ID || 
+        currentTopicId == MELODY_ID) {
+        
         // For chords, collect notes and wait for more
         QString baseNote = noteName;
         baseNote.chop(1);  // Remove the octave number
         
-        if (!currentChordNotes.contains(baseNote)) {
+        // Only add the note if it's not already in the chord
+        if (!currentChordNotes.contains(baseNote + "4")) {
             currentChordNotes.append(baseNote + "4");  // Add back octave 4 consistently
             
             // Restart the timer with a longer window (1 second)
-            chordTimer->start(1000);  // Increased from 500ms to 1000ms
+            chordTimer->start(1000);
             
-            // If we have 3 notes (a complete chord), submit immediately
+            // If we have 3 notes (a complete chord), submit after a short delay
             if (currentChordNotes.size() == 3) {
+                isProcessingSubmission = true;  // Prevent new submissions until keys are released
                 submitChord();
             }
         }
     } else {
         // For single notes, submit immediately
+        isProcessingSubmission = true;  // Prevent new submissions until key is released
         game->playerAttempt(noteName);
     }
 }
@@ -221,8 +272,13 @@ void MultiplayerGameWidget::submitChord()
     currentChordNotes.sort();
     QString attempt = currentChordNotes.join("-");
     
-    // Submit the attempt and clear the buffer
-    game->playerAttempt(attempt);
+    // Submit the attempt and get the result
+    bool isCorrect = game->playerAttempt(attempt);
+    
+    // Store the played notes for the timer callback
+    QStringList playedNotes = currentChordNotes;
+    
+    // Clear the chord buffer
     currentChordNotes.clear();
 }
 
@@ -242,13 +298,14 @@ void MultiplayerGameWidget::updateGameUI(int currentPlayer, int player1Score, in
         return;
     }
 
-   titleLabelLocal->setText(title.toUpper());
-   descriptionLabelLocal->setText(description);
-   currentPlayerLabelLocal->setText(QString("%1").arg(currentPlayer));
-   
-   player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
-   player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
-   
+    // Clear any existing chord notes when updating UI (new pattern)
+    currentChordNotes.clear();
+    
+    titleLabelLocal->setText(title.toUpper());
+    descriptionLabelLocal->setText(description);
+    currentPlayerLabelLocal->setText(QString("%1").arg(currentPlayer));
+    player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
+    player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
 }
 
 /**

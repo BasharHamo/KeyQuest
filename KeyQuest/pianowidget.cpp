@@ -14,6 +14,8 @@
 #include <QKeyEvent>
 #include <QScreen>
 #include <QGuiApplication>
+#include <QtCore/QTimer>
+#include <QDebug>
 
 // Initialize static instance pointer
 PianoWidget* PianoWidget::s_instance = nullptr;

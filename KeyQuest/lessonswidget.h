@@ -17,6 +17,7 @@
 #include <QMessageBox>
 #include "lessonsgame.h"
 #include <QtCore/QTimer>
+#include <QSet>
 
 /**
  * @brief Widget class for the lessons game interface
@@ -50,6 +51,12 @@ public slots:
      * @param noteIndex The index of the pressed note
      */
     void handleKeyPressed(int noteIndex);
+
+    /**
+     * @brief Handles key release events from the piano
+     * @param noteIndex The index of the released note
+     */
+    void handleKeyReleased(int noteIndex);
 
     /**
      * @brief Updates the game interface with current game state
@@ -114,5 +121,7 @@ private:
     QStringList currentChordNotes;
     static const int CHORD_TIMEOUT_MS = 500;  // Time window for chord input
     QTimer* chordTimer;
+    QSet<int> currentlyPressedKeys;  // Track which keys are currently pressed
+    bool isProcessingSubmission;     // Flag to prevent multiple rapid submissions
 };
 #endif // LESSONSWIDGET_H
