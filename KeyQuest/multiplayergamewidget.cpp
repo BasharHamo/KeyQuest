@@ -7,6 +7,7 @@
  */
 
 #include "multiplayergamewidget.h"
+#include "pianowidget.h"
 #include "mathutils.h"
 #include <QFont>
 #include <QFontDatabase>
@@ -28,16 +29,18 @@
 MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     : QWidget(parent)
     , game(nullptr)
-    , titleLabel(new QLabel(this))
-    , descriptionLabel(new QLabel(this))
-    , currentPlayerLabel(new QLabel(this))
-    , player1ScoreLabel(new QLabel(this))
-    , player2ScoreLabel(new QLabel(this))
     , winnerLabel(new QLabel(this))
     , mainLayout(new QVBoxLayout(this))
     , currentTopicId(topicId)
     , chordTimer(new QTimer(this))
 {
+    // Find the labels from the UI
+    titleLabelLocal = parent->findChild<QLabel*>("titleLabelLocal");
+    descriptionLabelLocal = parent->findChild<QLabel*>("descriptionLabelLocal");
+    currentPlayerLabelLocal = parent->findChild<QLabel*>("currentPlayerLabelLocal");
+    player1ScoreLabelLocal = parent->findChild<QLabel*>("player1ScoreLabelLocal");
+    player2ScoreLabelLocal = parent->findChild<QLabel*>("player2ScoreLabelLocal");
+
     setupUI();
     
     // Set up chord timer
@@ -73,106 +76,55 @@ void MultiplayerGameWidget::setupUI()
     const int DESIGN_WIDTH = 1920;
     const int DESIGN_HEIGHT = 1080;
 
-    // Set background color for the widget
-    setStyleSheet("QWidget { background-color: rgba(0, 0, 0, 180); }");
-
-    // Scale the main widget itself
-    MathUtils::scaleWidget(this, 0, 0, DESIGN_WIDTH/2, DESIGN_HEIGHT/2, 
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-
+    
     // Use system font instead of hardcoded Arial
     QFont systemFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
     
-    // Calculate base font size relative to screen height
-    int baseFontSize = (9 * screenHeight) / DESIGN_HEIGHT;
     
     // Set up fonts with relative sizes
     QFont titleFont = systemFont;
-    titleFont.setPointSize(baseFontSize * 2.5);
+    titleFont.setPointSize(40);
     titleFont.setBold(true);
     
     QFont descriptionFont = systemFont;
-    descriptionFont.setPointSize(baseFontSize * 2);
+    descriptionFont.setPointSize(40);
     
-    QFont playerFont = systemFont;
-    playerFont.setPointSize(baseFontSize * 1.8);
-    playerFont.setBold(true);
-    
+    QFont currentPlayerFont = systemFont;
+    currentPlayerFont.setPointSize(40);
+    currentPlayerFont.setBold(true);
+
     QFont scoreFont = systemFont;
-    scoreFont.setPointSize(baseFontSize * 1.6);
+    scoreFont.setPointSize(30);
     
     QFont winnerFont = systemFont;
-    winnerFont.setPointSize(baseFontSize * 2.2);
+    winnerFont.setPointSize(12);
     winnerFont.setBold(true);
 
-    // Configure title label
-    titleLabel->setFont(titleFont);
-    titleLabel->setAlignment(Qt::AlignCenter);
-    titleLabel->setWordWrap(true);
-    titleLabel->setStyleSheet("QLabel { color: #FFD700; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(titleLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/20, 600, 120,
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+    if (titleLabelLocal) {
+        titleLabelLocal->setFont(titleFont);
+    }
 
-    // Configure description label
-    descriptionLabel->setFont(descriptionFont);
-    descriptionLabel->setAlignment(Qt::AlignCenter);
-    descriptionLabel->setWordWrap(true);
-    descriptionLabel->setStyleSheet("QLabel { color: white; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(descriptionLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/6, 600, 120,
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+    if (descriptionLabelLocal) {
+        descriptionLabelLocal->setFont(descriptionFont);
+    }
 
-    // Configure current player label
-    currentPlayerLabel->setFont(playerFont);
-    currentPlayerLabel->setAlignment(Qt::AlignCenter);
-    currentPlayerLabel->setWordWrap(true);
-    currentPlayerLabel->setStyleSheet("QLabel { color: #00FF00; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(currentPlayerLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/3.2, 600, 120,
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+    if (currentPlayerLabelLocal) {
+        currentPlayerLabelLocal->setFont(currentPlayerFont);
+        currentPlayerLabelLocal->setAlignment(Qt::AlignCenter);  // Center both horizontally and vertically
+        currentPlayerLabelLocal->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
+    }
 
-    // Configure player 1 score label
-    player1ScoreLabel->setFont(scoreFont);
-    player1ScoreLabel->setAlignment(Qt::AlignCenter);
-    player1ScoreLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(player1ScoreLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+    if (player1ScoreLabelLocal) {
+        player1ScoreLabelLocal->setFont(scoreFont);
+        player1ScoreLabelLocal->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
+    }
 
-    // Configure player 2 score label
-    player2ScoreLabel->setFont(scoreFont);
-    player2ScoreLabel->setAlignment(Qt::AlignCenter);
-    player2ScoreLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(player2ScoreLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-
-    // Configure winner label
-    winnerLabel->setFont(winnerFont);
-    winnerLabel->setAlignment(Qt::AlignCenter);
-    winnerLabel->setStyleSheet("QLabel { color: #FFD700; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
-    winnerLabel->setWordWrap(true);
-    MathUtils::scaleWidget(winnerLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.6, 600, 100,
-                          screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-    winnerLabel->hide();
-
-    // Set up main layout with reduced spacing
-    mainLayout->setSpacing((10 * screenHeight) / DESIGN_HEIGHT);
-    mainLayout->setContentsMargins(
-        (20 * screenWidth) / DESIGN_WIDTH,
-        (15 * screenHeight) / DESIGN_HEIGHT,
-        (20 * screenWidth) / DESIGN_WIDTH,
-        (15 * screenHeight) / DESIGN_HEIGHT
-    );
+    if (player2ScoreLabelLocal) {
+        player2ScoreLabelLocal->setFont(scoreFont);
+        player2ScoreLabelLocal->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
+    }
     
-    // Add widgets to main layout
-    mainLayout->addWidget(titleLabel);
-    mainLayout->addWidget(descriptionLabel);
-    mainLayout->addWidget(currentPlayerLabel);
-    mainLayout->addWidget(player1ScoreLabel);
-    mainLayout->addWidget(player2ScoreLabel);
-    mainLayout->addWidget(winnerLabel);
-    mainLayout->addStretch(1);
-
-    setLayout(mainLayout);
 }
-
 /**
  * @brief Starts a new game round
  * @details Triggers the start of a new round in the game logic.
@@ -290,34 +242,13 @@ void MultiplayerGameWidget::updateGameUI(int currentPlayer, int player1Score, in
         return;
     }
 
-    titleLabel->setText(title.toUpper());
-    descriptionLabel->setText(description);
-    currentPlayerLabel->setText(QString("PLAYER %1'S TURN").arg(currentPlayer));
-    
-    // Update scores with more prominent formatting
-    player1ScoreLabel->setText(QString("PLAYER 1: %1 POINTS").arg(player1Score));
-    player2ScoreLabel->setText(QString("PLAYER 2: %1 POINTS").arg(player2Score));
-    
-    // Update the score label colors based on current player
-    player1ScoreLabel->setStyleSheet(QString("QLabel { "
-        "color: white; "
-        "background-color: rgba(%1, 40, 40, 180); "
-        "border: 2px solid %2; "
-        "border-radius: 15px; "
-        "padding: 8px; "
-        "}" )
-        .arg(currentPlayer == 1 ? "100" : "40")
-        .arg(currentPlayer == 1 ? "#FFD700" : "transparent"));
-    
-    player2ScoreLabel->setStyleSheet(QString("QLabel { "
-        "color: white; "
-        "background-color: rgba(%1, 40, 40, 180); "
-        "border: 2px solid %2; "
-        "border-radius: 15px; "
-        "padding: 8px; "
-        "}" )
-        .arg(currentPlayer == 2 ? "100" : "40")
-        .arg(currentPlayer == 2 ? "#FFD700" : "transparent"));
+   titleLabelLocal->setText(title.toUpper());
+   descriptionLabelLocal->setText(description);
+   currentPlayerLabelLocal->setText(QString("%1").arg(currentPlayer));
+   
+   player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
+   player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
+   
 }
 
 /**
@@ -335,17 +266,19 @@ void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
         game = nullptr;
     }
 
+    // Disconnect piano signals from this widget
+    auto piano = PianoWidget::instance();
+    if (piano) {
+        disconnect(piano, &PianoWidget::keyPressed, this, &MultiplayerGameWidget::handleKeyPressed);
+    }
+
     // Update UI elements one last time to show final state
-    titleLabel->setText("GAME OVER");
-    descriptionLabel->setText("Final Results");
-    currentPlayerLabel->setText("");
-    player1ScoreLabel->setText(QString("PLAYER 1: %1 POINTS").arg(player1Score));
-    player2ScoreLabel->setText(QString("PLAYER 2: %1 POINTS").arg(player2Score));
+    titleLabelLocal->setText("GAME OVER");
+    descriptionLabelLocal->setText("Final Results");
+    currentPlayerLabelLocal->setText("");
+    player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
+    player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
     
-    // Reset score label styles to neutral
-    const QString finalScoreStyle = "QLabel { color: white; padding: 5px; margin: 2px; border-radius: 8px; background-color: rgba(0, 0, 0, 100); }";
-    player1ScoreLabel->setStyleSheet(finalScoreStyle);
-    player2ScoreLabel->setStyleSheet(finalScoreStyle);
 
     // Prepare the winner text
     QString winnerText;
@@ -384,7 +317,6 @@ void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
         "}"
     );
 
-    // Show the message box
     gameOverBox.exec();
     
     // Emit signal with the current topic ID

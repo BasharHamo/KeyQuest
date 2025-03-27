@@ -108,7 +108,6 @@ private:
     QLabel *descriptionLabel;
     QLabel *playerScoreLabel;
     QLabel *accuracyLabel;
-    QVBoxLayout *mainLayout;
     int currentTopicId;
 
     // For handling chords

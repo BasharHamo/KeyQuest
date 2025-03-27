@@ -10,5 +10,7 @@
         <file>lessonsImages/lessonsBackground.png</file>
         <file>lessonsImages/freeStyleBookDark.png</file>
         <file>lessonsImages/freeStyleBook.png</file>
+        <file>lessonsImages/lessonsTopicBackground.png</file>
+        <file>lessonsImages/localGameBackground.png</file>
     </qresource>
 </RCC>

@@ -106,11 +106,11 @@ private:
     void submitChord();
 
     MultiplayerGame *game;
-    QLabel *titleLabel;
-    QLabel *descriptionLabel;
-    QLabel *currentPlayerLabel;
-    QLabel *player1ScoreLabel;
-    QLabel *player2ScoreLabel;
+    QLabel *titleLabelLocal;
+    QLabel *descriptionLabelLocal;
+    QLabel *currentPlayerLabelLocal;
+    QLabel *player1ScoreLabelLocal;
+    QLabel *player2ScoreLabelLocal;
     QLabel *winnerLabel;
     QVBoxLayout *mainLayout;
     int currentTopicId;

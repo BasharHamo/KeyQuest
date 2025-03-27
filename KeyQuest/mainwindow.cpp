@@ -116,7 +116,7 @@ void MainWindow::setupConnections()
     connect(ui->returnFromFreeStyleButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
     connect(ui->returnToLocalGamePlayScreen, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     connect(ui->returnFromLocalButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMultiplayer);
-    connect(ui->ReturnToLessons, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
+    connect(ui->ReturnToLessonsPage, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
 
 }
 
@@ -258,8 +258,9 @@ void MainWindow::handlePageChange(QWidget* newPage)
 {
     auto piano = PianoWidget::instance();
     
-    // First detach piano from its current location
+    // First detach piano from its current location and reset its state
     if (piano) {
+        piano->reset();  // Reset piano state before detaching
         piano->detach();
     }
     
@@ -339,7 +340,9 @@ void MainWindow::scaleAllButtons()
 
     QList<QLabel*> labels = {
         ui->selectGameModeLabel, ui->selectLesson, ui->accuracyLabel,
-        ui->star1, ui->star2, ui->star3, ui->star4, ui->star5, ui->selectGameMode1
+        ui->star1, ui->star2, ui->star3, ui->star4, ui->star5, ui->selectGameMode1, ui->descriptionLabel, ui->playerScoreLabel,
+        ui->titleLabel, ui->descriptionLabelLocal, ui->currentPlayerLabelLocal, ui->player1ScoreLabelLocal, ui->player2ScoreLabelLocal,
+        ui->titleLabelLocal
     };
 
     // Scale buttons only once
@@ -353,7 +356,7 @@ void MainWindow::scaleAllButtons()
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
         ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
-        ui->multiplayerMajorMinorChords, ui->lessonOneButton, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm,
+        ui->multiplayerMajorMinorChords, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm, ui->ReturnToLessonsPage
     };
 
     QList<QFrame*> frames = {

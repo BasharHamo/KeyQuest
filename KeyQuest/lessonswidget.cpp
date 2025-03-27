@@ -8,6 +8,7 @@
 
 #include "lessonswidget.h"
 #include "mathutils.h"
+#include "pianowidget.h"
 #include <QFont>
 #include <QFontDatabase>
 #include <QMessageBox>
@@ -26,16 +27,16 @@
 LessonsWidget::LessonsWidget(QWidget *parent, int topicId)
     : QWidget(parent)
     , game(nullptr)
-    , titleLabel(new QLabel(this))
-    , descriptionLabel(new QLabel(this))
-    , playerScoreLabel(new QLabel(this))
-    , accuracyLabel(new QLabel(this))
-    , mainLayout(new QVBoxLayout(this))
     , currentTopicId(topicId)
     , chordTimer(new QTimer(this))
 {
-    setupUI();
+    // Find the labels from the UI
+    titleLabel = parent->findChild<QLabel*>("titleLabel");
+    descriptionLabel = parent->findChild<QLabel*>("descriptionLabel");
+    playerScoreLabel = parent->findChild<QLabel*>("playerScoreLabel");
+    accuracyLabel = parent->findChild<QLabel*>("accuracyLabel");
 
+    setupUI();
     // Set up chord timer
     chordTimer->setSingleShot(true);
     connect(chordTimer, &QTimer::timeout, this, &LessonsWidget::submitChord);
@@ -69,90 +70,45 @@ void LessonsWidget::setupUI()
     const int DESIGN_WIDTH = 1920;
     const int DESIGN_HEIGHT = 1080;
 
-    // Set background color for the widget
-    setStyleSheet("QWidget { background-color: rgba(0, 0, 0, 180); }");
-
-    // Scale the main widget itself
-    MathUtils::scaleWidget(this, 0, 0, DESIGN_WIDTH/2, DESIGN_HEIGHT/2,
-                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-
     // Use system font instead of hardcoded Arial
     QFont systemFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
 
-    // Calculate base font size relative to screen height
-    int baseFontSize = (9 * screenHeight) / DESIGN_HEIGHT;
-
-    // Set up fonts with relative sizes
+    // Set up fonts with absolute sizes
     QFont titleFont = systemFont;
-    titleFont.setPointSize(baseFontSize * 2.5);
+    titleFont.setPointSize(40);  // Direct large size for title
     titleFont.setBold(true);
 
     QFont descriptionFont = systemFont;
-    descriptionFont.setPointSize(baseFontSize * 2);
+    descriptionFont.setPointSize(36);  // Direct size for description
 
     QFont playerFont = systemFont;
-    playerFont.setPointSize(baseFontSize * 1.8);
+    playerFont.setPointSize(12);  // Direct size for score
     playerFont.setBold(true);
 
     QFont accuracyFont = systemFont;
-    accuracyFont.setPointSize(baseFontSize * 1.8);
+    accuracyFont.setPointSize(12);  // Direct size for accuracy
     accuracyFont.setBold(true);
 
-    QFont scoreFont = systemFont;
-    scoreFont.setPointSize(baseFontSize * 1.6);
+    // Apply fonts to labels if they exist
+    if (titleLabel) {
+        titleLabel->setFont(titleFont);
+        titleLabel->setWordWrap(true);
+    }
 
-    QFont winnerFont = systemFont;
-    winnerFont.setPointSize(baseFontSize * 2.2);
-    winnerFont.setBold(true);
+    if (descriptionLabel) {
+        descriptionLabel->setFont(descriptionFont);
+        descriptionLabel->setWordWrap(true);
+    }
 
-    // Configure title label
-    titleLabel->setFont(titleFont);
-    titleLabel->setAlignment(Qt::AlignCenter);
-    titleLabel->setWordWrap(true);
-    titleLabel->setStyleSheet("QLabel { color: #FFD700; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(titleLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/20, 600, 120,
-                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
+    if (playerScoreLabel) {
+        playerScoreLabel->setFont(playerFont);
+        playerScoreLabel->setAlignment(Qt::AlignCenter);
+    }
 
-    // Configure description label
-    descriptionLabel->setFont(descriptionFont);
-    descriptionLabel->setAlignment(Qt::AlignCenter);
-    descriptionLabel->setWordWrap(true);
-    descriptionLabel->setStyleSheet("QLabel { color: white; background-color: rgba(0, 0, 0, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(descriptionLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/6, 600, 120,
-                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-
-    // Configure player 1 score label
-    playerScoreLabel->setFont(scoreFont);
-    playerScoreLabel->setAlignment(Qt::AlignCenter);
-    playerScoreLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(playerScoreLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
-                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-
-    // Configure accuracy label
-    accuracyLabel->setFont(accuracyFont);
-    accuracyLabel->setAlignment(Qt::AlignCenter);
-    accuracyLabel->setStyleSheet("QLabel { color: white; background-color: rgba(40, 40, 40, 180); border-radius: 10px; padding: 5px; }");
-    MathUtils::scaleWidget(accuracyLabel, DESIGN_WIDTH/4 - 300, DESIGN_HEIGHT/1.9, 600, 120,
-                           screenWidth, screenHeight, DESIGN_WIDTH, DESIGN_HEIGHT);
-
-    // Set up main layout with reduced spacing
-    mainLayout->setSpacing((10 * screenHeight) / DESIGN_HEIGHT);
-    mainLayout->setContentsMargins(
-        (20 * screenWidth) / DESIGN_WIDTH,
-        (15 * screenHeight) / DESIGN_HEIGHT,
-        (20 * screenWidth) / DESIGN_WIDTH,
-        (15 * screenHeight) / DESIGN_HEIGHT
-        );
-
-    // Add widgets to main layout
-    mainLayout->addWidget(titleLabel);
-    mainLayout->addWidget(descriptionLabel);
-    mainLayout->addWidget(playerScoreLabel);
-    mainLayout->addWidget(accuracyLabel);
-
-    mainLayout->addStretch(1);
-
-    setLayout(mainLayout);
+    if (accuracyLabel) {
+        accuracyLabel->setFont(accuracyFont);
+        accuracyLabel->setAlignment(Qt::AlignCenter);
+    }
 }
 
 /**
@@ -276,7 +232,7 @@ void LessonsWidget::updateGameUI(int playerScore, QString title, QString descrip
     descriptionLabel->setText(description);
 
     // Update scores with more prominent formatting
-    playerScoreLabel->setText(QString("PLAYER 1: %1 POINTS").arg(playerScore));
+    playerScoreLabel->setText(QString("%1 POINTS").arg(playerScore));
 
     // Update the score label colors based on current player
     playerScoreLabel->setStyleSheet(QString("QLabel { "
@@ -312,6 +268,12 @@ void LessonsWidget::handleGameOver(int playerScore, double accuracy)
         game->disconnect();
         game->deleteLater();
         game = nullptr;
+    }
+
+    // Disconnect piano signals from this widget
+    auto piano = PianoWidget::instance();
+    if (piano) {
+        disconnect(piano, &PianoWidget::keyPressed, this, &LessonsWidget::handleKeyPressed);
     }
 
     // Update UI elements one last time to show final state

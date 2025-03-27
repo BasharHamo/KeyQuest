@@ -45,6 +45,11 @@ public:
      */
     void detach();
 
+    /**
+     * @brief Resets the piano state, releasing all pressed keys
+     */
+    void reset();
+
 protected:
     /**
      * @brief Handles key press events

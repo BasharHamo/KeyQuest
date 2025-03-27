@@ -359,6 +359,47 @@ void PianoWidget::detach() {
 }
 
 /**
+ * @brief Resets the piano state
+ * @details Releases all pressed keys and resets the piano state to its initial condition
+ */
+void PianoWidget::reset() {
+    // Release all pressed white keys
+    for (auto key : m_whiteKeys) {
+        if (key->isDown()) {
+            key->setDown(false);
+            key->update();
+            int index = m_whiteKeys.indexOf(key);
+            if (index >= 0) {
+                const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
+                int noteNumber = whiteKeyNotes[index];
+                emit keyReleased(noteNumber);
+            }
+        }
+    }
+
+    // Release all pressed black keys
+    for (auto key : m_blackKeys) {
+        if (key->isDown()) {
+            key->setDown(false);
+            key->update();
+            int index = m_blackKeys.indexOf(key);
+            if (index >= 0) {
+                const int blackKeyNotes[] = {61, 63, 66, 68, 70};
+                int noteNumber = blackKeyNotes[index];
+                emit keyReleased(noteNumber);
+            }
+        }
+    }
+
+    // Reset label toggle state if needed
+    if (m_labelToggleButton && m_labelToggleButton->isChecked()) {
+        m_labelToggleButton->setChecked(false);
+        m_showLabels = false;
+        updateKeyLabelsVisibility();
+    }
+}
+
+/**
  * @brief Handles white key press events
  * @details Processes white key clicks and emits corresponding MIDI note events.
  */
