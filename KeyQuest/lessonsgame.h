@@ -95,6 +95,7 @@ public:
      */
     double getAccuracy() const;
 
+
 signals:
     /**
      * @brief Signal emitted when the UI needs to be updated
@@ -111,6 +112,12 @@ signals:
      * @param accuracy The final accuracy percentage
      */
     void gameOver(int playerScore, double accuracy);
+
+    /**
+     * @brief Signal emitted for key highlighting feedback
+     * @param isCorrect True if the answer was correct, false otherwise
+     */
+    void highlightKeys(bool isCorrect);
 
 private:
     /**

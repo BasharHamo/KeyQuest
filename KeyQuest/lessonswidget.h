@@ -74,6 +74,12 @@ public slots:
      */
     void handleGameOver(int playerScore, double accuracy);
 
+     /**
+     * @brief Handles the chord input timeout
+     * @details Submits the collected chord when no new keys are pressed for the timeout period
+     */
+    void handleChordTimeout();
+
 signals:
     /**
      * @brief Signal emitted when the game is finished
@@ -113,6 +119,7 @@ private:
 
     // For handling chords
     QStringList currentChordNotes;
+    static const int CHORD_TIMEOUT_MS = 1000;
     QTimer* chordTimer;
     QSet<int> currentlyPressedKeys;  // Track which keys are currently pressed
     bool isProcessingSubmission;     // Flag to prevent multiple rapid submissions

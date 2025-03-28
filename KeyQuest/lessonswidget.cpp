@@ -46,6 +46,13 @@ LessonsWidget::LessonsWidget(QWidget *parent, int topicId)
     game = new Lessonsgame(this, topicId);
     connect(game, &Lessonsgame::updateUI, this, &LessonsWidget::updateGameUI);
     connect(game, &Lessonsgame::gameOver, this, &LessonsWidget::handleGameOver);
+    
+     // Connect visual feedback signal
+    auto piano = PianoWidget::instance();
+    if (piano) {
+        connect(game, &Lessonsgame::highlightKeys, piano, &PianoWidget::highlightAttempt);
+    }
+    
     game->startNewRound();
 }
 
@@ -126,6 +133,11 @@ void LessonsWidget::setupUI()
             connect(piano, &PianoWidget::keyReleased, this, &LessonsWidget::handleKeyReleased);
         }
     }
+
+    // Setup chord timer
+    chordTimer = new QTimer(this);
+    chordTimer->setSingleShot(true);
+    connect(chordTimer, &QTimer::timeout, this, &LessonsWidget::handleChordTimeout);
 }
 
 /**
@@ -330,3 +342,12 @@ void LessonsWidget::submitChord()
     // Clear the chord buffer
     currentChordNotes.clear();
 }
+
+void LessonsWidget::handleChordTimeout()
+{
+    // If we have collected notes and we're not currently processing a submission,
+    // submit the chord
+    if (!currentChordNotes.isEmpty() && !isProcessingSubmission) {
+        submitChord();
+    }
+} 

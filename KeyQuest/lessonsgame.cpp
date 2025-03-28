@@ -222,6 +222,10 @@ void Lessonsgame::playerAttempt(const QString& attempt)
         isCorrect = (attempt == currentQuestion.expectedInput);
     }
 
+    // Emit visual feedback signal before any game state changes
+    emit highlightKeys(isCorrect);
+    // Emit visual feedback signal before any game state changes
+    
     if (isCorrect) {
         playerScore += 10;
         correctAnswers++;

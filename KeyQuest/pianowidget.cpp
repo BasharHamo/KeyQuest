@@ -560,10 +560,7 @@ void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
 
 void PianoWidget::highlightAttempt(bool isCorrect)
 {
-    qDebug() << "highlightAttempt called with isCorrect:" << isCorrect;
-    
     if (!m_currentPlaceholder) {
-        qDebug() << "No placeholder frame found to highlight";
         return;
     }
 
@@ -598,8 +595,6 @@ void PianoWidget::highlightAttempt(bool isCorrect)
     
     // Make sure the toggle button stays on top
     m_labelToggleButton->raise();
-    
-    qDebug() << "Applied highlight with color:" << highlightColor;
 
     // Delete the highlight label after 500ms
     QTimer::singleShot(500, highlightLabel, &QLabel::deleteLater);
