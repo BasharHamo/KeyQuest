@@ -100,12 +100,6 @@ private:
     QString noteIndexToName(int noteIndex);
 
     /**
-     * @brief Processes a single note input
-     * @param noteName The name of the input note
-     */
-    void processNoteInput(const QString& noteName);
-
-    /**
      * @brief Submits the current chord for evaluation
      */
     void submitChord();
@@ -119,10 +113,8 @@ private:
 
     // For handling chords
     QStringList currentChordNotes;
-    static const int CHORD_TIMEOUT_MS = 500;  // Time window for chord input
     QTimer* chordTimer;
     QSet<int> currentlyPressedKeys;  // Track which keys are currently pressed
     bool isProcessingSubmission;     // Flag to prevent multiple rapid submissions
-    QTimer* submissionResetTimer;    // Timer to reset submission state if stuck
 };
 #endif // LESSONSWIDGET_H

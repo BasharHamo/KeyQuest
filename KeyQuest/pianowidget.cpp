@@ -15,7 +15,6 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include <QtCore/QTimer>
-#include <QDebug>
 
 // Initialize static instance pointer
 PianoWidget* PianoWidget::s_instance = nullptr;
@@ -472,19 +471,16 @@ void PianoWidget::onKeyReleased() {
  *          corresponding MIDI note events.
  */
 void PianoWidget::keyPressEvent(QKeyEvent* event) {
-    if (event->isAutoRepeat()) return;  // Ignore key repeat events
+    if (event->isAutoRepeat()) {
+        return;
+    }
 
-    qDebug() << "Key pressed:" << event->key() << "Current pressed keys:" << currentlyPressedKeys.size();
+    // Add to currently pressed keys set
+    currentlyPressedKeys.insert(event->key());
 
-    m_isKeyboardInput = true;  // Set keyboard input flag
-    
-    // Get the key that was pressed
-    Qt::Key key = static_cast<Qt::Key>(event->key());
-    
-    // Check if this key is mapped to a piano key
-    auto it = m_keyToButton.find(key);
-    if (it != m_keyToButton.end()) {
-        QPushButton* button = it.value();
+    // Check if this key maps to a piano key
+    if (m_keyToButton.contains(event->key())) {
+        QPushButton* button = m_keyToButton[event->key()];
         if (button) {
             // Set the button's visual state
             button->setDown(true);
@@ -497,14 +493,12 @@ void PianoWidget::keyPressEvent(QKeyEvent* event) {
                 if (index >= 0) {
                     const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
                     noteNumber = whiteKeyNotes[index];
-                    qDebug() << "White key pressed:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
                 }
             } else {
                 int index = m_blackKeys.indexOf(button);
                 if (index >= 0) {
                     const int blackKeyNotes[] = {61, 63, 66, 68, 70};
                     noteNumber = blackKeyNotes[index];
-                    qDebug() << "Black key pressed:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
                 }
             }
             
@@ -516,9 +510,6 @@ void PianoWidget::keyPressEvent(QKeyEvent* event) {
             }
         }
     }
-    
-    // Always call the parent class's keyPressEvent
-    QWidget::keyPressEvent(event);
 }
 
 /**
@@ -528,13 +519,16 @@ void PianoWidget::keyPressEvent(QKeyEvent* event) {
  *          corresponding MIDI note-off events.
  */
 void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
-    if (event->isAutoRepeat()) return;  // Ignore key repeat events
+    if (event->isAutoRepeat()) {
+        return;
+    }
 
-    qDebug() << "Key released:" << event->key() << "Current pressed keys:" << currentlyPressedKeys.size();
+    // Remove from currently pressed keys set
+    currentlyPressedKeys.remove(event->key());
 
-    auto it = m_keyToButton.find(static_cast<Qt::Key>(event->key()));
-    if (it != m_keyToButton.end()) {
-        QPushButton* button = it.value();
+    // Check if this key maps to a piano key
+    if (m_keyToButton.contains(event->key())) {
+        QPushButton* button = m_keyToButton[event->key()];
         if (button) {
             button->setDown(false);
             button->update();
@@ -546,7 +540,6 @@ void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
                 currentlyPressedKeys.remove(noteNumber);
                 m_keyboard->stopNote(noteNumber);
                 emit keyReleased(noteNumber);
-                qDebug() << "White key released:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
             } else if (m_blackKeys.contains(button)) {
                 int index = m_blackKeys.indexOf(button);
                 const int blackKeyNotes[] = {61, 63, 66, 68, 70};
@@ -554,16 +547,12 @@ void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
                 currentlyPressedKeys.remove(noteNumber);
                 m_keyboard->stopNote(noteNumber);
                 emit keyReleased(noteNumber);
-                qDebug() << "Black key released:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
             }
         }
     }
 
-    // Only reset keyboard input flag if no keys are currently pressed
+    // If all keys are released, reset the keyboard input flag
     if (currentlyPressedKeys.isEmpty()) {
         m_isKeyboardInput = false;
-        qDebug() << "All keys released, resetting keyboard input flag";
     }
-
-    QWidget::keyReleaseEvent(event);
 } 

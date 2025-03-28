@@ -12,7 +12,7 @@
 #include <QFont>
 #include <QFontDatabase>
 #include <QMessageBox>
-#include <QTimer>
+#include <QtCore/QTimer>
 #include <QSizePolicy>
 #include <QScreen>
 #include <QApplication>
@@ -42,15 +42,6 @@ LessonsWidget::LessonsWidget(QWidget *parent, int topicId)
     // Set up chord timer
     chordTimer->setSingleShot(true);
     connect(chordTimer, &QTimer::timeout, this, &LessonsWidget::submitChord);
-
-    // Set up safety timer for submission state
-    submissionResetTimer = new QTimer(this);
-    submissionResetTimer->setSingleShot(true);
-    submissionResetTimer->setInterval(1000); // 1 second timeout
-    connect(submissionResetTimer, &QTimer::timeout, this, [this]() {
-        isProcessingSubmission = false;
-        currentlyPressedKeys.clear();
-    });
 
     game = new Lessonsgame(this, topicId);
     connect(game, &Lessonsgame::updateUI, this, &LessonsWidget::updateGameUI);
@@ -187,24 +178,21 @@ void LessonsWidget::handleKeyPressed(int noteIndex)
         return;
     }
 
-    // For single note mode, if we already have a key pressed, ignore new presses
-    if (currentTopicId != MAJOR_MINOR_CHORDS_TOPIC_ID && 
-        currentTopicId != TRIAD_TOPIC_ID && 
-        currentTopicId != MAJOR_SCALE_ID && 
-        currentTopicId != PERFECT_ID && 
-        currentTopicId != MELODY_ID) {
-        if (!currentlyPressedKeys.isEmpty()) {
-            return;
-        }
-    }
-
     // Add to currently pressed keys set
     currentlyPressedKeys.insert(noteIndex);
     
+    // Collect the new note
     QString noteName = noteIndexToName(noteIndex);
     if (!noteName.isEmpty()) {
-        processNoteInput(noteName);
+        QString baseNote = noteName;
+        baseNote.chop(1);  // Remove the octave number
+        if (!currentChordNotes.contains(baseNote + "4")) {
+            currentChordNotes.append(baseNote + "4");
+        }
     }
+    
+    // Restart the timer with a longer window (1 second)
+    chordTimer->start(1000);
 }
 
 void LessonsWidget::handleKeyReleased(int noteIndex)
@@ -212,69 +200,11 @@ void LessonsWidget::handleKeyReleased(int noteIndex)
     // Remove from currently pressed keys set
     currentlyPressedKeys.remove(noteIndex);
     
-    // If all keys are released, we can accept new submissions
+    // If all keys are released, submit the collected notes
     if (currentlyPressedKeys.isEmpty()) {
         isProcessingSubmission = false;
-        submissionResetTimer->stop(); // Stop safety timer as we've properly reset
+        submitChord();
     }
-}
-
-/**
- * @brief Processes note input from the keyboard
- * @param noteName The name of the note played
- * @details Handles both single note and chord inputs based on the current topic.
- *          For chords, collects notes until a complete chord is formed or timeout occurs.
- */
-void LessonsWidget::processNoteInput(const QString& noteName)
-{
-    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || 
-        currentTopicId == TRIAD_TOPIC_ID || 
-        currentTopicId == MAJOR_SCALE_ID || 
-        currentTopicId == PERFECT_ID || 
-        currentTopicId == MELODY_ID) {
-        
-        // For chords, collect notes and wait for more
-        QString baseNote = noteName;
-        baseNote.chop(1);  // Remove the octave number
-        
-        // Only add the note if it's not already in the chord
-        if (!currentChordNotes.contains(baseNote + "4")) {
-            currentChordNotes.append(baseNote + "4");  // Add back octave 4 consistently
-            
-            // Restart the timer with a longer window (1 second)
-            chordTimer->start(1000);
-            
-            // If we have 3 notes (a complete chord), submit immediately
-            if (currentChordNotes.size() == 3) {
-                isProcessingSubmission = true;  // Prevent new submissions until keys are released
-                submitChord();
-            }
-        }
-    } else {
-        // For single notes, we only get here if exactly one key is pressed
-        isProcessingSubmission = true;  // Prevent new submissions until key is released
-        game->playerAttempt(noteName);
-    }
-}
-
-/**
- * @brief Submits a collected chord to the game logic
- * @details Processes collected notes into a chord and submits it to the game.
- *          Clears the chord buffer after submission.
- */
-void LessonsWidget::submitChord()
-{
-    if (currentChordNotes.isEmpty()) {
-        return;
-    }
-
-    // Sort the notes (they all have octave 4 now)
-    currentChordNotes.sort();
-    QString attempt = currentChordNotes.join("-");
-
-    // Submit the attempt and clear the buffer
-    game->playerAttempt(attempt);
-    currentChordNotes.clear();
 }
 
 /**
@@ -377,4 +307,26 @@ void LessonsWidget::handleGameOver(int playerScore, double accuracy)
 
     // Emit signal with the current topic ID
     emit gameFinished(currentTopicId);
+}
+
+/**
+ * @brief Submits a collected chord to the game logic
+ * @details Processes collected notes into a chord and submits it to the game.
+ *          Clears the chord buffer after submission.
+ */
+void LessonsWidget::submitChord()
+{
+    if (currentChordNotes.isEmpty()) {
+        return;
+    }
+
+    // Sort the notes (they all have octave 4 now)
+    currentChordNotes.sort();
+    QString attempt = currentChordNotes.join("-");
+    
+    // Submit the attempt and let the game logic handle validation
+    game->playerAttempt(attempt);
+    
+    // Clear the chord buffer
+    currentChordNotes.clear();
 }

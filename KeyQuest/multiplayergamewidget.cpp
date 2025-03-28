@@ -13,7 +13,6 @@
 #include <QFontDatabase>
 #include <QMessageBox>
 #include <QTimer>
-#include <QDebug>
 #include <QSizePolicy>
 #include <QScreen>
 #include <QApplication>
@@ -41,14 +40,6 @@ MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     currentPlayerLabelLocal = parent->findChild<QLabel*>("currentPlayerLabelLocal");
     player1ScoreLabelLocal = parent->findChild<QLabel*>("player1ScoreLabelLocal");
     player2ScoreLabelLocal = parent->findChild<QLabel*>("player2ScoreLabelLocal");
-
-    // Debug output for piano initialization
-    auto piano = PianoWidget::instance();
-    if (!piano) {
-        qDebug() << "Warning: Piano instance is null during initialization!";
-    } else {
-        qDebug() << "Piano instance created successfully";
-    }
 
     setupUI();
     
@@ -138,18 +129,12 @@ void MultiplayerGameWidget::setupUI()
     // Ensure piano is properly attached
     auto piano = PianoWidget::instance();
     if (piano) {
-        // Find the piano placeholder in the parent widget
         QFrame* pianoPlaceholder = parentWidget()->findChild<QFrame*>("pianoLocalPlaceholder");
         if (pianoPlaceholder) {
-            qDebug() << "Found piano placeholder, attaching piano widget";
             piano->attachToPlaceholder(pianoPlaceholder);
             connect(piano, &PianoWidget::keyPressed, this, &MultiplayerGameWidget::handleKeyPressed);
             connect(piano, &PianoWidget::keyReleased, this, &MultiplayerGameWidget::handleKeyReleased);
-        } else {
-            qDebug() << "Error: Could not find piano placeholder!";
         }
-    } else {
-        qDebug() << "Error: Piano instance is null in setupUI!";
     }
 
     // Setup chord timer
