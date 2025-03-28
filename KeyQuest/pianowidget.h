@@ -17,6 +17,7 @@
 #include <QFrame>
 #include <QLabel>
 #include <QSet>
+#include <QMap>
 #include "keyboard.h"
 
 /**
@@ -27,6 +28,7 @@
  */
 class PianoWidget : public QWidget {
     Q_OBJECT
+    Q_PROPERTY(int currentNote READ getCurrentNote WRITE setCurrentNote)
 
 public:
     /**
@@ -56,6 +58,10 @@ public:
      * @param isCorrect Whether the attempt was correct
      */
     void highlightAttempt(bool isCorrect);
+
+    // Property accessors
+    int getCurrentNote() const { return m_currentNote; }
+    void setCurrentNote(int note) { m_currentNote = note; }
 
 protected:
     /**
@@ -91,7 +97,8 @@ private:
     QMap<int, QPushButton*> m_keyToButton;
     QSet<int> currentlyPressedKeys;         // Track currently pressed keys
     bool m_showLabels;                      // Whether labels are currently shown
-    bool m_isKeyboardInput = false;         // Flag to track if current input is from keyboard
+    bool m_isKeyboardInput;                 // Flag to track if current input is from keyboard
+    int m_currentNote;                      // Current note being played
 
     // Setup methods
     /**
