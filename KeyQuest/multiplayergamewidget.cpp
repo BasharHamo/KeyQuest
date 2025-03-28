@@ -95,6 +95,7 @@ void MultiplayerGameWidget::setupUI()
     
     QFont descriptionFont = systemFont;
     descriptionFont.setPointSize(40);
+    descriptionFont.setBold(true);
     
     QFont currentPlayerFont = systemFont;
     currentPlayerFont.setPointSize(40);
@@ -102,6 +103,7 @@ void MultiplayerGameWidget::setupUI()
 
     QFont scoreFont = systemFont;
     scoreFont.setPointSize(30);
+    scoreFont.setBold(true);
     
     QFont winnerFont = systemFont;
     winnerFont.setPointSize(12);
@@ -109,10 +111,12 @@ void MultiplayerGameWidget::setupUI()
 
     if (titleLabelLocal) {
         titleLabelLocal->setFont(titleFont);
+        titleLabelLocal->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
     }
 
     if (descriptionLabelLocal) {
         descriptionLabelLocal->setFont(descriptionFont);
+        descriptionLabelLocal->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
     }
 
     if (currentPlayerLabelLocal) {

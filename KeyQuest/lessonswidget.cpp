@@ -91,6 +91,7 @@ void LessonsWidget::setupUI()
 
     QFont descriptionFont = systemFont;
     descriptionFont.setPointSize(40);  // Direct size for description
+    descriptionFont.setBold(true);
 
     QFont playerFont = systemFont;
     playerFont.setPointSize(30);  // Direct size for score
@@ -103,11 +104,13 @@ void LessonsWidget::setupUI()
     // Apply fonts to labels if they exist
     if (titleLabel) {
         titleLabel->setFont(titleFont);
+        titleLabel->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
         titleLabel->setWordWrap(true);
     }
 
     if (descriptionLabel) {
         descriptionLabel->setFont(descriptionFont);
+        descriptionLabel->setStyleSheet("QLabel { color: rgb(103, 49, 0); }");
         descriptionLabel->setWordWrap(true);
     }
 
