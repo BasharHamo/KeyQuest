@@ -7,7 +7,6 @@
  */
 
 #include "keyboard.h"
-#include <thread>
 #include <unistd.h>
 #include <QCoreApplication>
 #include <QtCore/QFile>

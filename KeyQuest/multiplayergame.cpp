@@ -13,7 +13,6 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QJsonValue>
-#include <algorithm>
 
 /**
  * @brief Constructor for MultiplayerGame

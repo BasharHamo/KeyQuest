@@ -8,7 +8,6 @@
 
 #include "multiplayergamewidget.h"
 #include "pianowidget.h"
-#include "mathutils.h"
 #include <QFont>
 #include <QFontDatabase>
 #include <QMessageBox>
@@ -74,14 +73,6 @@ MultiplayerGameWidget::~MultiplayerGameWidget()
  */
 void MultiplayerGameWidget::setupUI()
 {
-    // Get screen dimensions
-    QScreen *screen = QApplication::primaryScreen();
-    int screenWidth = screen->geometry().width();
-    int screenHeight = screen->geometry().height();
-    
-    // Design resolution (assuming 1920x1080 as base)
-    const int DESIGN_WIDTH = 1920;
-    const int DESIGN_HEIGHT = 1080;
 
     // Use system font instead of hardcoded Arial
     QFont systemFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
@@ -280,26 +271,21 @@ void MultiplayerGameWidget::updateGameUI(int currentPlayer, int player1Score, in
  */
 void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
 {
-    // Clean up the game object and disconnect signals
-    if (game) {
-        game->disconnect();
-        delete game;
-        game = nullptr;
+    // Stop and disconnect the chord timer first
+    if (chordTimer) {
+        chordTimer->stop();
+        disconnect(chordTimer, nullptr, this, nullptr);
     }
 
-    // Disconnect piano signals from this widget
+    // Clear any pending chord notes
+    currentChordNotes.clear();
+
+    // Disconnect piano signals first
     auto piano = PianoWidget::instance();
     if (piano) {
         disconnect(piano, &PianoWidget::keyPressed, this, &MultiplayerGameWidget::handleKeyPressed);
+        disconnect(piano, &PianoWidget::keyReleased, this, &MultiplayerGameWidget::handleKeyReleased);
     }
-
-    // Update UI elements one last time to show final state
-    titleLabelLocal->setText("GAME OVER");
-    descriptionLabelLocal->setText("Final Results");
-    currentPlayerLabelLocal->setText("");
-    player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
-    player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
-    
 
     // Prepare the winner text
     QString winnerText;
@@ -311,35 +297,23 @@ void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
         winnerText = QString("It's a Tie!\nFinal Score: %1 - %1").arg(player1Score);
     }
 
-    // Create and show a simple message box
-    QMessageBox gameOverBox;
-    gameOverBox.setWindowTitle("Game Over");
-    gameOverBox.setText(winnerText);
-    gameOverBox.setStandardButtons(QMessageBox::Ok);
-    gameOverBox.setDefaultButton(QMessageBox::Ok);
-    
-    // Use a simpler style
-    gameOverBox.setStyleSheet(
-        "QMessageBox {"
-        "    background-color: #2D2D2D;"
-        "}"
-        "QMessageBox QLabel {"
-        "    color: white;"
-        "    font-size: 14pt;"
-        "    min-width: 200px;"
-        "    padding: 10px;"
-        "}"
-        "QPushButton {"
-        "    background-color: #4a4a4a;"
-        "    color: white;"
-        "    border: none;"
-        "    padding: 8px 16px;"
-        "    border-radius: 4px;"
-        "}"
-    );
+    // Update UI elements one last time to show final state
+    titleLabelLocal->setText("GAME OVER");
+    descriptionLabelLocal->setText(winnerText);
+    currentPlayerLabelLocal->setText("");
+    player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
+    player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
 
-    gameOverBox.exec();
     
+
+
+    // Clean up the game object last, after all UI updates and message box
+    if (game) {
+        disconnect(game, nullptr, this, nullptr);
+        game->deleteLater();
+        game = nullptr;
+    }
+
     // Emit signal with the current topic ID
     emit gameFinished(currentTopicId);
 }

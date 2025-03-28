@@ -7,7 +7,6 @@
  */
 
 #include "lessonswidget.h"
-#include "mathutils.h"
 #include "pianowidget.h"
 #include <QFont>
 #include <QFontDatabase>
@@ -70,14 +69,6 @@ LessonsWidget::~LessonsWidget()
  */
 void LessonsWidget::setupUI()
 {
-    // Get screen dimensions
-    QScreen *screen = QApplication::primaryScreen();
-    int screenWidth = screen->geometry().width();
-    int screenHeight = screen->geometry().height();
-
-    // Design resolution (assuming 1920x1080 as base)
-    const int DESIGN_WIDTH = 1920;
-    const int DESIGN_HEIGHT = 1080;
 
     // Use system font instead of hardcoded Arial
     QFont systemFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
@@ -88,7 +79,7 @@ void LessonsWidget::setupUI()
     titleFont.setBold(true);
 
     QFont descriptionFont = systemFont;
-    descriptionFont.setPointSize(40);  // Direct size for description
+    descriptionFont.setPointSize(35);  // Direct size for description
     descriptionFont.setBold(true);
 
     QFont playerFont = systemFont;
@@ -257,7 +248,7 @@ void LessonsWidget::updateGameUI(int playerScore, QString title, QString descrip
  */
 void LessonsWidget::handleGameOver(int playerScore, double accuracy)
 {
-    // Stop and disconnect the chord timer
+    // Stop and disconnect the chord timer first
     if (chordTimer) {
         chordTimer->stop();
         disconnect(chordTimer, nullptr, this, nullptr);
@@ -266,56 +257,32 @@ void LessonsWidget::handleGameOver(int playerScore, double accuracy)
     // Clear any pending chord notes
     currentChordNotes.clear();
 
-    // Clean up the game object and disconnect signals
-    if (game) {
-        game->disconnect();
-        game->deleteLater();
-        game = nullptr;
-    }
-
-    // Disconnect piano signals from this widget
+    // Disconnect piano signals first
     auto piano = PianoWidget::instance();
     if (piano) {
         disconnect(piano, &PianoWidget::keyPressed, this, &LessonsWidget::handleKeyPressed);
+        disconnect(piano, &PianoWidget::keyReleased, this, &LessonsWidget::handleKeyReleased);
     }
 
     // Update UI elements one last time to show final state
-    titleLabel->setText("LESSON COMPLETE");
-    descriptionLabel->setText("Final Results");
+    titleLabel->setText("Lesson Complete!");
+    if (accuracy >= 90) {
+        descriptionLabel->setText("Congratulations! You've mastered this lesson.");
+    } else if (accuracy >= 70) {
+        descriptionLabel->setText("Good job! You've learned a lot. Keep practicing!");
+    } else {
+        descriptionLabel->setText("Practice leads to mastery! Keep going!");
+    }
+
     playerScoreLabel->setText(QString("%1").arg(playerScore));
     accuracyLabel->setText(QString("%1%").arg(QString::number(accuracy, 'f', 1)));
 
-    // Create and show a simple message box
-    QMessageBox gameOverBox;
-    gameOverBox.setWindowTitle("Lesson Complete");
-    gameOverBox.setText(QString("Lesson Complete!\nFinal Score: %1\nAccuracy: %2%")
-                       .arg(playerScore)
-                       .arg(QString::number(accuracy, 'f', 1)));
-    gameOverBox.setStandardButtons(QMessageBox::Ok);
-    gameOverBox.setDefaultButton(QMessageBox::Ok);
-    
-    // Use a simpler style
-    gameOverBox.setStyleSheet(
-        "QMessageBox {"
-        "    background-color: #2D2D2D;"
-        "}"
-        "QMessageBox QLabel {"
-        "    color: white;"
-        "    font-size: 14pt;"
-        "    min-width: 200px;"
-        "    padding: 10px;"
-        "}"
-        "QPushButton {"
-        "    background-color: #4a4a4a;"
-        "    color: white;"
-        "    border: none;"
-        "    padding: 8px 16px;"
-        "    border-radius: 4px;"
-        "}"
-    );
-
-    // Show the message box
-    gameOverBox.exec();
+    // Clean up the game object last, after all UI updates and message box
+    if (game) {
+        disconnect(game, nullptr, this, nullptr);
+        game->deleteLater();
+        game = nullptr;
+    }
 
     // Emit signal with the current topic ID
     emit gameFinished(currentTopicId);

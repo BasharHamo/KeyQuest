@@ -8,7 +8,6 @@
  */
 
 #include "pianowidget.h"
-#include "mathutils.h"
 #include <QVBoxLayout>
 #include <QGridLayout>
 #include <QKeyEvent>
