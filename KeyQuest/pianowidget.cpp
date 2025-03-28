@@ -45,6 +45,7 @@ PianoWidget::PianoWidget(QWidget* parent)
     , m_keyboard(new Keyboard())
     , m_labelToggleButton(new QPushButton(this))
     , m_showLabels(false)
+    , m_isKeyboardInput(false)
 {
     // Set focus policy to receive keyboard events
     setFocusPolicy(Qt::StrongFocus);
@@ -365,6 +366,9 @@ void PianoWidget::detach() {
  * @details Releases all pressed keys and resets the piano state to its initial condition
  */
 void PianoWidget::reset() {
+    // Reset keyboard input flag
+    m_isKeyboardInput = false;
+
     // Release all pressed white keys
     for (auto key : m_whiteKeys) {
         if (key->isDown()) {
@@ -406,11 +410,11 @@ void PianoWidget::reset() {
  * @details Processes white key clicks and emits corresponding MIDI note events.
  */
 void PianoWidget::onWhiteKeyPressed() {
+    if (m_isKeyboardInput) return;  // Ignore mouse input if keyboard is active
     QPushButton* key = qobject_cast<QPushButton*>(sender());
     if (key && m_keyboard) {
         int index = m_whiteKeys.indexOf(key);
         if (index >= 0) {
-            // White key note numbers: 60, 62, 64, 65, 67, 69, 71, 72 (C4 to C5)
             const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
             int noteNumber = whiteKeyNotes[index];
             m_keyboard->playNote(noteNumber);
@@ -424,11 +428,11 @@ void PianoWidget::onWhiteKeyPressed() {
  * @details Processes black key clicks and emits corresponding MIDI note events.
  */
 void PianoWidget::onBlackKeyPressed() {
+    if (m_isKeyboardInput) return;  // Ignore mouse input if keyboard is active
     QPushButton* key = qobject_cast<QPushButton*>(sender());
     if (key && m_keyboard) {
         int index = m_blackKeys.indexOf(key);
         if (index >= 0) {
-            // Black key note numbers: 61, 63, 66, 68, 70
             const int blackKeyNotes[] = {61, 63, 66, 68, 70};
             int noteNumber = blackKeyNotes[index];
             m_keyboard->playNote(noteNumber);
@@ -442,20 +446,20 @@ void PianoWidget::onBlackKeyPressed() {
  * @details Processes key releases and emits corresponding MIDI note-off events.
  */
 void PianoWidget::onKeyReleased() {
-    // Note: The Keyboard class handles note duration internally
-    // We just emit the keyReleased signal for any other listeners
+    if (m_isKeyboardInput) return;  // Ignore mouse input if keyboard is active
     QPushButton* key = qobject_cast<QPushButton*>(sender());
-    if (key) {
+    if (key && m_keyboard) {
         if (m_whiteKeys.contains(key)) {
             int index = m_whiteKeys.indexOf(key);
-            // White key note numbers: 60, 62, 64, 65, 67, 69, 71, 72 (C4 to C5)
             const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
             int noteNumber = whiteKeyNotes[index];
+            m_keyboard->stopNote(noteNumber);
             emit keyReleased(noteNumber);
         } else if (m_blackKeys.contains(key)) {
             int index = m_blackKeys.indexOf(key);
             const int blackKeyNotes[] = {61, 63, 66, 68, 70};
             int noteNumber = blackKeyNotes[index];
+            m_keyboard->stopNote(noteNumber);
             emit keyReleased(noteNumber);
         }
     }
@@ -470,36 +474,50 @@ void PianoWidget::onKeyReleased() {
 void PianoWidget::keyPressEvent(QKeyEvent* event) {
     if (event->isAutoRepeat()) return;  // Ignore key repeat events
 
-    auto it = m_keyToButton.find(static_cast<Qt::Key>(event->key()));
+    qDebug() << "Key pressed:" << event->key() << "Current pressed keys:" << currentlyPressedKeys.size();
+
+    m_isKeyboardInput = true;  // Set keyboard input flag
+    
+    // Get the key that was pressed
+    Qt::Key key = static_cast<Qt::Key>(event->key());
+    
+    // Check if this key is mapped to a piano key
+    auto it = m_keyToButton.find(key);
     if (it != m_keyToButton.end()) {
         QPushButton* button = it.value();
         if (button) {
-            // Simulate button press with visual feedback
+            // Set the button's visual state
             button->setDown(true);
-            button->update(); // Force visual update
+            button->update();
             
-            // Play the note directly based on the button
+            // Determine which note to play
+            int noteNumber = -1;
             if (m_whiteKeys.contains(button)) {
                 int index = m_whiteKeys.indexOf(button);
                 if (index >= 0) {
-                    // White key note numbers: 60, 62, 64, 65, 67, 69, 71, 72 (C4 to C5)
                     const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
-                    int noteNumber = whiteKeyNotes[index];
-                    m_keyboard->playNote(noteNumber);
-                    emit keyPressed(noteNumber);
+                    noteNumber = whiteKeyNotes[index];
+                    qDebug() << "White key pressed:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
                 }
             } else {
                 int index = m_blackKeys.indexOf(button);
                 if (index >= 0) {
-                    // Black key note numbers: 61, 63, 66, 68, 70 (C#4 to A#4)
                     const int blackKeyNotes[] = {61, 63, 66, 68, 70};
-                    int noteNumber = blackKeyNotes[index];
-                    m_keyboard->playNote(noteNumber);
-                    emit keyPressed(noteNumber);
+                    noteNumber = blackKeyNotes[index];
+                    qDebug() << "Black key pressed:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
                 }
+            }
+            
+            // If we found a valid note, play it and track it
+            if (noteNumber != -1) {
+                currentlyPressedKeys.insert(noteNumber);
+                m_keyboard->playNote(noteNumber);
+                emit keyPressed(noteNumber);
             }
         }
     }
+    
+    // Always call the parent class's keyPressEvent
     QWidget::keyPressEvent(event);
 }
 
@@ -512,28 +530,40 @@ void PianoWidget::keyPressEvent(QKeyEvent* event) {
 void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
     if (event->isAutoRepeat()) return;  // Ignore key repeat events
 
+    qDebug() << "Key released:" << event->key() << "Current pressed keys:" << currentlyPressedKeys.size();
+
     auto it = m_keyToButton.find(static_cast<Qt::Key>(event->key()));
     if (it != m_keyToButton.end()) {
         QPushButton* button = it.value();
         if (button) {
-            // Simulate button release with visual feedback
             button->setDown(false);
-            button->update(); // Force visual update
+            button->update();
             
-            // Handle note release
             if (m_whiteKeys.contains(button)) {
                 int index = m_whiteKeys.indexOf(button);
-                // White key note numbers: 60, 62, 64, 65, 67, 69, 71, 72 (C4 to C5)
                 const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
                 int noteNumber = whiteKeyNotes[index];
+                currentlyPressedKeys.remove(noteNumber);
+                m_keyboard->stopNote(noteNumber);
                 emit keyReleased(noteNumber);
+                qDebug() << "White key released:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
             } else if (m_blackKeys.contains(button)) {
                 int index = m_blackKeys.indexOf(button);
                 const int blackKeyNotes[] = {61, 63, 66, 68, 70};
                 int noteNumber = blackKeyNotes[index];
+                currentlyPressedKeys.remove(noteNumber);
+                m_keyboard->stopNote(noteNumber);
                 emit keyReleased(noteNumber);
+                qDebug() << "Black key released:" << noteNumber << "Total pressed:" << currentlyPressedKeys.size();
             }
         }
     }
+
+    // Only reset keyboard input flag if no keys are currently pressed
+    if (currentlyPressedKeys.isEmpty()) {
+        m_isKeyboardInput = false;
+        qDebug() << "All keys released, resetting keyboard input flag";
+    }
+
     QWidget::keyReleaseEvent(event);
 } 

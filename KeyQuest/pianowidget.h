@@ -16,6 +16,7 @@
 #include <QVector>
 #include <QFrame>
 #include <QLabel>
+#include <QSet>
 #include "keyboard.h"
 
 /**
@@ -81,7 +82,9 @@ private:
     QFrame* m_currentPlaceholder;
     Keyboard* m_keyboard;
     QMap<int, QPushButton*> m_keyToButton;
+    QSet<int> currentlyPressedKeys;         // Track currently pressed keys
     bool m_showLabels;                      // Whether labels are currently shown
+    bool m_isKeyboardInput = false;         // Flag to track if current input is from keyboard
 
     // Setup methods
     /**

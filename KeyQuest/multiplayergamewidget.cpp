@@ -151,6 +151,11 @@ void MultiplayerGameWidget::setupUI()
     } else {
         qDebug() << "Error: Piano instance is null in setupUI!";
     }
+
+    // Setup chord timer
+    chordTimer = new QTimer(this);
+    chordTimer->setSingleShot(true);
+    connect(chordTimer, &QTimer::timeout, this, &MultiplayerGameWidget::handleChordTimeout);
 }
 
 /**
@@ -203,24 +208,21 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
         return;
     }
 
-    // For single note mode, if we already have a key pressed, ignore new presses
-    if (currentTopicId != MAJOR_MINOR_CHORDS_TOPIC_ID && 
-        currentTopicId != TRIAD_TOPIC_ID && 
-        currentTopicId != MAJOR_SCALE_ID && 
-        currentTopicId != PERFECT_ID && 
-        currentTopicId != MELODY_ID) {
-        if (!currentlyPressedKeys.isEmpty()) {
-            return;
-        }
-    }
-
     // Add to currently pressed keys set
     currentlyPressedKeys.insert(noteIndex);
     
+    // Collect the new note
     QString noteName = noteIndexToName(noteIndex);
     if (!noteName.isEmpty()) {
-        processNoteInput(noteName);
+        QString baseNote = noteName;
+        baseNote.chop(1);  // Remove the octave number
+        if (!currentChordNotes.contains(baseNote + "4")) {
+            currentChordNotes.append(baseNote + "4");
+        }
     }
+    
+    // Restart the timer with a longer window (1 second)
+    chordTimer->start(1000);
 }
 
 void MultiplayerGameWidget::handleKeyReleased(int noteIndex)
@@ -228,55 +230,13 @@ void MultiplayerGameWidget::handleKeyReleased(int noteIndex)
     // Remove from currently pressed keys set
     currentlyPressedKeys.remove(noteIndex);
     
-    // If all keys are released, we can accept new submissions
+    // If all keys are released, submit the collected notes
     if (currentlyPressedKeys.isEmpty()) {
         isProcessingSubmission = false;
+        submitChord();
     }
 }
 
-/**
- * @brief Processes note input from the keyboard
- * @param noteName The name of the note played
- * @details Handles both single note and chord inputs based on the current topic.
- *          For chords, collects notes until a complete chord is formed or timeout occurs.
- */
-void MultiplayerGameWidget::processNoteInput(const QString& noteName)
-{
-    if (currentTopicId == MAJOR_MINOR_CHORDS_TOPIC_ID || 
-        currentTopicId == TRIAD_TOPIC_ID || 
-        currentTopicId == MAJOR_SCALE_ID || 
-        currentTopicId == PERFECT_ID || 
-        currentTopicId == MELODY_ID) {
-        
-        // For chords, collect notes and wait for more
-        QString baseNote = noteName;
-        baseNote.chop(1);  // Remove the octave number
-        
-        // Only add the note if it's not already in the chord
-        if (!currentChordNotes.contains(baseNote + "4")) {
-            currentChordNotes.append(baseNote + "4");  // Add back octave 4 consistently
-            
-            // Restart the timer with a longer window (1 second)
-            chordTimer->start(1000);
-            
-            // If we have 3 notes (a complete chord), submit after a short delay
-            if (currentChordNotes.size() == 3) {
-                isProcessingSubmission = true;  // Prevent new submissions until keys are released
-                submitChord();
-            }
-        }
-    } else {
-        // For single notes, we only get here if exactly one key is pressed
-        isProcessingSubmission = true;  // Prevent new submissions until key is released
-        game->playerAttempt(noteName);
-    }
-}
-
-/**
- * @brief Submits a collected chord to the game logic
- * @details Processes collected notes into a chord and submits it to the game.
- *          Clears the chord buffer after submission.
- */
 void MultiplayerGameWidget::submitChord()
 {
     if (currentChordNotes.isEmpty()) {
@@ -287,11 +247,8 @@ void MultiplayerGameWidget::submitChord()
     currentChordNotes.sort();
     QString attempt = currentChordNotes.join("-");
     
-    // Submit the attempt and get the result
-    bool isCorrect = game->playerAttempt(attempt);
-    
-    // Store the played notes for the timer callback
-    QStringList playedNotes = currentChordNotes;
+    // Submit the attempt and let the game logic handle validation
+    game->playerAttempt(attempt);
     
     // Clear the chord buffer
     currentChordNotes.clear();
@@ -393,4 +350,13 @@ void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
     
     // Emit signal with the current topic ID
     emit gameFinished(currentTopicId);
+}
+
+void MultiplayerGameWidget::handleChordTimeout()
+{
+    // If we have collected notes and we're not currently processing a submission,
+    // submit the chord
+    if (!currentChordNotes.isEmpty() && !isProcessingSubmission) {
+        submitChord();
+    }
 } 

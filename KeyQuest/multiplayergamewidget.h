@@ -23,8 +23,9 @@
  * @brief Widget class for the multiplayer game interface
  * 
  * Provides the user interface for the multiplayer game mode, including
- * display of game information, handling of user input, and chord processing
- * for two players competing in the game
+ * display of game information and handling of user input for two players
+ * competing in the game. Collects notes played simultaneously and submits
+ * them as a chord when all keys are released or after a timeout period.
  */
 class MultiplayerGameWidget : public QWidget
 {
@@ -50,12 +51,14 @@ public slots:
     /**
      * @brief Handles key press events from the piano
      * @param noteIndex The index of the pressed note
+     * @details Collects the pressed note and starts a timer for chord submission
      */
     void handleKeyPressed(int noteIndex);
 
     /**
      * @brief Handles key release events from the piano
      * @param noteIndex The index of the released note
+     * @details Submits the collected chord when all keys are released
      */
     void handleKeyReleased(int noteIndex);
 
@@ -75,6 +78,12 @@ public slots:
      * @param player2Score Player 2's final score
      */
     void handleGameOver(int player1Score, int player2Score);
+
+    /**
+     * @brief Handles the chord input timeout
+     * @details Submits the collected chord when no new keys are pressed for the timeout period
+     */
+    void handleChordTimeout();
 
 signals:
     /**
@@ -102,13 +111,8 @@ private:
     QString noteIndexToName(int noteIndex);
 
     /**
-     * @brief Processes a single note input
-     * @param noteName The name of the input note
-     */
-    void processNoteInput(const QString& noteName);
-
-    /**
      * @brief Submits the current chord for evaluation
+     * @details Formats the collected notes into a chord and submits it to the game logic
      */
     void submitChord();
 
@@ -124,7 +128,7 @@ private:
     
     // For handling chords
     QStringList currentChordNotes;
-    static const int CHORD_TIMEOUT_MS = 500;  // Time window for chord input
+    static const int CHORD_TIMEOUT_MS = 1000;  // Time window for chord input (1 second)
     QTimer* chordTimer;
     QSet<int> currentlyPressedKeys;  // Track which keys are currently pressed
     bool isProcessingSubmission;     // Flag to prevent multiple rapid submissions
