@@ -418,9 +418,11 @@ void PianoWidget::onWhiteKeyPressed() {
         if (index >= 0) {
             const int whiteKeyNotes[] = {60, 62, 64, 65, 67, 69, 71, 72};
             int noteNumber = whiteKeyNotes[index];
-            m_keyboard->playNote(noteNumber);
-            emit keyPressed(noteNumber);
-            currentlyPressedKeys.insert(noteNumber);
+            if (!currentlyPressedKeys.contains(noteNumber)) {
+                m_keyboard->playNote(noteNumber);
+                emit keyPressed(noteNumber);
+                currentlyPressedKeys.insert(noteNumber);
+            }
         }
     }
 }
@@ -438,9 +440,11 @@ void PianoWidget::onBlackKeyPressed() {
         if (index >= 0) {
             const int blackKeyNotes[] = {61, 63, 66, 68, 70};
             int noteNumber = blackKeyNotes[index];
-            m_keyboard->playNote(noteNumber);
-            emit keyPressed(noteNumber);
-            currentlyPressedKeys.insert(noteNumber);
+            if (!currentlyPressedKeys.contains(noteNumber)) {
+                m_keyboard->playNote(noteNumber);
+                emit keyPressed(noteNumber);
+                currentlyPressedKeys.insert(noteNumber);
+            }
         }
     }
 }
@@ -450,9 +454,6 @@ void PianoWidget::onBlackKeyPressed() {
  * @details Processes key releases and emits corresponding MIDI note-off events.
  */
 void PianoWidget::onKeyReleased() {
-    // This is a mouse release event
-    if (m_isKeyboardInput) return;  // Don't handle mouse releases during keyboard input
-    
     QPushButton* key = qobject_cast<QPushButton*>(sender());
     if (key && m_keyboard) {
         int noteNumber = -1;
@@ -512,7 +513,7 @@ void PianoWidget::keyPressEvent(QKeyEvent* event) {
                 }
             }
             
-            // If we found a valid note, play it and track it
+            // If we found a valid note and it's not already playing, play it
             if (noteNumber != -1 && !currentlyPressedKeys.contains(noteNumber)) {
                 currentlyPressedKeys.insert(noteNumber);
                 m_keyboard->playNote(noteNumber);
@@ -552,9 +553,9 @@ void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
             }
             
             if (noteNumber != -1 && currentlyPressedKeys.contains(noteNumber)) {
-                currentlyPressedKeys.remove(noteNumber);
                 m_keyboard->stopNote(noteNumber);
                 emit keyReleased(noteNumber);
+                currentlyPressedKeys.remove(noteNumber);
             }
         }
     }
