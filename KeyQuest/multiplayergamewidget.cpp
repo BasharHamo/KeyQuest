@@ -50,6 +50,13 @@ MultiplayerGameWidget::MultiplayerGameWidget(QWidget *parent, int topicId)
     game = new MultiplayerGame(this, topicId);
     connect(game, &MultiplayerGame::updateUI, this, &MultiplayerGameWidget::updateGameUI);
     connect(game, &MultiplayerGame::gameOver, this, &MultiplayerGameWidget::handleGameOver);
+    
+    // Connect visual feedback signal
+    auto piano = PianoWidget::instance();
+    if (piano) {
+        connect(game, &MultiplayerGame::highlightKeys, piano, &PianoWidget::highlightAttempt);
+    }
+    
     game->startNewRound();
 }
 
