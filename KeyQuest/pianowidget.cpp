@@ -15,6 +15,7 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include <QtCore/QTimer>
+#include <QDebug>
 
 // Initialize static instance pointer
 PianoWidget* PianoWidget::s_instance = nullptr;
@@ -555,4 +556,51 @@ void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
     if (currentlyPressedKeys.isEmpty()) {
         m_isKeyboardInput = false;
     }
+}
+
+void PianoWidget::highlightAttempt(bool isCorrect)
+{
+    qDebug() << "highlightAttempt called with isCorrect:" << isCorrect;
+    
+    if (!m_currentPlaceholder) {
+        qDebug() << "No placeholder frame found to highlight";
+        return;
+    }
+
+    // Create a new label for the highlight as a child of the piano widget
+    QLabel* highlightLabel = new QLabel(this);
+    highlightLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+    highlightLabel->setGeometry(0, 0, width(), height());
+    
+    // Set the highlight color using a solid background with alpha
+    QString highlightColor = isCorrect ? 
+        "background-color: rgba(144, 238, 144, 0.5);" :  // Light green overlay (50% opacity)
+        "background-color: rgba(255, 182, 193, 0.5);";   // Light red overlay (50% opacity)
+    highlightLabel->setStyleSheet(highlightColor);
+    
+    // Show and raise the highlight label to the very top
+    highlightLabel->show();
+    highlightLabel->raise();
+    
+    // Ensure all piano keys are below the highlight
+    for (auto key : m_whiteKeys) {
+        key->stackUnder(highlightLabel);
+    }
+    for (auto key : m_blackKeys) {
+        key->stackUnder(highlightLabel);
+    }
+    for (auto label : m_whiteKeyLabels) {
+        label->stackUnder(highlightLabel);
+    }
+    for (auto label : m_blackKeyLabels) {
+        label->stackUnder(highlightLabel);
+    }
+    
+    // Make sure the toggle button stays on top
+    m_labelToggleButton->raise();
+    
+    qDebug() << "Applied highlight with color:" << highlightColor;
+
+    // Delete the highlight label after 500ms
+    QTimer::singleShot(500, highlightLabel, &QLabel::deleteLater);
 } 

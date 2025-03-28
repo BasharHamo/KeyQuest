@@ -51,6 +51,12 @@ public:
      */
     void reset();
 
+    /**
+     * @brief Highlights keys to indicate correct/incorrect attempt
+     * @param isCorrect Whether the attempt was correct
+     */
+    void highlightAttempt(bool isCorrect);
+
 protected:
     /**
      * @brief Handles key press events
@@ -72,6 +78,7 @@ private:
     explicit PianoWidget(QWidget* parent = nullptr);
 
     static PianoWidget* s_instance;
+    QWidget* m_overlayWidget;  // Temporary overlay for highlighting
 
     // UI Elements
     QVector<QPushButton*> m_whiteKeys;

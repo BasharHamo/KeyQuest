@@ -120,6 +120,12 @@ signals:
      */
     void gameOver(int player1Score, int player2Score);
 
+    /**
+     * @brief Signal emitted for key highlighting feedback
+     * @param isCorrect True if the answer was correct, false otherwise
+     */
+    void highlightKeys(bool isCorrect);
+
 private:
     /**
      * @brief Switches turn to the next player

@@ -204,6 +204,9 @@ bool MultiplayerGame::playerAttempt(const QString& attempt)
         isCorrect = (attempt == currentQuestion.expectedInput);
     }
 
+    // Emit visual feedback signal before any game state changes
+    emit highlightKeys(isCorrect);
+
     if (isCorrect) {
         // Update score for current player
         if (currentPlayer == 1) {
