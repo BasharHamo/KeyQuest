@@ -14,9 +14,7 @@ QMAKE_LFLAGS += -Wl,--gc-sections
 
 # Increase make timeout and set memory-aware parallel jobs
 unix:!macx {
-    MEMORY_GB = $$system(free -g | grep Mem | awk '{print $2}')
-    JOBS = $$system(expr $($$MEMORY_GB / 2 + 1))
-    QMAKE_MAKEFLAGS += -j$$JOBS
+    QMAKE_MAKEFLAGS += -j4
     # Enable ccache if available
     CCACHE = $$system(which ccache)
     !isEmpty(CCACHE) {
@@ -28,9 +26,7 @@ unix:!macx {
 }
 
 macx {
-    MEMORY_GB = $$system(sysctl -n hw.memsize | awk '{printf "%d", $1/1024/1024/1024}')
-    JOBS = $$system(expr $($$MEMORY_GB / 2 + 1))
-    QMAKE_MAKEFLAGS += -j$$JOBS
+    QMAKE_MAKEFLAGS += -j4
     # Enable ccache if available
     CCACHE = $$system(which ccache)
     !isEmpty(CCACHE) {
@@ -49,9 +45,7 @@ macx {
 }
 
 win32 {
-    MEMORY_GB = $$system(wmic computersystem get totalphysicalmemory | findstr /r "[0-9]" | awk '{print int($1/1024/1024/1024)}')
-    JOBS = $$system(echo %NUMBER_OF_PROCESSORS% | awk '{print int($1/2+1)}')
-    QMAKE_MAKEFLAGS += -j$$JOBS
+    QMAKE_MAKEFLAGS += -j4
 }
 
 # Release mode optimizations
