@@ -13,6 +13,7 @@
 
 #include <QtCore/QObject>
 #include <QStackedWidget>
+#include "soundmanager.h"
 
 /**
  * @brief Class managing navigation between different pages in the application

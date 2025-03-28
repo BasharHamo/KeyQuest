@@ -435,4 +435,11 @@ void MainWindow::exitApplication()
     QCoreApplication::quit();
 }
 
+void MainWindow::showEvent(QShowEvent* event)
+{
+    QMainWindow::showEvent(event);
+    // Start background music when the window is shown
+    SoundManager::instance()->startBackgroundMusic();
+}
+
 

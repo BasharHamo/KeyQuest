@@ -1,8 +1,28 @@
-QT       += core gui widgets multimedia
+QT       += core gui multimedia widgets
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
+
+# Enable parallel compilation
+CONFIG += parallel_mode
+QMAKE_CXXFLAGS += -MP
+QMAKE_CXXFLAGS += -O2
+
+# Use available CPU cores for compilation
+unix:!macx {
+    QMAKE_MAKEFLAGS += -j$$system(nproc)
+}
+macx {
+    QMAKE_MAKEFLAGS += -j$$system(sysctl -n hw.ncpu)
+}
+win32 {
+    QMAKE_MAKEFLAGS += -j$$(NUMBER_OF_PROCESSORS)
+}
+
+# Precompiled headers for faster compilation
+CONFIG += precompile_header
+PRECOMPILED_HEADER = stable.h
 
 # You can make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -10,8 +30,13 @@ CONFIG += c++17
 
 # Add Qt include path for macOS
 macx {
-    INCLUDEPATH += /opt/homebrew/opt/qt/include
-    LIBS += -L/opt/homebrew/opt/qt/lib
+    INCLUDEPATH += /opt/homebrew/Cellar/qt/6.7.3/include
+    INCLUDEPATH += /opt/homebrew/Cellar/qt/6.7.3/lib/QtCore.framework/Headers
+    INCLUDEPATH += /opt/homebrew/Cellar/qt/6.7.3/lib/QtGui.framework/Headers
+    INCLUDEPATH += /opt/homebrew/Cellar/qt/6.7.3/lib/QtWidgets.framework/Headers
+    INCLUDEPATH += /opt/homebrew/Cellar/qt/6.7.3/lib/QtMultimedia.framework/Headers
+    LIBS += -L/opt/homebrew/Cellar/qt/6.7.3/lib
+    LIBS += -F/opt/homebrew/Cellar/qt/6.7.3/lib
 }
 
 SOURCES += \
@@ -50,12 +75,6 @@ HEADERS += \
 FORMS += \
     mainwindow.ui 
 
-# **Cross-Platform FluidSynth Settings**
-win32 {
-    INCLUDEPATH += C:/FluidSynth/include
-    LIBS += -LC:/FluidSynth/lib -lfluidsynth
-}
-
 unix:!macx {
     INCLUDEPATH += /usr/include
     LIBS += -L/usr/lib -lfluidsynth
@@ -71,10 +90,9 @@ qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
-RESOURCES += \
-    resources.qrc \
-    soundFiles.qrc \
-    lessonsImages.qrc \
-    pianoImages.qrc \
-    multiplayerImages.qrc \
-    lessons.qrc
+RESOURCES += resources.qrc \
+             soundFiles.qrc \
+             lessonsImages.qrc \
+             pianoImages.qrc \
+             multiplayerImages.qrc \
+             lessons.qrc
