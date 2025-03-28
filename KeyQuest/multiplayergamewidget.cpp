@@ -199,6 +199,17 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
         return;
     }
 
+    // For single note mode, if we already have a key pressed, ignore new presses
+    if (currentTopicId != MAJOR_MINOR_CHORDS_TOPIC_ID && 
+        currentTopicId != TRIAD_TOPIC_ID && 
+        currentTopicId != MAJOR_SCALE_ID && 
+        currentTopicId != PERFECT_ID && 
+        currentTopicId != MELODY_ID) {
+        if (!currentlyPressedKeys.isEmpty()) {
+            return;
+        }
+    }
+
     // Add to currently pressed keys set
     currentlyPressedKeys.insert(noteIndex);
     
@@ -251,7 +262,7 @@ void MultiplayerGameWidget::processNoteInput(const QString& noteName)
             }
         }
     } else {
-        // For single notes, submit immediately
+        // For single notes, we only get here if exactly one key is pressed
         isProcessingSubmission = true;  // Prevent new submissions until key is released
         game->playerAttempt(noteName);
     }

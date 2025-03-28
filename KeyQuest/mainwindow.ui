@@ -443,7 +443,7 @@ QPushButton:pressed {
       <property name="styleSheet">
        <string notr="true">#lessonsPlayPlaceHolder{
 	
-	border-image: url(:/lessons/lessonsImages/lessonsTopicBackground.png);
+	border-image: url(:/lessons/lessonsImages/lessonsGameBackground.png);
 }</string>
       </property>
       <property name="frameShape">
@@ -481,10 +481,10 @@ QPushButton:pressed {
       <widget class="QLabel" name="playerScoreLabel">
        <property name="geometry">
         <rect>
-         <x>70</x>
-         <y>40</y>
+         <x>390</x>
+         <y>25</y>
          <width>111</width>
-         <height>81</height>
+         <height>71</height>
         </rect>
        </property>
        <property name="text">
@@ -494,9 +494,9 @@ QPushButton:pressed {
       <widget class="QLabel" name="accuracyLabel">
        <property name="geometry">
         <rect>
-         <x>820</x>
-         <y>40</y>
-         <width>121</width>
+         <x>470</x>
+         <y>80</y>
+         <width>131</width>
          <height>81</height>
         </rect>
        </property>
@@ -508,9 +508,9 @@ QPushButton:pressed {
      <widget class="QFrame" name="lessonsPagePianoHolder">
       <property name="geometry">
        <rect>
-        <x>750</x>
+        <x>520</x>
         <y>590</y>
-        <width>521</width>
+        <width>971</width>
         <height>191</height>
        </rect>
       </property>
@@ -524,8 +524,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="ReturnToLessonsPage">
       <property name="geometry">
        <rect>
-        <x>1310</x>
-        <y>600</y>
+        <x>1510</x>
+        <y>590</y>
         <width>180</width>
         <height>180</height>
        </rect>
@@ -581,10 +581,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="generalGamePlay">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>370</y>
-        <width>250</width>
-        <height>200</height>
+        <x>280</x>
+        <y>330</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -617,8 +617,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="returnFromLocalButton">
       <property name="geometry">
        <rect>
-        <x>860</x>
-        <y>790</y>
+        <x>1660</x>
+        <y>590</y>
         <width>180</width>
         <height>180</height>
        </rect>
@@ -653,10 +653,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="multiplayerMajorMinorChords">
       <property name="geometry">
        <rect>
-        <x>860</x>
-        <y>370</y>
-        <width>250</width>
-        <height>200</height>
+        <x>780</x>
+        <y>320</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -689,10 +689,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="identifyingMajorThird">
       <property name="geometry">
        <rect>
-        <x>860</x>
-        <y>560</y>
-        <width>250</width>
-        <height>200</height>
+        <x>780</x>
+        <y>680</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -725,10 +725,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="Scales">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>560</y>
-        <width>250</width>
-        <height>200</height>
+        <x>280</x>
+        <y>680</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -761,10 +761,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="Triad">
       <property name="geometry">
        <rect>
-        <x>1200</x>
-        <y>370</y>
-        <width>250</width>
-        <height>200</height>
+        <x>1240</x>
+        <y>320</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -797,10 +797,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="Rhythm">
       <property name="geometry">
        <rect>
-        <x>1200</x>
-        <y>560</y>
-        <width>250</width>
-        <height>200</height>
+        <x>1240</x>
+        <y>680</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1120,8 +1120,8 @@ QPushButton:pressed {
      <widget class="QPushButton" name="returnFromLessonsButton">
       <property name="geometry">
        <rect>
-        <x>1210</x>
-        <y>410</y>
+        <x>940</x>
+        <y>790</y>
         <width>180</width>
         <height>180</height>
        </rect>
@@ -1202,8 +1202,8 @@ QPushButton:pressed {
        <rect>
         <x>890</x>
         <y>410</y>
-        <width>250</width>
-        <height>200</height>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1236,10 +1236,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonOneButton">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>590</y>
-        <width>250</width>
-        <height>200</height>
+        <x>100</x>
+        <y>330</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1272,10 +1272,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonTwoButton">
       <property name="geometry">
        <rect>
-        <x>890</x>
-        <y>590</y>
-        <width>250</width>
-        <height>200</height>
+        <x>470</x>
+        <y>330</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1308,10 +1308,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonThreeButton">
       <property name="geometry">
        <rect>
-        <x>1210</x>
-        <y>590</y>
-        <width>250</width>
-        <height>200</height>
+        <x>1280</x>
+        <y>330</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1344,10 +1344,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonFourButton">
       <property name="geometry">
        <rect>
-        <x>550</x>
-        <y>780</y>
-        <width>250</width>
-        <height>200</height>
+        <x>90</x>
+        <y>680</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1380,10 +1380,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonFiveButton">
       <property name="geometry">
        <rect>
-        <x>890</x>
-        <y>780</y>
-        <width>250</width>
-        <height>200</height>
+        <x>470</x>
+        <y>680</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -1416,10 +1416,10 @@ QPushButton:pressed {
      <widget class="QPushButton" name="lessonSixButton">
       <property name="geometry">
        <rect>
-        <x>1210</x>
-        <y>780</y>
-        <width>250</width>
-        <height>200</height>
+        <x>1280</x>
+        <y>680</y>
+        <width>350</width>
+        <height>350</height>
        </rect>
       </property>
       <property name="styleSheet">

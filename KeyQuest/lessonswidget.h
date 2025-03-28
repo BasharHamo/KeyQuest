@@ -123,5 +123,6 @@ private:
     QTimer* chordTimer;
     QSet<int> currentlyPressedKeys;  // Track which keys are currently pressed
     bool isProcessingSubmission;     // Flag to prevent multiple rapid submissions
+    QTimer* submissionResetTimer;    // Timer to reset submission state if stuck
 };
 #endif // LESSONSWIDGET_H
