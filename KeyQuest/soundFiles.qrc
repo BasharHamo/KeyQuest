@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/sounds">
 	    <file alias="piano.sf2">soundFiles/UprightPianoKW-20220221.sf2</file>
+        <file>soundFiles/buttonClick.wav</file>
     </qresource>
 </RCC>

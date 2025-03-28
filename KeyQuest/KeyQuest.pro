@@ -1,4 +1,4 @@
-QT       += core gui widgets
+QT       += core gui widgets multimedia
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -28,7 +28,8 @@ SOURCES += \
     multiplayergame.cpp \
     multiplayergamewidget.cpp \
     navigationmanager.cpp \
-    pianowidget.cpp
+    pianowidget.cpp \
+    soundmanager.cpp
 
 HEADERS += \
     backgroundpage.h \
@@ -43,7 +44,8 @@ HEADERS += \
     multiplayergame.h \
     multiplayergamewidget.h \
     navigationmanager.h \
-    pianowidget.h
+    pianowidget.h \
+    soundmanager.h
 
 FORMS += \
     mainwindow.ui 
@@ -74,4 +76,5 @@ RESOURCES += \
     soundFiles.qrc \
     lessonsImages.qrc \
     pianoImages.qrc \
-    multiplayerImages.qrc
+    multiplayerImages.qrc \
+    lessons.qrc

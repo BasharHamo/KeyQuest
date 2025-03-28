@@ -14,6 +14,7 @@
 #include <QtCore/QTimer>
 #include "pianowidget.h"
 #include <QPainter>
+#include "soundmanager.h"
 
 /**
  * @brief Constructor for MainWindow
@@ -80,7 +81,17 @@ void MainWindow::setupNavigation()
  */
 void MainWindow::setupConnections()
 {
-    // Connect navigation buttons
+    // Connect navigation buttons with sound effects
+    connect(ui->settingsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->statisticsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->quizzesButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->multiplayerButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->freeStyleButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->exitButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->localMatchButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+
+    // Connect navigation actions
     connect(ui->settingsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToSettings);
     connect(ui->lessonsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
     connect(ui->statisticsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToStatistics);
@@ -89,10 +100,22 @@ void MainWindow::setupConnections()
     connect(ui->freeStyleButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToFreeStyle);
     connect(ui->exitButton, &QPushButton::clicked, this, &MainWindow::exitApplication);
     connect(ui->localMatchButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
-    
 
+    // Connect game mode buttons with sound effects
+    connect(ui->generalGamePlay, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->multiplayerMajorMinorChords, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonOneButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->Scales, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->identifyingMajorThird, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->Triad, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->Rhythm, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonTwoButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonThreeButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonFourButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonFiveButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->lessonSixButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
 
-    // Connect game mode buttons with specific topic IDs
+    // Connect game mode actions
     connect(ui->generalGamePlay, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
     connect(ui->multiplayerMajorMinorChords, &QPushButton::clicked, this, &MainWindow::startMajorMinorGamePlay);
     connect(ui->lessonOneButton, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
@@ -106,8 +129,18 @@ void MainWindow::setupConnections()
     connect(ui->lessonFiveButton, &QPushButton::clicked, this, &MainWindow::startMajorThirdGamePlay);
     connect(ui->lessonSixButton, &QPushButton::clicked, this, &MainWindow::startRhythm);
 
+    // Connect return buttons with sound effects
+    connect(ui->returnFromSettingsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnFromLessonsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnFromMultiplayerButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnFromQuizzesButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnFromStatisticsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnFromFreeStyleButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnToLocalGamePlayScreen, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->returnFromLocalButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->ReturnToLessonsPage, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
 
-    // Connect return buttons
+    // Connect return actions
     connect(ui->returnFromSettingsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
     connect(ui->returnFromLessonsButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
     connect(ui->returnFromMultiplayerButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMainPage);
@@ -117,7 +150,6 @@ void MainWindow::setupConnections()
     connect(ui->returnToLocalGamePlayScreen, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     connect(ui->returnFromLocalButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMultiplayer);
     connect(ui->ReturnToLessonsPage, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
-
 }
 
 /**

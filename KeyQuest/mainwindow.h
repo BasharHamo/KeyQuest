@@ -15,6 +15,7 @@
 #include "navigationmanager.h"
 #include "multiplayergamewidget.h"
 #include "lessonswidget.h"
+#include "soundmanager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -72,6 +73,11 @@ private Q_SLOTS:
      * @brief Starts a rhythm gameplay session
      */
     void startRhythm();
+    /**
+     * @brief Starts a game with the specified topic ID
+     * @param topicId The ID of the game topic to start
+     */
+    void startGameWithTopicId(int topicId);
 
 private:
     /**
@@ -86,11 +92,6 @@ private:
      * @brief Scales all buttons to fit the window
      */
     void scaleAllButtons();
-    /**
-     * @brief Starts a game with the specified topic ID
-     * @param topicId The ID of the game topic to start
-     */
-    void startGameWithTopicId(int topicId);
 
     Ui::MainWindow *ui;
     NavigationManager* navigationManager;
