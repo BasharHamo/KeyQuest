@@ -1,5 +1,19 @@
+/**
+ * @file lessonsbackgroundpage.cpp
+ * @brief Implementation of the LessonsbackgroundPage class for KeyQuest
+ * @author Alan Cruz
+ * @details This file implements the background page functionality for the lessons section
+ *          of the KeyQuest game, handling the custom background image display and widget behavior.
+ */
+
 #include "lessonsbackgroundpage.h"
 
+/**
+ * @brief Constructor for LessonsbackgroundPage
+ * @param parent Pointer to the parent widget
+ * @details Initializes the LessonsbackgroundPage widget and sets up focus policy
+ *          to receive mouse and keyboard events.
+ */
 LessonsbackgroundPage::LessonsbackgroundPage(QWidget *parent)
     : QWidget(parent)
 {
@@ -7,7 +21,13 @@ LessonsbackgroundPage::LessonsbackgroundPage(QWidget *parent)
     setFocusPolicy(Qt::StrongFocus);
 }
 
-
+/**
+ * @brief Handles the painting of the lessons background page
+ * @param event The paint event that triggered this function
+ * @details This method draws the custom background image for the lessons section.
+ *          It scales the background to fill the widget while maintaining aspect ratio
+ *          and centers the image within the widget.
+ */
 void LessonsbackgroundPage::paintEvent(QPaintEvent *event)
 {
     // Handle the base widget painting first
