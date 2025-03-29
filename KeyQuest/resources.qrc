@@ -20,5 +20,7 @@
 		<file>resources/LocalButton.png</file>
 		<file>resources/LocalDarkButton.png</file>
     	<file>resources/questionBank.json</file>
+	<file>resources/StartButton.png</file>
+	<file>resources/StartButtonDark.png</file>
     </qresource>
 </RCC>

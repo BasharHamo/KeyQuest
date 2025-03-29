@@ -986,8 +986,8 @@ QPushButton:pressed {
        <rect>
         <x>590</x>
         <y>810</y>
-        <width>120</width>
-        <height>120</height>
+        <width>180</width>
+        <height>180</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -1024,6 +1024,58 @@ QPushButton:hover {
 /* Click Effect: Expand Image */
 QPushButton:pressed {
     border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="selectQuizzesLabel">
+      <property name="geometry">
+       <rect>
+        <x>600</x>
+        <y>-50</y>
+        <width>691</width>
+        <height>571</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap resource="lessonsImages.qrc">:/lessons/lessonsImages/selectQuizzes.png</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="startButton">
+      <property name="geometry">
+       <rect>
+        <x>870</x>
+        <y>580</y>
+        <width>180</width>
+        <height>180</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/StartButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/StartButtonDark.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/StartButtonDark.png) 240 240 240 240 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
@@ -1855,6 +1907,7 @@ QPushButton:pressed {
   </customwidget>
  </customwidgets>
  <resources>
+  <include location="lessonsImages.qrc"/>
   <include location="multiplayerImages.qrc"/>
  </resources>
  <connections/>

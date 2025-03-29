@@ -374,7 +374,7 @@ void MainWindow::scaleAllButtons()
         ui->selectGameModeLabel, ui->selectLesson, ui->accuracyLabel,
         ui->star1, ui->star2, ui->star3, ui->star4, ui->star5, ui->selectGameMode1, ui->descriptionLabel, ui->playerScoreLabel,
         ui->titleLabel, ui->descriptionLabelLocal, ui->currentPlayerLabelLocal, ui->player1ScoreLabelLocal, ui->player2ScoreLabelLocal,
-        ui->titleLabelLocal
+        ui->titleLabelLocal, ui->selectQuizzesLabel
     };
 
     // Scale buttons only once
@@ -388,7 +388,7 @@ void MainWindow::scaleAllButtons()
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
         ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
-        ui->multiplayerMajorMinorChords, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm, ui->ReturnToLessonsPage
+        ui->multiplayerMajorMinorChords, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm, ui->ReturnToLessonsPage, ui->startButton
     };
 
     QList<QFrame*> frames = {
