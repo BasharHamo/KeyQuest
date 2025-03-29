@@ -90,7 +90,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>4</number>
+     <number>5</number>
     </property>
     <widget class="MainPage" name="mainPage">
      <property name="sizePolicy">
@@ -1204,6 +1204,144 @@ QPushButton:pressed {
       </property>
       <property name="text">
        <string>Enable bar representation for notes?</string>
+      </property>
+     </widget>
+     <widget class="QSlider" name="musicVolumeSlider">
+      <property name="geometry">
+       <rect>
+        <x>1020</x>
+        <y>530</y>
+        <width>160</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="maximum">
+       <number>100</number>
+      </property>
+      <property name="singleStep">
+       <number>1</number>
+      </property>
+      <property name="value">
+       <number>30</number>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
+      </property>
+      <property name="tickPosition">
+       <enum>QSlider::TickPosition::TicksAbove</enum>
+      </property>
+     </widget>
+     <widget class="QLabel" name="volumeSubLabel">
+      <property name="geometry">
+       <rect>
+        <x>910</x>
+        <y>460</y>
+        <width>171</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>30</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>VOLUME</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="musicVolumeLabel">
+      <property name="geometry">
+       <rect>
+        <x>810</x>
+        <y>530</y>
+        <width>181</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Background Music:</string>
+      </property>
+     </widget>
+     <widget class="QCheckBox" name="muteSFXCheckbox">
+      <property name="geometry">
+       <rect>
+        <x>840</x>
+        <y>610</y>
+        <width>291</width>
+        <height>21</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Mute button sound effects?</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="saveSettingsLabel">
+      <property name="geometry">
+       <rect>
+        <x>1310</x>
+        <y>760</y>
+        <width>121</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>40</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>SAVE</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="sfxVolumeLabel">
+      <property name="geometry">
+       <rect>
+        <x>830</x>
+        <y>560</y>
+        <width>141</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Sound Effects:</string>
+      </property>
+     </widget>
+     <widget class="QSlider" name="sfxVolumeSlider">
+      <property name="geometry">
+       <rect>
+        <x>1020</x>
+        <y>560</y>
+        <width>160</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="maximum">
+       <number>100</number>
+      </property>
+      <property name="value">
+       <number>50</number>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
+      </property>
+      <property name="tickPosition">
+       <enum>QSlider::TickPosition::TicksAbove</enum>
       </property>
      </widget>
     </widget>

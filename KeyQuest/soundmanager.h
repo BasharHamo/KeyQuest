@@ -42,16 +42,40 @@ public:
     void playButtonClick();
 
     /**
+     * @brief setSFXVolume
+     * @param volume
+     */
+    void setSFXVolume(float volume);
+
+    /**
+     * @brief setBGMusicVolume
+     * @param volume
+     */
+    void setBGMusicVolume(float volume);
+
+    /**
      * @brief Sets whether sound effects are muted
      * @param muted True to mute sound effects, false to unmute
      */
-    void setMuted(bool muted);
+    void setSFXMuted(bool muted);
 
     /**
-     * @brief Gets the current mute state
-     * @return True if sound effects are muted, false otherwise
+     * @brief Sets whether background music is muted.
+     * @param muted True to mute background music, false to unmute.
      */
-    bool isMuted() const;
+    void setBGMusicMuted(bool muted);
+
+    /**
+     * @brief Gets the current mute state for the sound effects.
+     * @return True if sound effects are muted, false otherwise.
+     */
+    bool isSFXMuted() const;
+
+    /**
+     * @brief Gets the current mute state for the background music.
+     * @return True if the background music is muted, false otherwise.
+     */
+    bool isBGMusicMuted() const;
 
     /**
      * @brief Starts playing background music
@@ -98,7 +122,8 @@ private:
     QSoundEffect m_buttonClick;      ///< Sound effect for button clicks
     QMediaPlayer m_backgroundMusic;  ///< Media player for background music
     QAudioOutput* m_audioOutput;      ///< Audio output for background music
-    bool m_muted;                    ///< Whether sound effects are muted
+    bool m_sfx_muted;                    ///< Whether sound effects are muted
+    bool m_bgmusic_muted;               ///< Whether the background music is muted
     int m_currentTrack;              ///< Index of the current track
     QStringList m_backgroundTracks;  ///< List of background music tracks
 };

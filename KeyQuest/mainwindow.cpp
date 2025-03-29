@@ -150,6 +150,11 @@ void MainWindow::setupConnections()
     connect(ui->returnToLocalGamePlayScreen, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     connect(ui->returnFromLocalButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMultiplayer);
     connect(ui->ReturnToLessonsPage, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
+
+    // Connect settings actions
+    connect(ui->muteSFXCheckbox, &QCheckBox::toggled, SoundManager::instance(), &SoundManager::setSFXMuted);
+    connect(ui->musicVolumeSlider, &QSlider::valueChanged, SoundManager::instance(), &SoundManager::setBGMusicVolume);
+    connect(ui->sfxVolumeSlider, &QSlider::valueChanged, SoundManager::instance(), &SoundManager::setSFXVolume);
 }
 
 /**

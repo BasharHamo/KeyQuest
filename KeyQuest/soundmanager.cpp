@@ -35,7 +35,8 @@ SoundManager* SoundManager::instance()
  */
 SoundManager::SoundManager(QObject *parent)
     : QObject(parent)
-    , m_muted(false)
+    , m_sfx_muted(false)
+    , m_bgmusic_muted(false)
     , m_currentTrack(0)
     , m_audioOutput(new QAudioOutput(this))
 {
@@ -62,20 +63,38 @@ SoundManager::SoundManager(QObject *parent)
  */
 void SoundManager::playButtonClick()
 {
-    if (!m_muted) {
+    if (!m_sfx_muted) {
         m_buttonClick.play();
     }
+}
+
+void SoundManager::setSFXVolume(float volume)
+{
+    m_buttonClick.setVolume(volume / 100);
+}
+
+void SoundManager::setBGMusicVolume(float volume)
+{
+    m_audioOutput->setVolume(volume / 100);
 }
 
 /**
  * @brief Sets whether sound effects are muted
  * @param muted True to mute sound effects, false to unmute
- * @details When muted, no sound effects will play until unmuted.
  */
-void SoundManager::setMuted(bool muted)
+void SoundManager::setSFXMuted(bool muted)
 {
-    m_muted = muted;
-    if (muted) {
+    m_sfx_muted = muted;
+}
+
+/**
+ * @brief Sets whether the background music is muted.
+ * @param muted True to mute the background music, false to unmute.
+ */
+void SoundManager::setBGMusicMuted(bool muted)
+{
+    m_bgmusic_muted = muted;
+    if (m_bgmusic_muted) {
         m_backgroundMusic.pause();
     } else {
         m_backgroundMusic.play();
@@ -83,12 +102,21 @@ void SoundManager::setMuted(bool muted)
 }
 
 /**
- * @brief Gets the current mute state
- * @return True if sound effects are muted, false otherwise
+ * @brief Gets the current mute state for the sound effects.
+ * @return True if sound effects are muted, false otherwise.
  */
-bool SoundManager::isMuted() const
+bool SoundManager::isSFXMuted() const
 {
-    return m_muted;
+    return m_sfx_muted;
+}
+
+/**
+ * @brief Gets the current mute state for the background music.
+ * @return True if the background music is muted, false otherwise.
+ */
+bool SoundManager::isBGMusicMuted() const
+{
+    return m_bgmusic_muted;
 }
 
 /**
@@ -98,7 +126,7 @@ bool SoundManager::isMuted() const
  */
 void SoundManager::startBackgroundMusic()
 {
-    if (!m_muted && m_backgroundMusic.playbackState() != QMediaPlayer::PlayingState) {
+    if (!m_bgmusic_muted && m_backgroundMusic.playbackState() != QMediaPlayer::PlayingState) {
         switchToNextTrack();
         m_backgroundMusic.play();
     }
@@ -126,7 +154,7 @@ void SoundManager::pauseBackgroundMusic()
  */
 void SoundManager::resumeBackgroundMusic()
 {
-    if (!m_muted) {
+    if (!m_bgmusic_muted) {
         m_backgroundMusic.play();
     }
 }
@@ -139,7 +167,7 @@ void SoundManager::handleMusicEnd(QMediaPlayer::MediaStatus status)
 {
     if (status == QMediaPlayer::EndOfMedia) {
         switchToNextTrack();
-        if (!m_muted) {
+        if (!m_bgmusic_muted) {
             m_backgroundMusic.play();
         }
     }
