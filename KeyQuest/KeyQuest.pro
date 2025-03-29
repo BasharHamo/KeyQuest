@@ -9,8 +9,15 @@ PRECOMPILED_HEADER = stable.h
 UNITY_BUILD_BATCH_SIZE = 4
 
 # Optimize for lower memory usage and compilation speed
-QMAKE_CXXFLAGS += -MP -Os -ffunction-sections -fdata-sections
-QMAKE_LFLAGS += -Wl,--gc-sections
+unix:!macx {
+    QMAKE_CXXFLAGS += -MP -Os -ffunction-sections -fdata-sections
+    QMAKE_LFLAGS += -Wl,--gc-sections
+}
+
+macx {
+    QMAKE_CXXFLAGS += -MP -Os
+    QMAKE_LFLAGS += -Wl,-dead_strip
+}
 
 # Increase make timeout and set memory-aware parallel jobs
 unix:!macx {
@@ -101,5 +108,4 @@ RESOURCES += resources.qrc \
              soundFiles.qrc \
              lessonsImages.qrc \
              pianoImages.qrc \
-             multiplayerImages.qrc \
-             lessons.qrc
+             multiplayerImages.qrc
