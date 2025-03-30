@@ -1158,6 +1158,280 @@ QPushButton:pressed {
        <string/>
       </property>
      </widget>
+     <widget class="QFrame" name="settingsBackgroundFrame">
+      <property name="geometry">
+       <rect>
+        <x>720</x>
+        <y>230</y>
+        <width>511</width>
+        <height>511</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QFrame {
+	background-color: rgba(255, 255, 255, 255);
+	border-radius: 20px
+}</string>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <widget class="QLabel" name="settingsMenuLabel">
+       <property name="geometry">
+        <rect>
+         <x>70</x>
+         <y>20</y>
+         <width>381</width>
+         <height>91</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>60</pointsize>
+         <bold>true</bold>
+         <underline>true</underline>
+         <kerning>true</kerning>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}</string>
+       </property>
+       <property name="text">
+        <string>SETTINGS</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="volumeSubLabel">
+       <property name="geometry">
+        <rect>
+         <x>170</x>
+         <y>290</y>
+         <width>171</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>30</pointsize>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}</string>
+       </property>
+       <property name="text">
+        <string>VOLUME</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="colourblindModeLabel">
+       <property name="geometry">
+        <rect>
+         <x>50</x>
+         <y>220</y>
+         <width>221</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>16</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}</string>
+       </property>
+       <property name="text">
+        <string>Colourblindness Mode:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="colourblindModeBox">
+       <property name="geometry">
+        <rect>
+         <x>280</x>
+         <y>220</y>
+         <width>181</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Disabled</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Protanopia</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Deuternopia</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Tritanopia</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Monochromacy</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QLabel" name="musicVolumeLabel">
+       <property name="geometry">
+        <rect>
+         <x>60</x>
+         <y>370</y>
+         <width>181</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>16</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}</string>
+       </property>
+       <property name="text">
+        <string>Background Music:</string>
+       </property>
+      </widget>
+      <widget class="QSlider" name="musicVolumeSlider">
+       <property name="geometry">
+        <rect>
+         <x>270</x>
+         <y>380</y>
+         <width>160</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="singleStep">
+        <number>1</number>
+       </property>
+       <property name="value">
+        <number>30</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="tickPosition">
+        <enum>QSlider::TickPosition::TicksAbove</enum>
+       </property>
+      </widget>
+      <widget class="QLabel" name="sfxVolumeLabel">
+       <property name="geometry">
+        <rect>
+         <x>80</x>
+         <y>430</y>
+         <width>141</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>16</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}</string>
+       </property>
+       <property name="text">
+        <string>Sound Effects:</string>
+       </property>
+      </widget>
+      <widget class="QSlider" name="sfxVolumeSlider">
+       <property name="geometry">
+        <rect>
+         <x>270</x>
+         <y>430</y>
+         <width>160</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="value">
+        <number>50</number>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="tickPosition">
+        <enum>QSlider::TickPosition::TicksAbove</enum>
+       </property>
+      </widget>
+      <widget class="QLabel" name="accessibilitySubLabel">
+       <property name="geometry">
+        <rect>
+         <x>110</x>
+         <y>140</y>
+         <width>291</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>30</pointsize>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QLabel {
+	color: black;
+	background-color: rgba(0, 0, 0, 0);
+}</string>
+       </property>
+       <property name="text">
+        <string>ACCESSIBILITY</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QLabel" name="resetOptionsButton">
+      <property name="geometry">
+       <rect>
+        <x>1320</x>
+        <y>750</y>
+        <width>61</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>14</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>RESET</string>
+      </property>
+     </widget>
+     <zorder>settingsBackgroundFrame</zorder>
+     <zorder>returnFromSettingsButton</zorder>
+     <zorder>resetOptionsButton</zorder>
     </widget>
     <widget class="LessonsPage" name="lessonsPage">
      <property name="sizePolicy">

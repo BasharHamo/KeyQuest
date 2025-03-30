@@ -1,7 +1,7 @@
 /**
  * @file mainwindow.cpp
  * @brief Implementation of the MainWindow class for KeyQuest
- * @author Alan Cruz
+ * @author Alan Cruz, Liam Elliott
  * @details This file implements the main window functionality for the KeyQuest game,
  *          handling window management, navigation, and game mode initialization.
  */
@@ -150,6 +150,10 @@ void MainWindow::setupConnections()
     connect(ui->returnToLocalGamePlayScreen, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLocalMultiplayer);
     connect(ui->returnFromLocalButton, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToMultiplayer);
     connect(ui->ReturnToLessonsPage, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
+
+    // Connect settings actions
+    connect(ui->musicVolumeSlider, &QSlider::valueChanged, SoundManager::instance(), &SoundManager::setBGMusicVolume);
+    connect(ui->sfxVolumeSlider, &QSlider::valueChanged, SoundManager::instance(), &SoundManager::setSFXVolume);
 }
 
 /**
