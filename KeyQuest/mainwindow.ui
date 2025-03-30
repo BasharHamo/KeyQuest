@@ -1107,70 +1107,19 @@ QPushButton:pressed {
      <property name="styleSheet">
       <string notr="true"/>
      </property>
-     <widget class="QPushButton" name="returnFromSettingsButton">
-      <property name="geometry">
-       <rect>
-        <x>530</x>
-        <y>710</y>
-        <width>120</width>
-        <height>120</height>
-       </rect>
-      </property>
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
-      </property>
-      <property name="minimumSize">
-       <size>
-        <width>0</width>
-        <height>0</height>
-       </size>
-      </property>
-      <property name="maximumSize">
-       <size>
-        <width>16777215</width>
-        <height>16777215</height>
-       </size>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">/* Default Button Image */
-QPushButton {
-    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
-    border: none; /* Remove border */
-    padding: 0px;
-}
-
-/* Hover Effect: Show Darker Image */
-QPushButton:hover {
-    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
-}
-
-/* Click Effect: Expand Image */
-QPushButton:pressed {
-    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
-    padding: -5px; /* Reduces padding to create a zoom-in effect */
-    border-width: 2px; 
-}</string>
-      </property>
-      <property name="text">
-       <string/>
-      </property>
-     </widget>
      <widget class="QFrame" name="settingsBackgroundFrame">
       <property name="geometry">
        <rect>
-        <x>720</x>
+        <x>590</x>
         <y>230</y>
-        <width>511</width>
-        <height>511</height>
+        <width>801</width>
+        <height>641</height>
        </rect>
       </property>
       <property name="styleSheet">
        <string notr="true">QFrame {
-	background-color: rgba(255, 255, 255, 255);
-	border-radius: 20px
+	
+	border-image: url(:/resources/settingsBackground.png);
 }</string>
       </property>
       <property name="frameShape">
@@ -1179,89 +1128,13 @@ QPushButton:pressed {
       <property name="frameShadow">
        <enum>QFrame::Shadow::Raised</enum>
       </property>
-      <widget class="QLabel" name="settingsMenuLabel">
-       <property name="geometry">
-        <rect>
-         <x>70</x>
-         <y>20</y>
-         <width>381</width>
-         <height>91</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>60</pointsize>
-         <bold>true</bold>
-         <underline>true</underline>
-         <kerning>true</kerning>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QLabel {
-	color: black;
-	background-color: rgba(0, 0, 0, 0);
-}</string>
-       </property>
-       <property name="text">
-        <string>SETTINGS</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="volumeSubLabel">
-       <property name="geometry">
-        <rect>
-         <x>170</x>
-         <y>290</y>
-         <width>171</width>
-         <height>31</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>30</pointsize>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QLabel {
-	color: black;
-	background-color: rgba(0, 0, 0, 0);
-}</string>
-       </property>
-       <property name="text">
-        <string>VOLUME</string>
-       </property>
-      </widget>
-      <widget class="QLabel" name="colourblindModeLabel">
-       <property name="geometry">
-        <rect>
-         <x>50</x>
-         <y>220</y>
-         <width>221</width>
-         <height>31</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>16</pointsize>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QLabel {
-	color: black;
-	background-color: rgba(0, 0, 0, 0);
-}</string>
-       </property>
-       <property name="text">
-        <string>Colourblindness Mode:</string>
-       </property>
-      </widget>
       <widget class="QComboBox" name="colourblindModeBox">
        <property name="geometry">
         <rect>
-         <x>280</x>
-         <y>220</y>
-         <width>181</width>
-         <height>31</height>
+         <x>450</x>
+         <y>230</y>
+         <width>221</width>
+         <height>71</height>
         </rect>
        </property>
        <item>
@@ -1290,37 +1163,13 @@ QPushButton:pressed {
         </property>
        </item>
       </widget>
-      <widget class="QLabel" name="musicVolumeLabel">
-       <property name="geometry">
-        <rect>
-         <x>60</x>
-         <y>370</y>
-         <width>181</width>
-         <height>31</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>16</pointsize>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QLabel {
-	color: black;
-	background-color: rgba(0, 0, 0, 0);
-}</string>
-       </property>
-       <property name="text">
-        <string>Background Music:</string>
-       </property>
-      </widget>
       <widget class="QSlider" name="musicVolumeSlider">
        <property name="geometry">
         <rect>
-         <x>270</x>
+         <x>430</x>
          <y>380</y>
-         <width>160</width>
-         <height>21</height>
+         <width>241</width>
+         <height>41</height>
         </rect>
        </property>
        <property name="maximum">
@@ -1339,37 +1188,13 @@ QPushButton:pressed {
         <enum>QSlider::TickPosition::TicksAbove</enum>
        </property>
       </widget>
-      <widget class="QLabel" name="sfxVolumeLabel">
-       <property name="geometry">
-        <rect>
-         <x>80</x>
-         <y>430</y>
-         <width>141</width>
-         <height>21</height>
-        </rect>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>16</pointsize>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">QLabel {
-	color: black;
-	background-color: rgba(0, 0, 0, 0);
-}</string>
-       </property>
-       <property name="text">
-        <string>Sound Effects:</string>
-       </property>
-      </widget>
       <widget class="QSlider" name="sfxVolumeSlider">
        <property name="geometry">
         <rect>
-         <x>270</x>
-         <y>430</y>
-         <width>160</width>
-         <height>21</height>
+         <x>420</x>
+         <y>440</y>
+         <width>241</width>
+         <height>41</height>
         </rect>
        </property>
        <property name="maximum">
@@ -1385,53 +1210,110 @@ QPushButton:pressed {
         <enum>QSlider::TickPosition::TicksAbove</enum>
        </property>
       </widget>
-      <widget class="QLabel" name="accessibilitySubLabel">
+      <widget class="QPushButton" name="returnFromSettingsButton">
        <property name="geometry">
         <rect>
-         <x>110</x>
-         <y>140</y>
-         <width>291</width>
-         <height>31</height>
+         <x>0</x>
+         <y>440</y>
+         <width>180</width>
+         <height>180</height>
         </rect>
        </property>
-       <property name="font">
-        <font>
-         <pointsize>30</pointsize>
-         <bold>true</bold>
-        </font>
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>16777215</height>
+        </size>
        </property>
        <property name="styleSheet">
-        <string notr="true">QLabel {
-	color: black;
-	background-color: rgba(0, 0, 0, 0);
+        <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/ReturnButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
 }</string>
        </property>
        <property name="text">
-        <string>ACCESSIBILITY</string>
+        <string/>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="resetButton">
+       <property name="geometry">
+        <rect>
+         <x>620</x>
+         <y>450</y>
+         <width>180</width>
+         <height>180</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+       </property>
+       <property name="text">
+        <string/>
        </property>
       </widget>
      </widget>
-     <widget class="QLabel" name="resetOptionsButton">
+     <widget class="QLabel" name="settingsLabel">
       <property name="geometry">
        <rect>
-        <x>1320</x>
-        <y>750</y>
-        <width>61</width>
-        <height>31</height>
+        <x>620</x>
+        <y>-40</y>
+        <width>711</width>
+        <height>561</height>
        </rect>
       </property>
-      <property name="font">
-       <font>
-        <pointsize>14</pointsize>
-       </font>
-      </property>
       <property name="text">
-       <string>RESET</string>
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap resource="lessonsImages.qrc">:/lessons/lessonsImages/settingsLabel.png</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
       </property>
      </widget>
-     <zorder>settingsBackgroundFrame</zorder>
-     <zorder>returnFromSettingsButton</zorder>
-     <zorder>resetOptionsButton</zorder>
     </widget>
     <widget class="LessonsPage" name="lessonsPage">
      <property name="sizePolicy">

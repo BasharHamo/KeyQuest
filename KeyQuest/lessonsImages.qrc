@@ -14,5 +14,6 @@
         <file>lessonsImages/localGameBackground.png</file>
         <file>lessonsImages/lessonsGameBackground.png</file>
 	<file>lessonsImages/selectQuizzes.png</file>
+    <file>lessonsImages/settingsLabel.png</file>
     </qresource>
 </RCC>

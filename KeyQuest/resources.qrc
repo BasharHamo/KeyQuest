@@ -22,5 +22,7 @@
     	<file>resources/questionBank.json</file>
 	<file>resources/StartButton.png</file>
 	<file>resources/StartButtonDark.png</file>
+    <file>resources/settingsBackground.png</file>
+    <file>resources/resetButton.png</file>
     </qresource>
 </RCC>

@@ -284,6 +284,8 @@ void LessonsWidget::handleGameOver(int playerScore, double accuracy)
         game = nullptr;
     }
 
+
+
     // Emit signal with the current topic ID
     emit gameFinished(currentTopicId);
 }
