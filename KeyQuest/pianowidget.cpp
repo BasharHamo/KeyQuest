@@ -190,32 +190,51 @@ void PianoWidget::applyKeyStyles() {
  * @details Configures note labels for both white and black keys with appropriate styling.
  */
 void PianoWidget::setupKeyLabels() {
-    // White key labels (notes only)
-    const QString whiteKeyNotes[] = {"C", "D", "E", "F", "G", "A", "B", "C"};
+    // White key labels with multiple notes
+    const QString whiteKeyNotes[][3] = {
+        {"B#", "C", "Dbb"},  // First C
+        {"C##", "D", "Ebb"}, // D
+        {"D##", "E", "Fb"},  // E
+        {"E#", "F", "Gbb"},  // F
+        {"F##", "G", "Abb"}, // G
+        {"G##", "A", "Bbb"}, // A
+        {"A##", "B", "Cb"},  // B
+        {"B#", "C", "Dbb"}   // Second C
+    };
     
     for (int i = 0; i < m_whiteKeyLabels.size(); i++) {
-        m_whiteKeyLabels[i]->setText(whiteKeyNotes[i]);
+        QString labelText = whiteKeyNotes[i][0] + "\n" + whiteKeyNotes[i][1] + "\n" + whiteKeyNotes[i][2];
+        m_whiteKeyLabels[i]->setText(labelText);
         m_whiteKeyLabels[i]->setStyleSheet(
             "QLabel {"
             "    color: black;"
             "    background: transparent;"
-            "    font-size: 14px;"  // Made font slightly larger since we have less text
+            "    font-size: 14px;"  // Smaller font to fit multiple lines
             "    font-weight: bold;"
+            "    padding: 2px;"
             "}"
         );
     }
     
-    // Black key labels (notes only)
-    const QString blackKeyNotes[] = {"C#", "D#", "F#", "G#", "A#"};
+    // Black key labels with multiple notes
+    const QString blackKeyNotes[][2] = {
+        {"C#", "Db"},  // C#/Db
+        {"D#", "Eb"},  // D#/Eb
+        {"F#", "Gb"},  // F#/Gb
+        {"G#", "Ab"},  // G#/Ab
+        {"A#", "Bb"}   // A#/Bb
+    };
     
     for (int i = 0; i < m_blackKeyLabels.size(); i++) {
-        m_blackKeyLabels[i]->setText(blackKeyNotes[i]);
+        QString labelText = blackKeyNotes[i][0] + "\n" + blackKeyNotes[i][1];
+        m_blackKeyLabels[i]->setText(labelText);
         m_blackKeyLabels[i]->setStyleSheet(
             "QLabel {"
             "    color: white;"
             "    background: transparent;"
-            "    font-size: 12px;"
+            "    font-size: 14px;"  // Even smaller font for black keys
             "    font-weight: bold;"
+            "    padding: 1px;"
             "}"
         );
     }

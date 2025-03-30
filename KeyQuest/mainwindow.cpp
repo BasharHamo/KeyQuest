@@ -374,6 +374,14 @@ void MainWindow::scaleAllButtons()
     int designWidth = 1920;
     int designHeight = 1080;
 
+    QList<QComboBox*> boxes = {
+                            ui->colourblindModeBox
+    };
+
+    QList<QSlider*> sliders = {
+                                ui->musicVolumeSlider, ui->sfxVolumeSlider
+    };
+
     QList<QLabel*> labels = {
         ui->selectGameModeLabel, ui->selectLesson, ui->accuracyLabel,
         ui->star1, ui->star2, ui->star3, ui->star4, ui->star5, ui->selectGameMode1, ui->descriptionLabel, ui->playerScoreLabel,
@@ -393,7 +401,7 @@ void MainWindow::scaleAllButtons()
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
         ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
         ui->multiplayerMajorMinorChords, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm, ui->ReturnToLessonsPage, ui->startButton,
-        ui->resetButton, ui->returnFromSettingsButton
+        ui->resetButton
     };
 
     QList<QFrame*> frames = {
@@ -403,6 +411,24 @@ void MainWindow::scaleAllButtons()
 
     // Scale the stacked widget to fill the window
     ui->stackedWidget->setGeometry(0, 0, screenSize.width(), screenSize.height());
+
+    for (QSlider* sld : sliders){
+        // Get the original geometry and scale it
+        QRect geo = sld->geometry();
+        MathUtils::scaleWidget(sld, geo.x(), geo.y(),
+                               geo.width(), geo.height(),
+                               screenSize.width(), screenSize.height(),
+                               designWidth, designHeight);
+    }
+
+    for (QComboBox* box : boxes){
+        // Get the original geometry and scale it
+        QRect geo = box->geometry();
+        MathUtils::scaleWidget(box, geo.x(), geo.y(),
+                               geo.width(), geo.height(),
+                               screenSize.width(), screenSize.height(),
+                               designWidth, designHeight);
+    }
 
     for (QPushButton* btn : buttons) {
         // Get the original geometry and scale it
