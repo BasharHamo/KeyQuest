@@ -70,6 +70,7 @@ SOURCES += \
     lessonsgame.cpp \
     lessonspage.cpp \
     lessonswidget.cpp \
+    loaddatamanager.cpp \
     main.cpp \
     mainpage.cpp \
     mainwindow.cpp \
@@ -78,7 +79,8 @@ SOURCES += \
     multiplayergamewidget.cpp \
     navigationmanager.cpp \
     pianowidget.cpp \
-    soundmanager.cpp
+    soundmanager.cpp \
+    statisticswidget.cpp
 
 HEADERS += \
     backgroundpage.h \
@@ -87,6 +89,7 @@ HEADERS += \
     lessonsgame.h \
     lessonspage.h \
     lessonswidget.h \
+    loaddatamanager.h \
     mainpage.h \
     mainwindow.h \
     mathutils.h \
@@ -94,7 +97,8 @@ HEADERS += \
     multiplayergamewidget.h \
     navigationmanager.h \
     pianowidget.h \
-    soundmanager.h
+    soundmanager.h \
+    statisticswidget.h
 
 FORMS += \
     mainwindow.ui 
