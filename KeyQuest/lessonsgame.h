@@ -95,6 +95,11 @@ public:
      */
     double getAccuracy() const;
 
+    /**
+     * @brief Gets the total number of attempts made
+     * @return int The total number of attempts
+     */
+    int getTotalAttempts() const;
 
 signals:
     /**

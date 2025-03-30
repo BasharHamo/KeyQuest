@@ -16,6 +16,7 @@
 #include "multiplayergamewidget.h"
 #include "lessonswidget.h"
 #include "soundmanager.h"
+#include "statisticswidget.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -100,6 +101,7 @@ private:
     NavigationManager* navigationManager;
     MultiplayerGameWidget* gameWidget;
     LessonsWidget* lessonsWidget;
+    StatisticsWidget *statisticsWidget;
 };
 
 #endif // MAINWINDOW_H

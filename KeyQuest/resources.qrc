@@ -24,5 +24,8 @@
 	<file>resources/StartButtonDark.png</file>
     <file>resources/settingsBackground.png</file>
     <file>resources/resetButton.png</file>
+	<file>resources/data.json</file>
+	<file>resources/statisticsHeader.png</file>
+	<file>resources/statisticsBackground.png</file>
     </qresource>
 </RCC>

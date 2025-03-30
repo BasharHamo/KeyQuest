@@ -15,6 +15,7 @@
 #include <QSizePolicy>
 #include <QScreen>
 #include <QApplication>
+#include "loaddatamanager.h"
 
 /**
  * @brief Constructor for LessonsWidget
@@ -277,14 +278,20 @@ void LessonsWidget::handleGameOver(int playerScore, double accuracy)
     playerScoreLabel->setText(QString("%1").arg(playerScore));
     accuracyLabel->setText(QString("%1%").arg(QString::number(accuracy, 'f', 1)));
 
+    // Update the JSON file with lesson statistics
+    LoadDataManager::instance()->updateLessonStats(
+        currentTopicId,
+        playerScore,
+        accuracy,
+        1  // Increment attempts by 1
+    );
+
     // Clean up the game object last, after all UI updates and message box
     if (game) {
         disconnect(game, nullptr, this, nullptr);
         game->deleteLater();
         game = nullptr;
     }
-
-
 
     // Emit signal with the current topic ID
     emit gameFinished(currentTopicId);

@@ -15,6 +15,7 @@
 #include "pianowidget.h"
 #include <QPainter>
 #include "soundmanager.h"
+#include "loaddatamanager.h"
 
 /**
  * @brief Constructor for MainWindow
@@ -28,31 +29,43 @@ MainWindow::MainWindow(QWidget *parent)
     , navigationManager(nullptr)
     , gameWidget(nullptr)
     , lessonsWidget(nullptr)
+    , statisticsWidget(nullptr)
 {
     ui->setupUi(this);
 
     // Get the primary screen
     QScreen* screen = QGuiApplication::primaryScreen();
     QSize screenSize = screen->size();
-    
+
     // Ensure we don't exceed 4K resolution (3840x2160)
     if (screenSize.width() > 3840 || screenSize.height() > 2160) {
-        // Calculate the scaling factor to fit within 4K
         double scaleX = 3840.0 / screenSize.width();
         double scaleY = 2160.0 / screenSize.height();
         double scale = qMin(scaleX, scaleY);
-        
+
         screenSize = QSize(screenSize.width() * scale, screenSize.height() * scale);
     }
-    
+
     // Set window to full screen
     showFullScreen();
-    
+
     // Scale widgets based on the actual screen size
     scaleAllButtons();
 
     setupNavigation();
     setupConnections();
+
+    // Load saved volume levels
+    int bgMusicLevel = LoadDataManager::instance()->getBackgroundMusicLevel();
+    int fxSoundLevel = LoadDataManager::instance()->getFXSoundLevel();
+    
+    // Set the slider values
+    ui->musicVolumeSlider->setValue(bgMusicLevel);
+    ui->sfxVolumeSlider->setValue(fxSoundLevel);
+    
+    // Apply the volumes
+    SoundManager::instance()->setBGMusicVolume(bgMusicLevel);
+    SoundManager::instance()->setSFXVolume(fxSoundLevel);
 }
 
 /**
@@ -152,8 +165,14 @@ void MainWindow::setupConnections()
     connect(ui->ReturnToLessonsPage, &QPushButton::clicked, navigationManager, &NavigationManager::navigateToLessons);
 
     // Connect settings actions
-    connect(ui->musicVolumeSlider, &QSlider::valueChanged, SoundManager::instance(), &SoundManager::setBGMusicVolume);
-    connect(ui->sfxVolumeSlider, &QSlider::valueChanged, SoundManager::instance(), &SoundManager::setSFXVolume);
+    connect(ui->musicVolumeSlider, &QSlider::valueChanged, this, [this](int value) {
+        SoundManager::instance()->setBGMusicVolume(value);
+        LoadDataManager::instance()->setBackgroundMusicLevel(value);
+    });
+    connect(ui->sfxVolumeSlider, &QSlider::valueChanged, this, [this](int value) {
+        SoundManager::instance()->setSFXVolume(value);
+        LoadDataManager::instance()->setFXSoundLevel(value);
+    });
 }
 
 /**
@@ -193,8 +212,8 @@ void MainWindow::startGameWithTopicId(int topicId)
             connect(piano, &PianoWidget::keyPressed, lessonsWidget, &LessonsWidget::handleKeyPressed);
         }
 
-    } 
-    else 
+    }
+    else
     {
         // First navigate to the game play screen
         navigationManager->navigateToGamePlay();
@@ -293,19 +312,19 @@ void MainWindow::startRhythm()
 void MainWindow::handlePageChange(QWidget* newPage)
 {
     auto piano = PianoWidget::instance();
-    
+
     // First detach piano from its current location and reset its state
     if (piano) {
         piano->reset();  // Reset piano state before detaching
         piano->detach();
     }
-    
+
     // Handle different page transitions
     if (newPage == ui->freeStylePage) {
         if (piano && ui->pianoPlaceholder) {
             piano->attachToPlaceholder(ui->pianoPlaceholder);
         }
-        
+
         // Cleanup game widget if it exists
         if (gameWidget) {
             if (piano) {
@@ -314,7 +333,7 @@ void MainWindow::handlePageChange(QWidget* newPage)
             gameWidget->deleteLater();
             gameWidget = nullptr;
         }
-    } 
+    }
     else if (newPage == ui->lessonsPageScreen) {
         // For lessons page, we don't cleanup widgets as they are managed by the lessons page
         // Just ensure piano is detached
@@ -329,8 +348,21 @@ void MainWindow::handlePageChange(QWidget* newPage)
             piano->detach();
         }
     }
+    else if (newPage == ui->statisticsPage) {
+        // Clean up old statistics widget if it exists
+        if (statisticsWidget) {
+            statisticsWidget->deleteLater();
+            statisticsWidget = nullptr;
+        }
+
+        // Create and setup new statistics widget
+        statisticsWidget = new StatisticsWidget(ui->statisticsPage);
+        statisticsWidget->setParent(ui->statisticsWidget);  // Use the frame from UI
+        statisticsWidget->setGeometry(ui->statisticsWidget->rect());
+        statisticsWidget->show();
+    }
     else {
-        // For all other pages, cleanup both widgets
+        // For all other pages, cleanup all widgets
         if (gameWidget) {
             if (piano) {
                 disconnect(piano, nullptr, gameWidget, nullptr);
@@ -344,6 +376,10 @@ void MainWindow::handlePageChange(QWidget* newPage)
             }
             lessonsWidget->deleteLater();
             lessonsWidget = nullptr;
+        }
+        if (statisticsWidget) {
+            statisticsWidget->deleteLater();
+            statisticsWidget = nullptr;
         }
     }
 }
@@ -360,13 +396,13 @@ void MainWindow::scaleAllButtons()
     // Get the primary screen
     QScreen* screen = QGuiApplication::primaryScreen();
     QSize screenSize = screen->size();
-    
+
     // Ensure we don't exceed 4K resolution
     if (screenSize.width() > 3840 || screenSize.height() > 2160) {
         double scaleX = 3840.0 / screenSize.width();
         double scaleY = 2160.0 / screenSize.height();
         double scale = qMin(scaleX, scaleY);
-        
+
         screenSize = QSize(screenSize.width() * scale, screenSize.height() * scale);
     }
 
@@ -375,28 +411,28 @@ void MainWindow::scaleAllButtons()
     int designHeight = 1080;
 
     QList<QComboBox*> boxes = {
-                            ui->colourblindModeBox
+        ui->colourblindModeBox
     };
 
     QList<QSlider*> sliders = {
-                                ui->musicVolumeSlider, ui->sfxVolumeSlider
+        ui->musicVolumeSlider, ui->sfxVolumeSlider
     };
 
     QList<QLabel*> labels = {
         ui->selectGameModeLabel, ui->selectLesson, ui->accuracyLabel,
         ui->star1, ui->star2, ui->star3, ui->star4, ui->star5, ui->selectGameMode1, ui->descriptionLabel, ui->playerScoreLabel,
         ui->titleLabel, ui->descriptionLabelLocal, ui->currentPlayerLabelLocal, ui->player1ScoreLabelLocal, ui->player2ScoreLabelLocal,
-        ui->titleLabelLocal, ui->selectQuizzesLabel, ui->settingsLabel
+        ui->titleLabelLocal, ui->selectQuizzesLabel, ui->settingsLabel, ui->settingsLabel
     };
 
     // Scale buttons only once
     QList<QPushButton*> buttons = {
         ui->lessonsButton, ui->quizzesButton, ui->statisticsButton,
-        ui->settingsButton, ui->exitButton, ui->multiplayerButton, 
-        ui->returnFromLessonsButton, ui->returnFromSettingsButton, 
+        ui->settingsButton, ui->exitButton, ui->multiplayerButton,
+        ui->returnFromLessonsButton, ui->returnFromSettingsButton,
         ui->returnFromMultiplayerButton, ui->returnFromQuizzesButton,
-        ui->returnFromStatisticsButton, ui->onlineMatchButton, 
-        ui->localMatchButton, ui->freeStyleButton, ui->lessonOneButton, 
+        ui->returnFromStatisticsButton, ui->onlineMatchButton,
+        ui->localMatchButton, ui->freeStyleButton, ui->lessonOneButton,
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
         ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
@@ -405,8 +441,8 @@ void MainWindow::scaleAllButtons()
     };
 
     QList<QFrame*> frames = {
-                              ui->pianoPlaceholder, ui->pianoLocalPlaceholder, ui->gamePlayPlaceHolder, ui->lessonsPlayPlaceHolder,
-        ui->lessonsPagePianoHolder, ui->settingsBackgroundFrame
+        ui->pianoPlaceholder, ui->pianoLocalPlaceholder, ui->gamePlayPlaceHolder, ui->lessonsPlayPlaceHolder,
+        ui->lessonsPagePianoHolder, ui->settingsBackgroundFrame, ui->statisticsWidget
     };
 
     // Scale the stacked widget to fill the window
@@ -433,19 +469,19 @@ void MainWindow::scaleAllButtons()
     for (QPushButton* btn : buttons) {
         // Get the original geometry and scale it
         QRect geo = btn->geometry();
-        MathUtils::scaleWidget(btn, geo.x(), geo.y(), 
-                             geo.width(), geo.height(),
-                             screenSize.width(), screenSize.height(), 
-                             designWidth, designHeight);
+        MathUtils::scaleWidget(btn, geo.x(), geo.y(),
+                               geo.width(), geo.height(),
+                               screenSize.width(), screenSize.height(),
+                               designWidth, designHeight);
     }
 
     for (QLabel* lbl : labels) {
         // Get the original geometry and scale it
         QRect geo = lbl->geometry();
-        MathUtils::scaleWidget(lbl, geo.x(), geo.y(), 
-                             geo.width(), geo.height(),
-                             screenSize.width(), screenSize.height(), 
-                             designWidth, designHeight);
+        MathUtils::scaleWidget(lbl, geo.x(), geo.y(),
+                               geo.width(), geo.height(),
+                               screenSize.width(), screenSize.height(),
+                               designWidth, designHeight);
     }
 
     for (QFrame* frm : frames){
@@ -472,5 +508,3 @@ void MainWindow::showEvent(QShowEvent* event)
     // Start background music when the window is shown
     SoundManager::instance()->startBackgroundMusic();
 }
-
-
