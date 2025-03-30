@@ -1,7 +1,7 @@
 /**
  * @file soundmanager.h
  * @brief Header file for the SoundManager class
- * @author Alan Cruz
+ * @author Alan Cruz, Liam Elliott
  * @details This file defines the SoundManager class which handles all sound effects
  *          and background music in the KeyQuest application. It implements a singleton
  *          pattern to ensure only one instance manages all audio.

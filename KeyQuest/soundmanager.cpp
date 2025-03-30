@@ -1,7 +1,7 @@
 /**
  * @file soundmanager.cpp
  * @brief Implementation of the SoundManager class
- * @author Alan Cruz
+ * @author Alan Cruz, Liam Elliott
  * @details This file implements the SoundManager class which handles all sound effects
  *          and background music in the KeyQuest application. It implements a singleton
  *          pattern to ensure only one instance manages all audio.
@@ -68,13 +68,27 @@ void SoundManager::playButtonClick()
     }
 }
 
+/**
+ * @brief Changes the program-wide volume of sound effects, such as the button click.
+ * @param volume The new volume of the sound effects, chosen by the slider on the 'Settings' page.
+ * @details Sets the volume of the sound effects between 0% and 100&.
+ *          If the volume is zero, then the sound effects are considered muted.
+ */
 void SoundManager::setSFXVolume(float volume)
 {
+    (volume == 0) ? setSFXMuted(true) : setSFXMuted(false);
     m_buttonClick.setVolume(volume / 100);
 }
 
+/**
+ * @brief Changes the program-wide volume of the background music.
+ * @param volume The new volume of the background music, chosen by the slider on the 'Settings' page.
+ * @details Sets the volume of the background music between 0% and 100&.
+ *          If the volume is zero, then the background music is considered muted.
+ */
 void SoundManager::setBGMusicVolume(float volume)
 {
+    (volume == 0) ? setBGMusicMuted(true) : setBGMusicMuted(false);
     m_audioOutput->setVolume(volume / 100);
 }
 
@@ -90,6 +104,7 @@ void SoundManager::setSFXMuted(bool muted)
 /**
  * @brief Sets whether the background music is muted.
  * @param muted True to mute the background music, false to unmute.
+ * @details Pauses the background music. When unmuted, the music will start right where it left off.
  */
 void SoundManager::setBGMusicMuted(bool muted)
 {
