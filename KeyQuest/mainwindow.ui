@@ -90,7 +90,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>5</number>
     </property>
     <widget class="MainPage" name="mainPage">
      <property name="sizePolicy">
@@ -1210,13 +1210,46 @@ QPushButton:pressed {
         <enum>QSlider::TickPosition::TicksAbove</enum>
        </property>
       </widget>
+      <widget class="QPushButton" name="resetButton">
+       <property name="geometry">
+        <rect>
+         <x>630</x>
+         <y>480</y>
+         <width>161</width>
+         <height>161</height>
+        </rect>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* Default Button Image */
+QPushButton {
+    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
+    border: none; /* Remove border */
+    padding: 0px;
+}
+
+/* Hover Effect: Show Darker Image */
+QPushButton:hover {
+    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
+}
+
+/* Click Effect: Expand Image */
+QPushButton:pressed {
+    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
+    padding: -5px; /* Reduces padding to create a zoom-in effect */
+    border-width: 2px; 
+}</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
       <widget class="QPushButton" name="returnFromSettingsButton">
        <property name="geometry">
         <rect>
          <x>0</x>
-         <y>440</y>
-         <width>180</width>
-         <height>180</height>
+         <y>479</y>
+         <width>161</width>
+         <height>161</height>
         </rect>
        </property>
        <property name="sizePolicy">
@@ -1253,39 +1286,6 @@ QPushButton:hover {
 /* Click Effect: Expand Image */
 QPushButton:pressed {
     border-image: url(:/resources/ReturnDarkButton.png) 240 240 240 240 stretch stretch;
-    padding: -5px; /* Reduces padding to create a zoom-in effect */
-    border-width: 2px; 
-}</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="resetButton">
-       <property name="geometry">
-        <rect>
-         <x>620</x>
-         <y>450</y>
-         <width>180</width>
-         <height>180</height>
-        </rect>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* Default Button Image */
-QPushButton {
-    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
-    border: none; /* Remove border */
-    padding: 0px;
-}
-
-/* Hover Effect: Show Darker Image */
-QPushButton:hover {
-    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
-}
-
-/* Click Effect: Expand Image */
-QPushButton:pressed {
-    border-image: url(:/resources/resetButton.png) 240 240 240 240 stretch stretch;
     padding: -5px; /* Reduces padding to create a zoom-in effect */
     border-width: 2px; 
 }</string>
