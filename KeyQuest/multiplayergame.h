@@ -1,6 +1,6 @@
 /**
  * @file multiplayergame.h
- * @author Alan Cruz
+ * @author Alan Cruz, Hadeed Pall
  * @brief Header file for the multiplayer game logic
  * @version 1.0
  * @date 2024-03-21
@@ -21,7 +21,7 @@
 /**
  * @brief Structure representing a game question
  */
-struct Question {
+struct MultiplayerQuestion {
     int questionID;
     QString title;
     QString description;
@@ -157,7 +157,7 @@ private:
     QString currentPattern;
     QString currentDescription;
     
-    QVector<Question> questions;
+    QVector<MultiplayerQuestion> questions;
     int currentQuestionIndex;
     bool gameEnded;
 };

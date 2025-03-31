@@ -1,7 +1,7 @@
 /**
  * @file multiplayergame.cpp
  * @brief Implementation of the MultiplayerGame class for KeyQuest
- * @author Alan Cruz
+ * @author Alan Cruz, Hadeed Pall
  * @details This file implements the multiplayer game functionality for KeyQuest,
  *          handling game logic, scoring, and turn-based gameplay between two players.
  */
@@ -13,6 +13,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include <QJsonValue>
+#include <QDebug>
 
 /**
  * @brief Constructor for MultiplayerGame
@@ -58,17 +59,20 @@ void MultiplayerGame::loadQuestions(int topicID)
 {
     QFile file(":/resources/questionBank.json");
     if (!file.open(QIODevice::ReadOnly)) {
+        qDebug() << "MultiplayerGame: Failed to open questionBank.json";
         return;
     }
 
     QByteArray data = file.readAll();
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject()) {
+        qDebug() << "MultiplayerGame: JSON document is not an object";
         return;
     }
 
     QJsonObject root = doc.object();
     if (!root.contains("topics")) {
+        qDebug() << "MultiplayerGame: JSON does not contain 'topics' array";
         return;
     }
 
@@ -83,29 +87,43 @@ void MultiplayerGame::loadQuestions(int topicID)
         if (currentTopicId == topicID) {
             topicFound = true;
             QJsonArray questionArray = topic["questions"].toArray();
+            qDebug() << "MultiplayerGame: Found topic ID" << topicID << "with" << questionArray.size() << "questions";
             
             for (const QJsonValue &questionVal : questionArray) {
                 QJsonObject q = questionVal.toObject();
-                Question question;
+                MultiplayerQuestion question;
                 question.questionID = q["questionID"].toInt();
                 question.title = q["Title"].toString();
                 question.description = q["Description"].toString();
                 
-                // Handle the expected input based on whether it's a single note or multiple notes
+                // Get the original expected input
                 QString input = q["ExpectedInput"].toString();
+                qDebug() << "MultiplayerGame: Original expected input for question" << question.questionID << ":" << input;
+                
+                // Handle the expected input based on whether it's a single note or multiple notes
                 if (input.contains("-")) {
                     // For chords or sequences, add octave to each note
                     QStringList notes = input.split("-");
                     QStringList notesWithOctave;
                     for (const QString &note : notes) {
-                        notesWithOctave.append(note + "4");
+                        // Check if note already has an octave number
+                        if (note.length() > 1 && note.at(note.length()-1).isDigit()) {
+                            notesWithOctave.append(note); // Keep as is
+                        } else {
+                            notesWithOctave.append(note + "4"); // Add octave 4
+                        }
                     }
                     question.expectedInput = notesWithOctave.join("-");
                 } else {
-                    // For single notes, just add octave
-                    question.expectedInput = input + "4";
+                    // For single notes, check if it already has an octave
+                    if (input.length() > 1 && input.at(input.length()-1).isDigit()) {
+                        question.expectedInput = input; // Keep as is
+                    } else {
+                        question.expectedInput = input + "4"; // Add octave 4
+                    }
                 }
                 
+                qDebug() << "MultiplayerGame: Processed expected input for question" << question.questionID << ":" << question.expectedInput;
                 questions.append(question);
             }
             break;
@@ -113,6 +131,7 @@ void MultiplayerGame::loadQuestions(int topicID)
     }
 
     if (!topicFound) {
+        qDebug() << "MultiplayerGame: Topic ID" << topicID << "not found";
         return;
     }
 }
@@ -151,7 +170,7 @@ void MultiplayerGame::startNewRound()
         return;
     }
 
-    const Question &currentQuestion = questions[currentQuestionIndex];
+    const MultiplayerQuestion &currentQuestion = questions[currentQuestionIndex];
     currentPattern = currentQuestion.expectedInput;
     currentDescription = currentQuestion.description;
 
@@ -171,13 +190,39 @@ bool MultiplayerGame::areChordsSame(const QString& chord1, const QString& chord2
     // If lengths are different, chords can't be the same
     if (notes1.size() != notes2.size()) return false;
     
-    // Check if all notes from chord1 exist in chord2
+    // Normalize both sets of notes (sort them and remove octave numbers)
+    QStringList normalizedNotes1;
+    QStringList normalizedNotes2;
+    
     for (const QString& note : notes1) {
-        if (!notes2.contains(note)) return false;
+        QString normalizedNote = note;
+        // Remove octave number if present
+        if (normalizedNote.length() > 1 && normalizedNote.at(normalizedNote.length()-1).isDigit()) {
+            normalizedNote.chop(1);
+        }
+        normalizedNotes1.append(normalizedNote);
     }
     
-    // If we got here, all notes match (order independent)
-    return true;
+    for (const QString& note : notes2) {
+        QString normalizedNote = note;
+        // Remove octave number if present
+        if (normalizedNote.length() > 1 && normalizedNote.at(normalizedNote.length()-1).isDigit()) {
+            normalizedNote.chop(1);
+        }
+        normalizedNotes2.append(normalizedNote);
+    }
+    
+    // Sort the notes to make the comparison order-independent
+    normalizedNotes1.sort();
+    normalizedNotes2.sort();
+    
+    // Debug output to help diagnose issues
+    qDebug() << "Comparing chords:";
+    qDebug() << "Original chord1:" << chord1 << "normalized to:" << normalizedNotes1.join("-");
+    qDebug() << "Original chord2:" << chord2 << "normalized to:" << normalizedNotes2.join("-");
+    
+    // Compare the normalized note lists
+    return normalizedNotes1 == normalizedNotes2;
 }
 
 /**
@@ -192,15 +237,31 @@ bool MultiplayerGame::playerAttempt(const QString& attempt)
         return false;
     }
 
-    Question currentQuestion = questions[currentQuestionIndex];
+    MultiplayerQuestion currentQuestion = questions[currentQuestionIndex];
     bool isCorrect;
 
     if (attempt.contains("-")) {
         // For chords, use order-independent comparison
         isCorrect = areChordsSame(attempt, currentQuestion.expectedInput);
     } else {
-        // For single notes, use direct comparison
-        isCorrect = (attempt == currentQuestion.expectedInput);
+        // For single notes, normalize before comparison
+        QString normalizedAttempt = attempt;
+        QString normalizedExpected = currentQuestion.expectedInput;
+        
+        // Remove octave numbers if present
+        if (normalizedAttempt.length() > 1 && normalizedAttempt.at(normalizedAttempt.length()-1).isDigit()) {
+            normalizedAttempt.chop(1);
+        }
+        if (normalizedExpected.length() > 1 && normalizedExpected.at(normalizedExpected.length()-1).isDigit()) {
+            normalizedExpected.chop(1);
+        }
+        
+        // Debug output
+        qDebug() << "Comparing single notes:";
+        qDebug() << "Original attempt:" << attempt << "normalized to:" << normalizedAttempt;
+        qDebug() << "Original expected:" << currentQuestion.expectedInput << "normalized to:" << normalizedExpected;
+        
+        isCorrect = (normalizedAttempt == normalizedExpected);
     }
 
     // Emit visual feedback signal before any game state changes
