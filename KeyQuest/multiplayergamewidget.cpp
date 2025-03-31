@@ -1,7 +1,7 @@
 /**
  * @file multiplayergamewidget.cpp
  * @brief Implementation of the MultiplayerGameWidget class for KeyQuest
- * @author Alan Cruz
+ * @author Alan Cruz, Liam Elliott
  * @details This file implements the user interface for the multiplayer game mode,
  *          handling game display, player input, and interaction with the multiplayer game logic.
  */
@@ -211,6 +211,11 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
     chordTimer->start(1000);
 }
 
+/**
+ * @brief Handles key release events from the piano
+ * @param noteIndex The index of the released note
+ * @details Submits the collected chord when all keys are released
+ */
 void MultiplayerGameWidget::handleKeyReleased(int noteIndex)
 {
     // Get the note name for debugging
@@ -228,6 +233,10 @@ void MultiplayerGameWidget::handleKeyReleased(int noteIndex)
     }
 }
 
+/**
+ * @brief Submits the current chord for evaluation
+ * @details Formats the collected notes into a chord and submits it to the game logic
+ */
 void MultiplayerGameWidget::submitChord()
 {
     if (currentChordNotes.isEmpty()) {
@@ -312,9 +321,6 @@ void MultiplayerGameWidget::handleGameOver(int player1Score, int player2Score)
     currentPlayerLabelLocal->setText("");
     player1ScoreLabelLocal->setText(QString("%1").arg(player1Score));
     player2ScoreLabelLocal->setText(QString("%1").arg(player2Score));
-
-    
-
 
     // Clean up the game object last, after all UI updates and message box
     if (game) {

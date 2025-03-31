@@ -74,7 +74,7 @@ public slots:
      */
     void handleGameOver(int playerScore, double accuracy);
 
-     /**
+    /**
      * @brief Handles the chord input timeout
      * @details Submits the collected chord when no new keys are pressed for the timeout period
      */

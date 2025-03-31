@@ -1,6 +1,6 @@
 /**
  * @file lessonsgame.h
- * @author Alan Cruz
+ * @author Alan Cruz, Liam Elliott
  * @brief Header file for the lessons game logic
  * @version 1.0
  * @date 2024-03-21
@@ -144,7 +144,10 @@ private:
      */
     bool areChordsSame(const QString& chord1, const QString& chord2);
 
-    void switchTurn();
+    /**
+     * @brief Advances to the next question
+     * @details Increments the question index and either starts a new round or ends the game.
+     */
     void moveToNextQuestion();
 
     QVector<QuestionLesson> questions;

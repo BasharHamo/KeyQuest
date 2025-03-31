@@ -328,6 +328,10 @@ void LessonsWidget::submitChord()
     currentChordNotes.clear();
 }
 
+/**
+ * @brief Handles the chord input timeout
+ * @details Submits the collected chord when no new keys are pressed for the timeout period
+ */
 void LessonsWidget::handleChordTimeout()
 {
     // If we have collected notes and we're not currently processing a submission,
