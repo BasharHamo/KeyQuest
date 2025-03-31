@@ -79,6 +79,15 @@ LoadDataManager::LoadDataManager(QObject *parent)
             {"settings", QJsonObject{
                 {"backgroundMusicLevel", 100},
                 {"fxsoundLevel", 100}
+            }},
+            {"qtable", QJsonObject{
+                {"newUser", true},
+                {"table", QJsonObject{}},
+                {"userState", QJsonObject{
+                    {"notes", 0},
+                    {"chords", 0},
+                    {"scales", 0}
+                }}
             }}
         };
         saveData();
@@ -112,6 +121,21 @@ bool LoadDataManager::loadData()
     }
 
     m_data = doc.object();
+    
+    // Ensure the qtable structure exists
+    if (!m_data.contains("qtable")) {
+        m_data["qtable"] = QJsonObject{
+            {"newUser", true},
+            {"table", QJsonObject{}},
+            {"userState", QJsonObject{
+                {"notes", 0},
+                {"chords", 0},
+                {"scales", 0}
+            }}
+        };
+        saveData();
+    }
+    
     qDebug() << "Successfully loaded data from:" << m_dataFilePath;
     return true;
 }
@@ -216,4 +240,126 @@ void LoadDataManager::setFXSoundLevel(int level)
     settings["fxsoundLevel"] = level;
     m_data["settings"] = settings;
     saveData();
+}
+
+/**
+ * @brief Get the user's Q-table for adaptive quiz
+ * @return The Q-table as a map of States to maps of action IDs and Q-values
+ */
+std::map<State, std::map<int, float>> LoadDataManager::getQTable() const
+{
+    std::map<State, std::map<int, float>> qTable;
+    
+    // Get the QTable from the JSON data
+    QJsonObject qtableObj = m_data["qtable"].toObject();
+    QJsonObject tableObj = qtableObj["table"].toObject();
+    
+    // Iterate through each state in the Q-table
+    for (auto stateIt = tableObj.begin(); stateIt != tableObj.end(); ++stateIt) {
+        QString stateKey = stateIt.key();
+        State state = State::fromKey(stateKey);
+        
+        // Get the actions for this state
+        if (stateIt.value().isObject()) {
+            QJsonObject actionMap = stateIt.value().toObject();
+            
+            // Iterate through each action for this state
+            for (auto actionIt = actionMap.begin(); actionIt != actionMap.end(); ++actionIt) {
+                QString actionKey = actionIt.key();
+                // Parse the question ID from the action key (format: "[id]")
+                QString processedKey = actionKey.mid(1, actionKey.length() - 2);
+                int questionID = processedKey.toInt();
+                float qValue = actionIt.value().toDouble();
+                
+                // Add to our map
+                qTable[state][questionID] = qValue;
+            }
+        }
+    }
+    
+    return qTable;
+}
+
+/**
+ * @brief Save the user's Q-table for adaptive quiz
+ * @param qTable The Q-table to save
+ */
+void LoadDataManager::saveQTable(const std::map<State, std::map<int, float>>& qTable)
+{
+    // Get the qtable object from the data
+    QJsonObject qtableObj = m_data["qtable"].toObject();
+    QJsonObject tableObj;
+    
+    // Convert the Q-table map to JSON format
+    for (const auto& [state, actionMap] : qTable) {
+        QString stateKey = state.toKey();
+        QJsonObject actionObj;
+        
+        for (const auto& [questionID, qValue] : actionMap) {
+            QString actionKey = QString("[%1]").arg(questionID);
+            actionObj[actionKey] = qValue;
+        }
+        
+        tableObj[stateKey] = actionObj;
+    }
+    
+    // Update the Q-table in our data
+    qtableObj["table"] = tableObj;
+    
+    // If we're saving a Q-table, the user is no longer new
+    qtableObj["newUser"] = false;
+    
+    // Update the main data object
+    m_data["qtable"] = qtableObj;
+    
+    // Save changes to disk
+    saveData();
+}
+
+/**
+ * @brief Get whether this is a new user (no Q-table data yet)
+ * @return true if this is a new user, false otherwise
+ */
+bool LoadDataManager::isNewUser() const
+{
+    QJsonObject qtableObj = m_data["qtable"].toObject();
+    return qtableObj["newUser"].toBool(true);
+}
+
+/**
+ * @brief Set whether this is a new user
+ * @param isNew true if this is a new user, false otherwise
+ */
+void LoadDataManager::setNewUser(bool isNew)
+{
+    QJsonObject qtableObj = m_data["qtable"].toObject();
+    qtableObj["newUser"] = isNew;
+    m_data["qtable"] = qtableObj;
+    saveData();
+}
+
+/**
+ * @brief Save user's current state for the adaptive quiz
+ * @param state The user's current state
+ */
+void LoadDataManager::saveUserState(const State& state)
+{
+    QJsonObject qtableObj = m_data["qtable"].toObject();
+    qtableObj["userState"] = state.toJson();
+    m_data["qtable"] = qtableObj;
+    saveData();
+}
+
+/**
+ * @brief Get user's current state for the adaptive quiz
+ * @return The user's current state
+ */
+State LoadDataManager::getUserState() const
+{
+    QJsonObject qtableObj = m_data["qtable"].toObject();
+    QJsonObject stateObj = qtableObj["userState"].toObject();
+    
+    State state;
+    state.fromJson(stateObj);
+    return state;
 } 

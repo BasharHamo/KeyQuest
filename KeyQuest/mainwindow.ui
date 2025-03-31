@@ -90,7 +90,7 @@
      <string notr="true"/>
     </property>
     <property name="currentIndex">
-     <number>5</number>
+     <number>0</number>
     </property>
     <widget class="MainPage" name="mainPage">
      <property name="sizePolicy">
@@ -2102,8 +2102,8 @@ QPushButton:pressed {
  </customwidgets>
  <resources>
   <include location="resources.qrc"/>
-  <include location="lessonsImages.qrc"/>
   <include location="multiplayerImages.qrc"/>
+  <include location="lessonsImages.qrc"/>
  </resources>
  <connections/>
 </ui>

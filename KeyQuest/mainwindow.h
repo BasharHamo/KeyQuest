@@ -17,6 +17,7 @@
 #include "lessonswidget.h"
 #include "soundmanager.h"
 #include "statisticswidget.h"
+#include "quizwidget.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -78,6 +79,10 @@ private Q_SLOTS:
      */
     void startRhythm();
     /**
+     * @brief Starts the adaptive quiz
+     */
+    void startAdaptiveQuiz();
+    /**
      * @brief Starts a game with the specified topic ID
      * @param topicId The ID of the game topic to start
      */
@@ -102,6 +107,7 @@ private:
     MultiplayerGameWidget* gameWidget;
     LessonsWidget* lessonsWidget;
     StatisticsWidget *statisticsWidget;
+    QuizWidget* quizWidget;
 };
 
 #endif // MAINWINDOW_H

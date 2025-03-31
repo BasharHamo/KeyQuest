@@ -48,5 +48,11 @@
     "settings": {
         "backgroundMusicLevel": 100,
         "fxsoundLevel": 100
+    },
+    "qtable":{
+        "newUser": true,
+        "table":{
+
+        }
     }
 }

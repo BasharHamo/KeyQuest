@@ -17,6 +17,8 @@
 #include <QFile>
 #include <QString>
 #include <QDebug>
+#include <map>
+#include "state.h"
 
 /**
  * @brief Manages loading and saving of application data
@@ -79,6 +81,42 @@ public:
      * @param level The new volume level (0-100)
      */
     void setFXSoundLevel(int level);
+
+    /**
+     * @brief Get the user's Q-table for adaptive quiz
+     * @return The Q-table as a map of States to maps of action IDs and Q-values
+     */
+    std::map<State, std::map<int, float>> getQTable() const;
+
+    /**
+     * @brief Save the user's Q-table for adaptive quiz
+     * @param qTable The Q-table to save
+     */
+    void saveQTable(const std::map<State, std::map<int, float>>& qTable);
+
+    /**
+     * @brief Get whether this is a new user (no Q-table data yet)
+     * @return true if this is a new user, false otherwise
+     */
+    bool isNewUser() const;
+
+    /**
+     * @brief Set whether this is a new user
+     * @param isNew true if this is a new user, false otherwise
+     */
+    void setNewUser(bool isNew);
+
+    /**
+     * @brief Save user's current state for the adaptive quiz
+     * @param state The user's current state
+     */
+    void saveUserState(const State& state);
+
+    /**
+     * @brief Get user's current state for the adaptive quiz
+     * @return The user's current state
+     */
+    State getUserState() const;
 
     // Add method to get data
     QJsonObject getData() const { return m_data; }

@@ -15,6 +15,7 @@
 #include <QSizePolicy>
 #include <QScreen>
 #include <QApplication>
+#include <QDebug>
 
 /**
  * @brief Constructor for MultiplayerGameWidget
@@ -196,11 +197,13 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
     
     // Collect the new note
     QString noteName = noteIndexToName(noteIndex);
+    qDebug() << "MultiplayerGameWidget: Key pressed - MIDI index:" << noteIndex << "Note name:" << noteName;
+    
     if (!noteName.isEmpty()) {
-        QString baseNote = noteName;
-        baseNote.chop(1);  // Remove the octave number
-        if (!currentChordNotes.contains(baseNote + "4")) {
-            currentChordNotes.append(baseNote + "4");
+        // Keep the original note with its octave
+        if (!currentChordNotes.contains(noteName)) {
+            currentChordNotes.append(noteName);
+            qDebug() << "MultiplayerGameWidget: Added note to chord:" << noteName << "- Current chord:" << currentChordNotes.join("-");
         }
     }
     
@@ -210,11 +213,16 @@ void MultiplayerGameWidget::handleKeyPressed(int noteIndex)
 
 void MultiplayerGameWidget::handleKeyReleased(int noteIndex)
 {
+    // Get the note name for debugging
+    QString noteName = noteIndexToName(noteIndex);
+    qDebug() << "MultiplayerGameWidget: Key released - MIDI index:" << noteIndex << "Note name:" << noteName;
+    
     // Remove from currently pressed keys set
     currentlyPressedKeys.remove(noteIndex);
     
     // If all keys are released, submit the collected notes
     if (currentlyPressedKeys.isEmpty()) {
+        qDebug() << "MultiplayerGameWidget: All keys released, submitting chord:" << currentChordNotes.join("-");
         isProcessingSubmission = false;
         submitChord();
     }
@@ -226,9 +234,10 @@ void MultiplayerGameWidget::submitChord()
         return;
     }
     
-    // Sort the notes (they all have octave 4 now)
+    // Sort the notes
     currentChordNotes.sort();
     QString attempt = currentChordNotes.join("-");
+    qDebug() << "MultiplayerGameWidget: Submitting chord:" << attempt;
     
     // Submit the attempt and let the game logic handle validation
     game->playerAttempt(attempt);
@@ -323,6 +332,7 @@ void MultiplayerGameWidget::handleChordTimeout()
     // If we have collected notes and we're not currently processing a submission,
     // submit the chord
     if (!currentChordNotes.isEmpty() && !isProcessingSubmission) {
+        qDebug() << "MultiplayerGameWidget: Chord timeout - submitting chord:" << currentChordNotes.join("-");
         submitChord();
     }
 } 

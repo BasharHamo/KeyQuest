@@ -64,7 +64,9 @@ CONFIG(release, debug|release) {
 }
 
 SOURCES += \
+    adaptivequiz.cpp \
     backgroundpage.cpp \
+    datamanager.cpp \
     keyboard.cpp \
     lessonsbackgroundpage.cpp \
     lessonsgame.cpp \
@@ -79,11 +81,16 @@ SOURCES += \
     multiplayergamewidget.cpp \
     navigationmanager.cpp \
     pianowidget.cpp \
+    question.cpp \
+    questionloader.cpp \
+    quizwidget.cpp \
     soundmanager.cpp \
     statisticswidget.cpp
 
 HEADERS += \
+    adaptivequiz.h \
     backgroundpage.h \
+    datamanager.h \
     keyboard.h \
     lessonsbackgroundpage.h \
     lessonsgame.h \
@@ -97,7 +104,13 @@ HEADERS += \
     multiplayergamewidget.h \
     navigationmanager.h \
     pianowidget.h \
+    question.h \
+    questionloader.h \
+    quizreport.h \
+    quizwidget.h \
     soundmanager.h \
+    stable.h \
+    state.h \
     statisticswidget.h
 
 FORMS += \

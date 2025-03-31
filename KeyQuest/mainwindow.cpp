@@ -30,6 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
     , gameWidget(nullptr)
     , lessonsWidget(nullptr)
     , statisticsWidget(nullptr)
+    , quizWidget(nullptr)
 {
     ui->setupUi(this);
 
@@ -127,6 +128,7 @@ void MainWindow::setupConnections()
     connect(ui->lessonFourButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
     connect(ui->lessonFiveButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
     connect(ui->lessonSixButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
+    connect(ui->startButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
 
     // Connect game mode actions
     connect(ui->generalGamePlay, &QPushButton::clicked, this, &MainWindow::startGeneralGamePlay);
@@ -141,6 +143,7 @@ void MainWindow::setupConnections()
     connect(ui->lessonFourButton, &QPushButton::clicked, this, &MainWindow::startScale);
     connect(ui->lessonFiveButton, &QPushButton::clicked, this, &MainWindow::startMajorThirdGamePlay);
     connect(ui->lessonSixButton, &QPushButton::clicked, this, &MainWindow::startRhythm);
+    connect(ui->startButton, &QPushButton::clicked, this, &MainWindow::startAdaptiveQuiz);
 
     // Connect return buttons with sound effects
     connect(ui->returnFromSettingsButton, &QPushButton::pressed, SoundManager::instance(), &SoundManager::playButtonClick);
@@ -296,12 +299,42 @@ void MainWindow::startRhythm()
     startGameWithTopicId(106);
 }
 
+/**
+ * @brief Starts the adaptive quiz gameplay
+ * @details Initializes the QuizWidget, connects signals, and navigates to the quiz screen
+ */
+void MainWindow::startAdaptiveQuiz()
+{
+    auto piano = PianoWidget::instance();
 
+    // First navigate to the quiz page screen (reusing the lessons page screen)
+    navigationManager->navigateToLessonsPageScreen();
 
+    // Clean up old widget if it exists
+    if (quizWidget) {
+        if (piano) {
+            disconnect(piano, nullptr, quizWidget, nullptr);
+        }
+        quizWidget->deleteLater();
+        quizWidget = nullptr;
+    }
 
+    // Create a new quiz widget
+    quizWidget = new QuizWidget(ui->lessonsPageScreen);
+    
+    // Connect the quiz finished signal
+    connect(quizWidget, &QuizWidget::quizFinished, navigationManager, &NavigationManager::navigateToQuizzes);
 
+    // Explicitly attach the piano to the lessons page piano holder
+    if (piano && ui->lessonsPagePianoHolder) {
+        piano->attachToPlaceholder(ui->lessonsPagePianoHolder);
+        connect(piano, &PianoWidget::keyPressed, quizWidget, &QuizWidget::handleKeyPressed);
+        connect(piano, &PianoWidget::keyReleased, quizWidget, &QuizWidget::handleKeyReleased);
+    }
 
-
+    // Start the quiz
+    quizWidget->startQuiz();
+}
 
 /**
  * @brief Handles page change events
@@ -436,7 +469,7 @@ void MainWindow::scaleAllButtons()
         ui->lessonTwoButton, ui->lessonThreeButton, ui->lessonFourButton,
         ui->lessonFiveButton, ui->lessonSixButton, ui->returnFromFreeStyleButton,
         ui->generalGamePlay, ui->returnFromLocalButton, ui->returnToLocalGamePlayScreen,
-        ui->multiplayerMajorMinorChords, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm, ui->ReturnToLessonsPage, ui->startButton,
+        ui->multiplayerMajorMinorChords, ui->Scales, ui->identifyingMajorThird, ui->Triad, ui->Rhythm, ui->ReturnToLessonsPage,
         ui->resetButton
     };
 

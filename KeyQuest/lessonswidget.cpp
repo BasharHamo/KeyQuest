@@ -16,6 +16,7 @@
 #include <QScreen>
 #include <QApplication>
 #include "loaddatamanager.h"
+#include <QDebug>
 
 /**
  * @brief Constructor for LessonsWidget
@@ -187,11 +188,13 @@ void LessonsWidget::handleKeyPressed(int noteIndex)
     
     // Collect the new note
     QString noteName = noteIndexToName(noteIndex);
+    qDebug() << "LessonsWidget: Key pressed - MIDI index:" << noteIndex << "Note name:" << noteName;
+    
     if (!noteName.isEmpty()) {
-        QString baseNote = noteName;
-        baseNote.chop(1);  // Remove the octave number
-        if (!currentChordNotes.contains(baseNote + "4")) {
-            currentChordNotes.append(baseNote + "4");
+        // Keep the original formatting of the note from noteIndexToName
+        if (!currentChordNotes.contains(noteName)) {
+            currentChordNotes.append(noteName);
+            qDebug() << "LessonsWidget: Added note to chord:" << noteName << "- Current chord:" << currentChordNotes.join("-");
         }
     }
     
@@ -201,11 +204,16 @@ void LessonsWidget::handleKeyPressed(int noteIndex)
 
 void LessonsWidget::handleKeyReleased(int noteIndex)
 {
+    // Get the note name for debugging
+    QString noteName = noteIndexToName(noteIndex);
+    qDebug() << "LessonsWidget: Key released - MIDI index:" << noteIndex << "Note name:" << noteName;
+    
     // Remove from currently pressed keys set
     currentlyPressedKeys.remove(noteIndex);
     
     // If all keys are released, submit the collected notes
     if (currentlyPressedKeys.isEmpty()) {
+        qDebug() << "LessonsWidget: All keys released, submitting chord:" << currentChordNotes.join("-");
         isProcessingSubmission = false;
         submitChord();
     }
@@ -308,9 +316,10 @@ void LessonsWidget::submitChord()
         return;
     }
 
-    // Sort the notes (they all have octave 4 now)
+    // Sort the notes
     currentChordNotes.sort();
     QString attempt = currentChordNotes.join("-");
+    qDebug() << "LessonsWidget: Submitting chord:" << attempt;
     
     // Submit the attempt and let the game logic handle validation
     game->playerAttempt(attempt);
@@ -324,6 +333,7 @@ void LessonsWidget::handleChordTimeout()
     // If we have collected notes and we're not currently processing a submission,
     // submit the chord
     if (!currentChordNotes.isEmpty() && !isProcessingSubmission) {
+        qDebug() << "LessonsWidget: Chord timeout - submitting chord:" << currentChordNotes.join("-");
         submitChord();
     }
 } 
