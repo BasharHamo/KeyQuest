@@ -296,13 +296,6 @@ void MainWindow::startRhythm()
     startGameWithTopicId(106);
 }
 
-
-
-
-
-
-
-
 /**
  * @brief Handles page change events
  * @param newPage Pointer to the new page widget

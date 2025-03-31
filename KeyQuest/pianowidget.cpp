@@ -372,6 +372,9 @@ void PianoWidget::attachToPlaceholder(QFrame* placeholder) {
     }
 }
 
+/**
+ * @brief Detaches the piano widget from its current placeholder
+ */
 void PianoWidget::detach() {
     if (m_currentPlaceholder) {
         setParent(nullptr);
@@ -584,6 +587,10 @@ void PianoWidget::keyReleaseEvent(QKeyEvent* event) {
     }
 }
 
+/**
+ * @brief Highlights keys to indicate correct/incorrect attempt
+ * @param isCorrect Whether the attempt was correct
+ */
 void PianoWidget::highlightAttempt(bool isCorrect)
 {
     if (!m_currentPlaceholder) {
