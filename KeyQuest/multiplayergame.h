@@ -102,6 +102,8 @@ public:
      */
     bool isGameOver() const;
 
+    int noteNameToValue(const QString& noteName);
+
 signals:
     /**
      * @brief Signal emitted when the UI needs to be updated

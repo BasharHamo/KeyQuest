@@ -226,6 +226,61 @@ bool MultiplayerGame::areChordsSame(const QString& chord1, const QString& chord2
 }
 
 /**
+ * @brief Converts a note name to its MIDI note value
+ * @param noteName The note name (e.g., "C#4", "Bb3")
+ * @return The MIDI note value (0-127)
+ * @details Converts a note name to its MIDI note value for comparison.
+ *          Handles sharps, flats, double sharps, and double flats.
+ */
+int MultiplayerGame::noteNameToValue(const QString& noteName) {
+    // Strip the octave number if present
+    QString name = noteName;
+    int octave = 4; // Default octave
+    if (name.length() > 1 && name.at(name.length()-1).isDigit()) {
+        octave = name.at(name.length()-1).digitValue();
+        name.chop(1);
+    }
+    
+    // Base values for C major scale (C=0, D=2, E=4, F=5, G=7, A=9, B=11)
+    static QMap<QChar, int> baseValues = {
+        {'C', 0}, {'D', 2}, {'E', 4}, {'F', 5}, 
+        {'G', 7}, {'A', 9}, {'B', 11}
+    };
+    
+    if (name.isEmpty()) return -1;
+    
+    QChar noteLetter = name[0];
+    int value = baseValues.value(noteLetter, -1);
+    if (value == -1) return -1;
+    
+    // Process accidentals
+    int accidentalOffset = 0;
+    
+    if (name.contains("##")) {
+        // Double sharp increases by 2 semitones
+        accidentalOffset += 2;
+    } else if (name.contains("bb")) {
+        // Double flat decreases by 2 semitones
+        accidentalOffset -= 2;
+    } else {
+        // Process single accidentals
+        if (name.length() > 1) {
+            for (int i = 1; i < name.length(); i++) {
+                if (name[i] == '#') accidentalOffset += 1;
+                else if (name[i] == 'b') accidentalOffset -= 1;
+            }
+        }
+    }
+    
+    value += accidentalOffset;
+    
+    // Normalize to 0-11 range
+    value = (value + 12) % 12;
+    
+    return value + (octave * 12);
+}
+
+/**
  * @brief Processes a player's attempt to answer the current question
  * @param attempt The player's input attempt
  * @details Evaluates the attempt, updates the score for the current player,
@@ -244,58 +299,50 @@ bool MultiplayerGame::playerAttempt(const QString& attempt)
         // For chords, use order-independent comparison
         isCorrect = areChordsSame(attempt, currentQuestion.expectedInput);
     } else {
-        // For single notes, normalize before comparison
-        QString normalizedAttempt = attempt;
-        QString normalizedExpected = currentQuestion.expectedInput;
-        
-        // Remove octave numbers if present
-        if (normalizedAttempt.length() > 1 && normalizedAttempt.at(normalizedAttempt.length()-1).isDigit()) {
-            normalizedAttempt.chop(1);
-        }
-        if (normalizedExpected.length() > 1 && normalizedExpected.at(normalizedExpected.length()-1).isDigit()) {
-            normalizedExpected.chop(1);
-        }
-        
-        // Debug output
+        // For single notes, compare the MIDI note values for enharmonic equivalence
         qDebug() << "Comparing single notes:";
-        qDebug() << "Original attempt:" << attempt << "normalized to:" << normalizedAttempt;
-        qDebug() << "Original expected:" << currentQuestion.expectedInput << "normalized to:" << normalizedExpected;
+        qDebug() << "Original attempt:" << attempt << "normalized to:" << attempt.chopped(1);
+        qDebug() << "Original expected:" << currentQuestion.expectedInput << "normalized to:" << currentQuestion.expectedInput.chopped(1);
         
-        isCorrect = (normalizedAttempt == normalizedExpected);
+        // Using the MIDI note value comparison for enharmonic equivalence
+        int attemptValue = noteNameToValue(attempt);
+        int expectedValue = noteNameToValue(currentQuestion.expectedInput);
+        
+        qDebug() << "MultiplayerGame: MIDI value comparison: attempt =" << attemptValue << "expected =" << expectedValue;
+        isCorrect = (attemptValue == expectedValue);
     }
 
     // Emit visual feedback signal before any game state changes
     emit highlightKeys(isCorrect);
 
+    // Update score for current player
     if (isCorrect) {
-        // Update score for current player
         if (currentPlayer == 1) {
             player1Score += 10;
         } else {
             player2Score += 10;
         }
-
+        
         // Move to next question
         currentQuestionIndex++;
-
-        // Switch players
-        currentPlayer = (currentPlayer == 1) ? 2 : 1;
-
+        
         if (currentQuestionIndex >= questions.size()) {
+            gameEnded = true;
             emit gameOver(player1Score, player2Score);
-        } else {
-            emit updateUI(currentPlayer, player1Score, player2Score,
-                          questions[currentQuestionIndex].title,
-                          questions[currentQuestionIndex].description);
+            return true;
         }
+        
+        // Start a new round with the same player
+        startNewRound();
     } else {
-        // Switch players on wrong answer
+        // Switch player turns
         currentPlayer = (currentPlayer == 1) ? 2 : 1;
-        emit updateUI(currentPlayer, player1Score, player2Score,
-                      questions[currentQuestionIndex].title,
-                      questions[currentQuestionIndex].description);
+        
+        // Update UI with player switch
+        const MultiplayerQuestion &nextQuestion = questions[currentQuestionIndex];
+        emit updateUI(currentPlayer, player1Score, player2Score, nextQuestion.title, nextQuestion.description);
     }
-
+    
     return isCorrect;
 }
 
